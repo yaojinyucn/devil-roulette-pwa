@@ -1,2 +1,11 @@
-# devil-roulette-pwa
-恶魔轮盘（萌系Q版 · 官方规则）iPad/iPhone/Android 离线 PWA 应用
+# 恶魔轮盘 · 萌系 Q 版离线 PWA
+
+- **在线打开 & 添加到 iPad / iPhone 桌面**：`https://yaojinyucn.github.io/devil-roulette-pwa/`
+
+### 安装到 iPad / iPhone 桌面（永久离线可用）
+1. 用 **Safari** 打开上方网址；
+2. 点击右上角 **「分享 → 添加到主屏幕」**；
+3. 以后即使**完全断网 / 飞行模式**，点击桌面图标也能全屏玩 **2～4 人纯 AI 局** 和 **同屏轮流传机**！
+
+### 与安卓手机联机
+- 如需和安卓手机离线联机，请让安卓端打开《恶魔轮盘》App 创建房间，直接用 iPad / iPhone **自带相机扫描安卓屏幕上的二维码**即可秒进房间！

@@ -1,0 +1,31 @@
+{
+  "name": "恶魔轮盘 · 萌系Q版桌游",
+  "short_name": "恶魔轮盘",
+  "description": "2～4人萌系Q版《恶魔轮盘》（官方规则），支持纯AI人机对战、同屏轮流传机，离线可玩！",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8F0",
+  "theme_color": "#845EC2",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
