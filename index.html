@@ -979,14 +979,15 @@ html, body {
 }
 
 
-/* ==================== GAME SCREEN (CALM MINIMALIST v1.3) ==================== */
+/* ==================== GAME SCREEN (CALM FULL-UTILIZATION v1.4) ==================== */
 .game-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 5px 14px;
   gap: 8px;
-  background: rgba(255, 253, 251, 0.90);
+  background: rgba(255, 253, 251, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1.5px solid var(--border-soft);
   flex-shrink: 0;
@@ -1008,8 +1009,8 @@ html, body {
 .icon-btn {
   background: var(--lavender-bg);
   border: 1.5px solid var(--border-soft);
-  border-radius: 12px;
-  padding: 6px 10px;
+  border-radius: 11px;
+  padding: 5px 9px;
   font-size: 13px;
   font-weight: 800;
   color: var(--deep-ink);
@@ -1040,108 +1041,62 @@ html, body {
 .conn-dot.warn { background: var(--sunshine); }
 .conn-dot.err { background: var(--boom-red); }
 
-/* Main Game Tabletop Layout (Adaptive iPad Landscape vs Portrait/Mobile) */
+/* Main Game Tabletop Layout (Mobile Portrait Base -> iPad Landscape Dual-Column) */
 .game-main {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 10px;
-  padding: 10px 14px 12px;
-  max-width: 1200px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 7px;
+  padding: 6px 8px 8px;
+  max-width: 1400px;
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
 }
 
-@media (min-width: 900px) and (orientation: landscape) {
-  .game-main {
-    grid-template-columns: 1.12fr 0.92fr;
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      "opponents opponents"
-      "stage controls";
-    gap: 12px 18px;
-    padding: 12px 20px 18px;
-  }
-  .opponents-bar { grid-area: opponents; }
-  .center-stage { grid-area: stage; }
-  .player-dock {
-    grid-area: controls;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 16px 18px 18px;
-    gap: 16px;
-  }
-  .player-dock .hand-grid {
-    gap: 10px;
-  }
-  .player-dock .item-slot {
-    min-height: 78px;
-    padding: 10px 6px;
-    border-radius: 16px;
-    gap: 4px;
-  }
-  .player-dock .item-slot .ico {
-    font-size: 26px;
-  }
-  .player-dock .item-slot .lbl {
-    font-size: 12px;
-  }
-  .player-dock .shoot-bar {
-    margin-top: auto;
-    gap: 10px;
-  }
-  .player-dock .shoot-btn {
-    padding: 13px 14px;
-  }
-  .reload-shell-card {
-    width: 58px;
-    height: 82px;
-  }
-  .shell-card-icon {
-    font-size: 24px;
-  }
-  .shell-card-label {
-    font-size: 12px;
-  }
-}
-
-/* Opponents Row */
+/* ==================== TOP OPPONENTS BAR (FULL WIDTH, MULTI-ROW ITEMS, ZERO HORIZONTAL SCROLL) ==================== */
 .opponents-bar {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  width: 100%;
   align-items: stretch;
   flex-shrink: 0;
-  overflow-x: auto;
-  padding: 10px 2px 4px;
+  padding: 4px 0 1px;
+}
+.opponents-bar[data-opp-count="1"] {
+  grid-template-columns: 1fr;
+}
+.opponents-bar[data-opp-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.opponents-bar[data-opp-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .seat-card {
-  flex: 1;
-  min-width: 148px;
-  max-width: 300px;
+  min-width: 0;
+  width: 100%;
   background: var(--card-white);
   border: 2px solid var(--border-soft);
-  border-radius: 20px;
-  padding: 10px 12px;
+  border-radius: 18px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   position: relative;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(74, 58, 110, 0.06);
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 12px rgba(74, 58, 110, 0.06);
 }
 .seat-card.active-turn {
   border-color: var(--purple);
   background: linear-gradient(180deg, #FFFDFB 0%, #F5F1FC 100%);
-  box-shadow: 0 0 0 3px rgba(126, 98, 184, 0.18), 0 8px 18px rgba(74, 58, 110, 0.10);
+  box-shadow: 0 0 0 3px rgba(126, 98, 184, 0.18), 0 6px 16px rgba(74, 58, 110, 0.10);
 }
 .seat-card.aimed-target {
   border-color: var(--boom-red);
-  box-shadow: 0 0 0 3px rgba(223, 90, 98, 0.28), 0 8px 18px rgba(223, 90, 98, 0.14);
+  box-shadow: 0 0 0 3px rgba(223, 90, 98, 0.28), 0 6px 16px rgba(223, 90, 98, 0.14);
 }
 .seat-card.eliminated {
   opacity: 0.48;
@@ -1159,72 +1114,124 @@ html, body {
   box-shadow: 0 0 0 3px rgba(223, 90, 98, 0.16);
 }
 
-.seat-top {
+.seat-head {
   display: flex;
   align-items: center;
-  gap: 9px;
-}
-.seat-info {
-  flex: 1;
+  justify-content: space-between;
+  gap: 6px;
   min-width: 0;
 }
-.seat-name-row {
+.seat-identity {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-weight: 900;
-  font-size: 14px;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.seat-avatar {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
 }
 .seat-name {
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--deep-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
 }
-.hearts-row {
-  display: flex;
+.seat-badges-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.seat-hearts-wrap {
+  display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 14px;
-  margin-top: 2px;
-  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.hearts-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  font-size: 13px;
   line-height: 1.1;
+  flex-wrap: nowrap;
 }
 .heart-lost {
   opacity: 0.24;
   filter: grayscale(1);
 }
-.seat-items-mini {
+
+/* Multi-Row Opponent Items Grid (4 cols x up to 2 rows, zero horizontal scroll) */
+.seat-items-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.seat-items-grid.empty-items {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  min-height: 22px;
   align-items: center;
+  min-height: 22px;
+}
+.seat-items-empty-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted-ink);
+  opacity: 0.72;
+  background: #F5F1FA;
+  border: 1px dashed #DED5EC;
+  padding: 2px 9px;
+  border-radius: 999px;
 }
 .mini-item-chip {
   background: var(--lavender-bg);
-  border: 1px solid var(--border-soft);
-  border-radius: 8px;
-  padding: 2px 5px;
+  border: 1px solid #DFD5EE;
+  border-radius: 9px;
+  padding: 3px 5px;
   font-size: 12px;
-  line-height: 1.1;
+  line-height: 1.15;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
 }
+.mini-item-chip .m-ico {
+  font-size: 13.5px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.mini-item-chip .m-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--deep-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .seat-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 2px 7px;
+  gap: 2px;
+  padding: 2px 6px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 900;
   white-space: nowrap;
 }
 .seat-badge.aim {
   position: absolute;
-  top: -10px;
-  left: 12px;
+  top: -9px;
+  right: 10px;
   background: var(--boom-red);
   color: #fff;
   box-shadow: 0 3px 8px rgba(223, 90, 98, 0.28);
@@ -1282,15 +1289,14 @@ html, body {
   100% { opacity: 0; transform: translate(-50%, -24px); }
 }
 
-/* Center Stage: Warm Calm Tabletop (Chamber Track + Cannon + Single-Line Status Pill + Reload Tray) */
+/* Center Stage: Chamber Track + Compact Cannon + Scrollable Turn Action Feed + Reload Tray */
 .center-stage {
   background: linear-gradient(180deg, #FDFBF8 0%, #F7F3FA 100%);
   border: 2px solid var(--border-soft);
-  border-radius: 26px;
-  padding: 12px 16px;
+  border-radius: 22px;
+  padding: 9px 11px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 8px;
   position: relative;
   min-height: 0;
@@ -1303,24 +1309,24 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  background: rgba(243, 239, 248, 0.85);
+  gap: 6px;
+  background: rgba(243, 239, 248, 0.88);
   border: 1px solid var(--border-soft);
-  border-radius: 15px;
-  padding: 7px 11px;
+  border-radius: 13px;
+  padding: 5px 10px;
   flex-shrink: 0;
 }
 .chamber-counts {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 .chamber-count-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 900;
@@ -1344,17 +1350,17 @@ html, body {
 .bullet-shells {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 .shell-dot {
-  width: 18px;
-  height: 24px;
+  width: 16px;
+  height: 22px;
   border-radius: 6px 6px 4px 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
   transition: all 0.25s ease;
   position: relative;
@@ -1379,16 +1385,16 @@ html, body {
   transform: translateY(-1px);
 }
 .shell-dot.fired-boom {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: #F4B9BE;
   border: 1.5px solid #DF5A62;
   opacity: 0.72;
 }
 .shell-dot.fired-bubble {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: #B6DCF8;
   border: 1.5px solid #3C9AE0;
@@ -1396,41 +1402,40 @@ html, body {
 }
 .shell-divider {
   width: 1.5px;
-  height: 14px;
+  height: 13px;
   background: #D7CCE8;
   margin: 0 2px;
   border-radius: 2px;
 }
 
 .cannon-arena {
-  flex: 1;
-  min-height: 118px;
+  flex: 0 0 auto;
+  height: 92px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  gap: 8px;
-  padding: 26px 0 4px;
+  padding: 16px 0 2px;
 }
 
 /* Gentle Floating Item Cue Capsule above Cannon (Never covers avatars/HP) */
 .item-cue-pill {
   position: absolute;
-  top: 2px;
+  top: 0;
   left: 50%;
   transform: translate(-50%, -4px);
   background: rgba(255, 253, 251, 0.96);
   border: 1.5px solid #D5C8EC;
   color: var(--deep-ink);
-  padding: 5px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 900;
   box-shadow: 0 4px 14px rgba(74, 58, 110, 0.12);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -1459,12 +1464,17 @@ html, body {
 
 .cannon-wrap {
   position: relative;
-  width: 186px;
-  height: 102px;
+  width: 142px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.35s ease, filter 0.25s ease;
+}
+.cannon-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .cannon-wrap.double-active {
   filter: drop-shadow(0 0 10px rgba(223, 90, 98, 0.42));
@@ -1500,74 +1510,216 @@ html, body {
 
 .double-pill {
   position: absolute;
-  top: 4px;
+  top: 2px;
   right: 4px;
   background: #FCEAED;
   color: #BD323D;
   border: 1.5px solid #EFA8AE;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 900;
   z-index: 7;
 }
 
-/* Fixed-Position Single-Line Action Status Pill (Zero Popups, Calm Crossfade) */
-.action-status-pill {
-  min-height: 36px;
-  max-width: 100%;
-  padding: 7px 16px;
-  border-radius: 999px;
-  background: var(--purple-soft);
+/* ==================== SCROLLABLE TURN ACTION FEED (v1.4) ==================== */
+.turn-feed {
+  flex: 1 1 0;
+  min-height: 0;
+  background: rgba(255, 253, 251, 0.96);
+  border: 1.5px solid #E3DAEE;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.turn-feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #F4EFFB;
+  border-bottom: 1.5px solid #E8E0F2;
+  flex-shrink: 0;
+  min-height: 34px;
+}
+.turn-feed-header.is-my-turn {
+  background: linear-gradient(90deg, #FCF5DF 0%, #F7EFFB 100%);
+  border-bottom-color: #EBD79E;
+}
+.tf-actor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.tf-avatar {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.tf-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--deep-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tf-prev-tag {
+  font-size: 10.5px;
+  font-weight: 800;
   color: var(--purple-dark);
-  border: 1.5px solid #DDD1F3;
-  font-size: 14px;
+  background: rgba(126, 98, 184, 0.13);
+  border: 1px solid rgba(126, 98, 184, 0.22);
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tf-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.tf-count {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--purple-dark);
+  background: #FFFDFB;
+  border: 1px solid #DDD2EE;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tf-skip-btn {
+  border: 1px solid #D3C3EB;
+  background: #FFFDFB;
+  color: var(--purple-dark);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.12s;
+}
+.tf-skip-btn:active {
+  transform: scale(0.95);
+}
+.turn-feed-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.turn-feed-list::-webkit-scrollbar {
+  width: 5px;
+}
+.turn-feed-list::-webkit-scrollbar-thumb {
+  background: #D6CBE8;
+  border-radius: 999px;
+}
+.tf-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 11px;
+  background: #FAF8FD;
+  border: 1.5px solid #EAE2F4;
+  color: var(--deep-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  flex-shrink: 0;
+  opacity: 0.86;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.tf-step.latest {
+  opacity: 1;
+  background: #FFFDF4;
+  border-color: #E7CC7E;
+  box-shadow: 0 2px 8px rgba(233, 188, 89, 0.14);
+}
+.tf-step.latest.tone-boom {
+  background: #FDF1F3;
+  border-color: #ECAAB0;
+  color: #A62833;
+}
+.tf-step.latest.tone-bubble {
+  background: #EEF7FD;
+  border-color: #A7D4F3;
+  color: #186299;
+}
+.tf-step.latest.tone-heal {
+  background: #EBFBF5;
+  border-color: #97DEC8;
+  color: #127055;
+}
+.tf-step.latest.tone-aim {
+  background: #FEF5EE;
+  border-color: #EFC3A3;
+  color: #944618;
+}
+.tf-step.latest.tone-item {
+  background: #F4EEFD;
+  border-color: #CFC0EB;
+  color: var(--purple-dark);
+}
+.tf-step.tone-round {
+  background: #F5F1FB;
+  border-style: dashed;
+  border-color: #D7CAE9;
+  color: var(--purple-dark);
+}
+.tf-seq {
+  min-width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: rgba(126, 98, 184, 0.13);
+  color: var(--purple-dark);
+  font-size: 10.5px;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   flex-shrink: 0;
-  align-self: center;
 }
-.action-status-pill .status-text {
-  display: inline-block;
-  transition: opacity 0.2s ease;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.tf-step.latest .tf-seq {
+  background: var(--purple);
+  color: #fff;
 }
-.action-status-pill.fading .status-text {
-  opacity: 0;
+.tf-ico {
+  font-size: 15px;
+  line-height: 1;
+  flex-shrink: 0;
 }
-.action-status-pill.tone-my-turn {
-  background: var(--sunshine-soft);
-  border-color: #EBD08A;
-  color: #6B4D08;
+.tf-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
 }
-.action-status-pill.tone-boom {
-  background: var(--boom-red-soft);
-  border-color: #EFA8AE;
-  color: #BD323D;
-}
-.action-status-pill.tone-bubble {
-  background: var(--bubble-blue-soft);
-  border-color: #A8D4F4;
-  color: #1B6CA8;
-}
-.action-status-pill.tone-item {
-  background: #EFE9FA;
-  border-color: #D2C2EE;
-  color: var(--purple-dark);
-}
-.action-status-pill.tone-aim {
-  background: #FDF1E8;
-  border-color: #F0C4A5;
-  color: #9E4C1B;
+.tf-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-ink);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.78;
+  text-align: center;
+  padding: 10px;
 }
 
 /* ==================== RELOAD SHELL TRAY (TABLETOP CARD RITUAL) ==================== */
@@ -1693,13 +1845,14 @@ html, body {
 .player-dock {
   background: var(--card-white);
   border: 2px solid var(--border-soft);
-  border-radius: 22px;
-  padding: 10px 14px 12px;
+  border-radius: 20px;
+  padding: 8px 10px 9px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
   flex-shrink: 0;
+  min-height: 0;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .player-dock.my-turn-dock {
@@ -1711,67 +1864,95 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
+  flex-shrink: 0;
 }
 .dock-me {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.me-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.me-inline-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.me-name {
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--deep-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock-header-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.secret-intel-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.hand-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--lavender-bg);
+  border: 1px solid var(--border-soft);
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--purple-dark);
+  white-space: nowrap;
 }
 .secret-chip {
   background: #3B3056;
   color: #FDEAA8;
   border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 11.5px;
+  padding: 3px 8px;
+  font-size: 11px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-/* 8-Slot Hand Grid (Ultra-Clean Icon + Short Name Only) */
-.hand-header {
+/* 8-Slot Hand Grid (Mobile: 4x2 compact | iPad Landscape: 2x4 plush horizontal cards) */
+.hand-wrap {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--muted-ink);
+  flex-direction: column;
+  min-height: 0;
 }
 .hand-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
-}
-@media (max-width: 480px) {
-  .hand-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-  }
-  .reload-shell-card {
-    width: 40px;
-    height: 58px;
-  }
-  .shell-card-icon {
-    font-size: 17px;
-  }
-  .shell-card-label {
-    font-size: 10px;
-  }
-  .reload-tray-overlay {
-    gap: 9px;
-    padding: 10px 12px;
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
 }
 .item-slot {
   background: #F9F6FC;
   border: 1.5px solid var(--border-soft);
-  border-radius: 13px;
-  padding: 6px 4px;
-  min-height: 56px;
+  border-radius: 12px;
+  padding: 5px 3px;
+  min-height: 46px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1780,6 +1961,7 @@ html, body {
   cursor: pointer;
   transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
   text-align: center;
+  min-width: 0;
 }
 .item-slot.filled {
   background: linear-gradient(180deg, #FFFDFB 0%, #F5F1FC 100%);
@@ -1803,11 +1985,18 @@ html, body {
   cursor: not-allowed;
 }
 .item-slot .ico {
-  font-size: 21px;
-  line-height: 1.1;
+  font-size: 19px;
+  line-height: 1.05;
+}
+.item-slot .item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
 }
 .item-slot .lbl {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   color: var(--deep-ink);
   white-space: nowrap;
@@ -1815,18 +2004,41 @@ html, body {
   text-overflow: ellipsis;
   max-width: 100%;
 }
+.item-slot .tag {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
 
-/* Shoot Action Bar (Concise 2-Line Buttons) */
+/* Shoot Action Bar (Adaptive Grid for 1/2/3/4 buttons) */
 .shoot-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  flex-shrink: 0;
+}
+.shoot-bar[data-btn-count="1"] {
+  grid-template-columns: 1fr;
+}
+.shoot-bar[data-btn-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shoot-bar[data-btn-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shoot-bar[data-btn-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .shoot-btn {
-  flex: 1;
-  min-width: 110px;
-  padding: 9px 12px;
-  border-radius: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 8px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1834,14 +2046,18 @@ html, body {
   gap: 2px;
 }
 .shoot-btn-main {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 900;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 .shoot-btn-sub {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  opacity: 0.88;
+  opacity: 0.9;
   line-height: 1.1;
 }
 
@@ -2073,12 +2289,392 @@ html, body {
   gap: 8px;
 }
 
-/* Small screen compact tweaks */
-@media (max-height: 700px) {
-  .cannon-wrap { width: 150px; height: 84px; }
-  .item-slot { min-height: 52px; padding: 5px 4px; }
-  .item-slot .ico { font-size: 19px; }
-  .seat-card { padding: 8px 10px; }
+/* ==================== RESPONSIVE GAME LAYOUT (iPad Landscape >=768px & Mobile Portrait <768px) ==================== */
+@media (min-width: 768px) and (orientation: landscape), (min-width: 900px) {
+  .game-header {
+    height: 44px;
+    min-height: 44px;
+    padding: 4px 16px;
+  }
+  .game-main {
+    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "opponents opponents"
+      "stage controls";
+    gap: 10px 14px;
+    padding: 8px 16px 12px;
+  }
+  .opponents-bar {
+    grid-area: opponents;
+    gap: 10px;
+    padding: 4px 0 1px;
+  }
+
+  /* 2-Player (1 Opponent): Full-width horizontal banner card */
+  .opponents-bar[data-opp-count="1"] .seat-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 16px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-head {
+    flex: 0 0 auto;
+    gap: 12px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-name {
+    font-size: 16px;
+  }
+  .opponents-bar[data-opp-count="1"] .hearts-row {
+    font-size: 15px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-items-grid {
+    flex: 1;
+    max-width: 580px;
+    gap: 6px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-items-grid.empty-items {
+    justify-content: flex-end;
+  }
+  .opponents-bar[data-opp-count="1"] .mini-item-chip {
+    padding: 5px 8px;
+  }
+  .opponents-bar[data-opp-count="1"] .mini-item-chip .m-ico {
+    font-size: 15px;
+  }
+  .opponents-bar[data-opp-count="1"] .mini-item-chip .m-lbl {
+    font-size: 12px;
+  }
+
+  /* 3-Player (2 Opponents) */
+  .opponents-bar[data-opp-count="2"] .seat-card {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-name {
+    font-size: 15px;
+  }
+  .opponents-bar[data-opp-count="2"] .hearts-row {
+    font-size: 14px;
+  }
+  .opponents-bar[data-opp-count="2"] .mini-item-chip {
+    padding: 4px 6px;
+  }
+  .opponents-bar[data-opp-count="2"] .mini-item-chip .m-ico {
+    font-size: 14px;
+  }
+  .opponents-bar[data-opp-count="2"] .mini-item-chip .m-lbl {
+    font-size: 11.5px;
+  }
+
+  /* 4-Player (3 Opponents): Full-width 3 equal cards, single-row header + 4x2 labeled items */
+  .opponents-bar[data-opp-count="3"] .seat-card {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-name {
+    font-size: 13.5px;
+  }
+  .opponents-bar[data-opp-count="3"] .hearts-row {
+    font-size: 12.5px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-items-grid {
+    gap: 4px;
+  }
+  .opponents-bar[data-opp-count="3"] .mini-item-chip {
+    padding: 3px 4px;
+    gap: 2px;
+  }
+  .opponents-bar[data-opp-count="3"] .mini-item-chip .m-ico {
+    font-size: 13px;
+  }
+  .opponents-bar[data-opp-count="3"] .mini-item-chip .m-lbl {
+    font-size: 10.5px;
+  }
+
+  /* Left Column: Tabletop Stage */
+  .center-stage {
+    grid-area: stage;
+    padding: 11px 14px;
+    gap: 9px;
+    border-radius: 24px;
+  }
+  .cannon-arena {
+    height: 170px;
+    padding: 22px 0 4px;
+  }
+  .cannon-wrap {
+    width: 184px;
+    height: 100px;
+  }
+  .tf-step {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .reload-shell-card {
+    width: 56px;
+    height: 80px;
+  }
+  .shell-card-icon {
+    font-size: 24px;
+  }
+  .shell-card-label {
+    font-size: 12px;
+  }
+
+  /* Right Column: Local Player Dock with 2x4 Plush Horizontal Item Cards */
+  .player-dock {
+    grid-area: controls;
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 24px;
+  }
+  .player-dock .me-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .player-dock .me-name {
+    font-size: 15px;
+  }
+  .player-dock .hand-wrap {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .player-dock .hand-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .player-dock .item-slot {
+    min-height: 0;
+    height: 100%;
+    padding: 8px 12px;
+    border-radius: 15px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 10px;
+  }
+  .player-dock .item-slot.empty-slot {
+    justify-content: center;
+  }
+  .player-dock .item-slot .ico {
+    font-size: 26px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(126, 98, 184, 0.09);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .player-dock .item-slot.empty-slot .ico {
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 14px;
+  }
+  .player-dock .item-slot .item-meta {
+    align-items: flex-start;
+    flex: 1;
+    gap: 2px;
+  }
+  .player-dock .item-slot .lbl {
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .player-dock .item-slot .tag {
+    display: block;
+    font-size: 11.5px;
+  }
+  .player-dock .shoot-bar {
+    gap: 9px;
+  }
+  .player-dock .shoot-btn {
+    padding: 11px 12px;
+    border-radius: 16px;
+  }
+  .player-dock .shoot-btn-main {
+    font-size: 14.5px;
+  }
+  .player-dock .shoot-btn-sub {
+    font-size: 11px;
+  }
+}
+
+/* Mobile Portrait & Narrow Viewports (<768px) */
+@media (max-width: 767px) {
+  .game-header {
+    min-height: 40px;
+    padding: 4px 10px;
+  }
+  .game-header .icon-btn {
+    padding: 4px 8px;
+    font-size: 12.5px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-card {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-items-grid {
+    gap: 4px;
+  }
+  .opponents-bar[data-opp-count="1"] .mini-item-chip {
+    padding: 3px 4px;
+  }
+
+  .opponents-bar[data-opp-count="2"] {
+    gap: 6px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-card {
+    padding: 6px 8px;
+    gap: 5px;
+    border-radius: 15px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-avatar {
+    width: 24px;
+    height: 24px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-name {
+    font-size: 12.5px;
+  }
+  .opponents-bar[data-opp-count="2"] .hearts-row {
+    font-size: 11.5px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-items-grid {
+    gap: 3px;
+  }
+  .opponents-bar[data-opp-count="2"] .mini-item-chip {
+    padding: 2px 0;
+    height: 23px;
+    border-radius: 7px;
+  }
+  .opponents-bar[data-opp-count="2"] .mini-item-chip .m-lbl {
+    display: none;
+  }
+
+  .opponents-bar[data-opp-count="3"] {
+    gap: 5px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-card {
+    padding: 5px 6px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-identity {
+    gap: 4px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-avatar {
+    width: 22px;
+    height: 22px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-name {
+    font-size: 11.5px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-badge {
+    padding: 1px 4px;
+    font-size: 9px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-badge.aim {
+    top: -8px;
+    right: 5px;
+    padding: 1px 5px;
+    font-size: 9px;
+  }
+  .opponents-bar[data-opp-count="3"] .hearts-row {
+    font-size: 10px;
+    gap: 1px;
+  }
+  .opponents-bar[data-opp-count="2"] .seat-hearts-wrap,
+  .opponents-bar[data-opp-count="3"] .seat-hearts-wrap {
+    width: 100%;
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-items-grid {
+    gap: 3px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-items-grid.empty-items {
+    min-height: 20px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-items-empty-hint {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+  .opponents-bar[data-opp-count="3"] .mini-item-chip {
+    padding: 0;
+    height: 20px;
+    border-radius: 6px;
+  }
+  .opponents-bar[data-opp-count="3"] .mini-item-chip .m-ico {
+    font-size: 12px;
+  }
+  .opponents-bar[data-opp-count="3"] .mini-item-chip .m-lbl {
+    display: none;
+  }
+
+  .me-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .me-name {
+    font-size: 13px;
+  }
+  .dock-me .hearts-row {
+    font-size: 12px;
+  }
+  .reload-shell-card {
+    width: 40px;
+    height: 58px;
+  }
+  .shell-card-icon {
+    font-size: 17px;
+  }
+  .shell-card-label {
+    font-size: 10px;
+  }
+  .reload-tray-overlay {
+    gap: 9px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-height: 680px) and (max-width: 767px) {
+  .cannon-arena { height: 78px; padding: 10px 0 2px; }
+  .cannon-wrap { width: 124px; height: 66px; }
+  .item-slot { min-height: 42px; padding: 4px 2px; }
+  .item-slot .ico { font-size: 17px; }
 }
 </style>
 </head>
@@ -2417,7 +3013,7 @@ html, body {
     </div>
   </section>
 
-  <!-- ==================== SCREEN 5: GAME TABLE (CALM MINIMALIST v1.3) ==================== -->
+  <!-- ==================== SCREEN 5: GAME TABLE (CALM FULL-UTILIZATION v1.4) ==================== -->
   <section id="screen-game" class="screen">
     <header class="game-header">
       <div class="header-left">
@@ -2436,10 +3032,10 @@ html, body {
     </header>
 
     <main class="game-main">
-      <!-- Opponents Area -->
-      <div id="opponents-bar" class="opponents-bar"></div>
+      <!-- Opponents Area (Full-Width Adaptive Grid) -->
+      <div id="opponents-bar" class="opponents-bar" data-opp-count="1"></div>
 
-      <!-- Center Tabletop Stage -->
+      <!-- Center / Left Tabletop Stage -->
       <div class="center-stage">
         <div class="chamber-strip">
           <div class="chamber-counts">
@@ -2491,9 +3087,22 @@ html, body {
               <line x1="132" y1="51" x2="180" y2="51" stroke="rgba(255,255,255,0.42)" stroke-width="3.5" stroke-linecap="round"/>
             </svg>
           </div>
-          <div id="action-status-pill" class="action-status-pill">
-            <span id="action-status-text" class="status-text">准备发牌…</span>
+        </div>
+
+        <!-- Scrollable Per-Turn Multi-Step Action Feed -->
+        <div id="turn-feed" class="turn-feed" aria-live="polite">
+          <div class="turn-feed-header">
+            <div class="tf-actor">
+              <div id="tf-avatar" class="tf-avatar" style="display:none;"></div>
+              <span id="tf-title" class="tf-title">准备发牌…</span>
+              <span id="tf-prev-tag" class="tf-prev-tag" style="display:none;"></span>
+            </div>
+            <div class="tf-meta">
+              <span id="tf-count" class="tf-count">0 步</span>
+              <button id="tf-skip-btn" class="tf-skip-btn" style="display:none;" onclick="StageCue.skipCurrent()">跳过 ⏭</button>
+            </div>
           </div>
+          <div id="turn-feed-list" class="turn-feed-list"></div>
         </div>
 
         <!-- Reload Shell Tray (Tabletop Red/Blue Shell Card Ritual) -->
@@ -2511,27 +3120,24 @@ html, body {
       <div id="player-dock" class="player-dock">
         <div class="dock-header">
           <div id="dock-me-anchor" class="dock-me">
-            <div id="me-avatar" style="width:44px;height:44px;flex-shrink:0;"></div>
-            <div>
-              <div style="display:flex;align-items:center;gap:6px;font-weight:900;font-size:15px;">
-                <span id="me-name">我</span>
-                <span id="me-badges"></span>
-              </div>
-              <div id="me-hearts" class="hearts-row"></div>
+            <div id="me-avatar" class="me-avatar"></div>
+            <div class="me-inline-meta">
+              <span id="me-name" class="me-name">我</span>
+              <span id="me-hearts" class="hearts-row"></span>
+              <span id="me-badges"></span>
             </div>
           </div>
-          <div id="secret-intel-wrap" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
-        </div>
-
-        <div>
-          <div class="hand-header">
-            <span>🎒 道具</span>
-            <span id="me-hand-count">0 / 8</span>
+          <div class="dock-header-right">
+            <div id="secret-intel-wrap" class="secret-intel-wrap"></div>
+            <span class="hand-count-pill">🎒 道具 <span id="me-hand-count">0/8</span></span>
           </div>
-          <div id="hand-grid" class="hand-grid" style="margin-top:5px;"></div>
         </div>
 
-        <div id="shoot-bar" class="shoot-bar"></div>
+        <div class="hand-wrap">
+          <div id="hand-grid" class="hand-grid"></div>
+        </div>
+
+        <div id="shoot-bar" class="shoot-bar" data-btn-count="2"></div>
       </div>
     </main>
   </section>
@@ -2629,61 +3235,71 @@ html, body {
 
   const ITEMS = {
     MAGNIFIER: {
-      id: 'MAGNIFIER', name: '放大镜', emoji: '🔍',
+      id: 'MAGNIFIER', name: '放大镜', chipName: '放大镜', emoji: '🔍',
+      microTag: '看下发',
       shortDesc: '秘密查看当前子弹',
       detailDesc: '秘密查看当前枪膛这发是🔴实弹还是🔵空包弹，只有你能看到！',
       isAdvanced: false, only3Plus: false, needsOpponent: false, needsSteal: false
     },
     SODA_EJECT: {
-      id: 'SODA_EJECT', name: '啤酒', emoji: '🍺',
+      id: 'SODA_EJECT', name: '啤酒', chipName: '啤酒', emoji: '🍺',
+      microTag: '退1发',
       shortDesc: '退掉当前子弹',
       detailDesc: '退掉当前枪膛这发子弹并向全员公开属性，直接跳过该发。',
       isAdvanced: false, only3Plus: false, needsOpponent: false, needsSteal: false
     },
     ENERGY_CAKE: {
-      id: 'ENERGY_CAKE', name: '香烟', emoji: '🚬',
+      id: 'ENERGY_CAKE', name: '香烟', chipName: '香烟', emoji: '🚬',
+      microTag: '回1血',
       shortDesc: '回复1点生命',
       detailDesc: '回复 1 点生命值（不超过生命值上限）。',
       isAdvanced: false, only3Plus: false, needsOpponent: false, needsSteal: false
     },
     DOUBLE_BOLT: {
-      id: 'DOUBLE_BOLT', name: '手锯', emoji: '🪚',
+      id: 'DOUBLE_BOLT', name: '手锯', chipName: '手锯', emoji: '🪚',
+      microTag: '双倍×2',
       shortDesc: '本发实弹伤害×2',
       detailDesc: '锯短枪管！当前这发若为实弹伤害×2（扣 2 点生命），发射后重置，不可叠加。',
       isAdvanced: false, only3Plus: false, needsOpponent: false, needsSteal: false
     },
     FREEZE_CLOCK: {
-      id: 'FREEZE_CLOCK', name: '干扰器', emoji: '⛓️',
+      id: 'FREEZE_CLOCK', name: '干扰器', chipName: '干扰器', emoji: '⛓️',
+      microTag: '锁对手',
       shortDesc: '跳过对手下回合',
       detailDesc: '指定一名对手跳过其下一回合（不能重复限制）。',
       isAdvanced: false, only3Plus: false, needsOpponent: true, needsSteal: false
     },
     REVERSE_REMOTE: {
-      id: 'REVERSE_REMOTE', name: '遥控器', emoji: '🔄',
+      id: 'REVERSE_REMOTE', name: '遥控器', chipName: '遥控器', emoji: '🔄',
+      microTag: '转方向',
       shortDesc: '反转行动方向',
       detailDesc: '仅 3～4 人局出现：立刻反转行动顺序（顺时针 ↔ 逆时针）。',
       isAdvanced: false, only3Plus: true, needsOpponent: false, needsSteal: false
     },
     MAGIC_FLIPPER: {
-      id: 'MAGIC_FLIPPER', name: '逆转器', emoji: '🔀',
+      id: 'MAGIC_FLIPPER', name: '逆转器', chipName: '逆转器', emoji: '🔀',
+      microTag: '反转子弹',
       shortDesc: '反转当前子弹属性',
       detailDesc: '秘密反转当前枪膛内这发子弹属性（实弹 ↔ 空包弹）！',
       isAdvanced: true, only3Plus: false, needsOpponent: false, needsSteal: false
     },
     PROPHECY_WALKIE: {
-      id: 'PROPHECY_WALKIE', name: '一次性手机', emoji: '📱',
+      id: 'PROPHECY_WALKIE', name: '一次性手机', chipName: '手机', emoji: '📱',
+      microTag: '预知1发',
       shortDesc: '预知随机一发子弹',
       detailDesc: '秘密预知剩余子弹中随机某一发的位置和类型（例如「第3发是实弹」）。',
       isAdvanced: true, only3Plus: false, needsOpponent: false, needsSteal: false
     },
     MAGNET_GLOVE: {
-      id: 'MAGNET_GLOVE', name: '肾上腺素', emoji: '💉',
+      id: 'MAGNET_GLOVE', name: '肾上腺素', chipName: '肾上腺', emoji: '💉',
+      microTag: '偷道具',
       shortDesc: '偷对手道具立刻用',
       detailDesc: '偷走任意对手的 1 件非肾上腺素道具并立刻使用！',
       isAdvanced: true, only3Plus: false, needsOpponent: true, needsSteal: true
     },
     MYSTERY_CANDY: {
-      id: 'MYSTERY_CANDY', name: '过期药品', emoji: '💊',
+      id: 'MYSTERY_CANDY', name: '过期药品', chipName: '过期药', emoji: '💊',
+      microTag: '回2或扣1',
       shortDesc: '50%回2血/50%扣1血',
       detailDesc: '50% 概率回复 2 点生命，50% 概率扣除 1 点生命！',
       isAdvanced: true, only3Plus: false, needsOpponent: false, needsSteal: false
@@ -3143,7 +3759,238 @@ html, body {
   };
 
   /* ============================================================================
-   * 5B. CALM IN-PLACE STAGE CUE QUEUE (NO FLASHING POPUPS, SHOW DON'T TELL)
+   * 5B. TURN ACTION FEED (SCROLLABLE MULTI-STEP PER-TURN TIMELINE v1.4)
+   * ========================================================================== */
+  const TurnFeed = {
+    actorId: null,
+    actorName: '',
+    actorAvatar: 0,
+    isPrevTurn: false,
+    steps: [],
+    _nextId: 1,
+    _lastRenderedStepCount: -1,
+    _lastRenderedLastId: -1,
+
+    reset() {
+      this.actorId = null;
+      this.actorName = '';
+      this.actorAvatar = 0;
+      this.isPrevTurn = false;
+      this.steps = [];
+      this._nextId = 1;
+      this._lastRenderedStepCount = -1;
+      this._lastRenderedLastId = -1;
+      this.render();
+    },
+
+    _findPlayer(playerId) {
+      const s = App.gameState;
+      if (!s || !playerId) return null;
+      return s.players.find(p => p.id === playerId) || null;
+    },
+
+    showThinking(player) {
+      if (!player) return;
+      if (this.actorId !== player.id || this.isPrevTurn) {
+        this.actorId = player.id;
+        this.actorName = player.name;
+        this.actorAvatar = player.avatarIndex;
+        this.isPrevTurn = false;
+        this.steps = [];
+      }
+      const last = this.steps[this.steps.length - 1];
+      if (last && last.isThinking) {
+        this.render();
+        return;
+      }
+      this.steps.push({
+        id: this._nextId++,
+        seq: this.steps.length + 1,
+        icon: '💭',
+        text: '思考下一步…',
+        tone: 'item',
+        isThinking: true,
+        isSystem: false
+      });
+      this.render();
+    },
+
+    addStep({ actorId = null, icon = '✨', text = '', tone = '', isSystem = false } = {}) {
+      if (!text) return;
+      const p = this._findPlayer(actorId);
+      if (p) {
+        if (this.actorId !== p.id || this.isPrevTurn) {
+          this.actorId = p.id;
+          this.actorName = p.name;
+          this.actorAvatar = p.avatarIndex;
+          this.isPrevTurn = false;
+          this.steps = [];
+        }
+      }
+      // Replace trailing "thinking" placeholder so it doesn't clutter the timeline
+      if (this.steps.length > 0 && this.steps[this.steps.length - 1].isThinking) {
+        this.steps.pop();
+      }
+      this.steps.push({
+        id: this._nextId++,
+        seq: this.steps.length + 1,
+        icon: icon || '✨',
+        text,
+        tone: isSystem ? 'round' : tone,
+        isThinking: false,
+        isSystem: !!isSystem
+      });
+      this.render();
+    },
+
+    addRoundBanner(roundNumber, boomCount, bubbleCount, dealtItemCount) {
+      const rn = roundNumber || 1;
+      const b = Math.max(0, Number(boomCount) || 0);
+      const u = Math.max(0, Number(bubbleCount) || 0);
+      const d = Math.max(0, Number(dealtItemCount) || 0);
+      const txt = d > 0
+        ? `第 ${rn} 轮：${b} 实弹 · ${u} 空包弹（各发 ${d} 道具）`
+        : `第 ${rn} 轮：${b} 实弹 · ${u} 空包弹`;
+      if (rn === 1 && this.steps.length === 0) {
+        this.actorId = null;
+        this.actorName = '';
+        this.isPrevTurn = false;
+      }
+      const last = this.steps[this.steps.length - 1];
+      if (last && last.isSystem && last.text === txt) {
+        this.render();
+        return;
+      }
+      this.addStep({ actorId: null, icon: '🎴', text: txt, tone: 'round', isSystem: true });
+    },
+
+    syncHeader(state, me, isMyTurn) {
+      if (!state) return;
+      if (isMyTurn && this.actorId && me && this.actorId !== me.id) {
+        // Keep previous player's full multi-step combo visible until human takes first action
+        this.isPrevTurn = true;
+      }
+      this.render(state, me, isMyTurn);
+    },
+
+    render(stateArg, meArg, isMyTurnArg) {
+      const s = stateArg || App.gameState;
+      const headerEl = document.querySelector('#turn-feed .turn-feed-header');
+      const avEl = document.getElementById('tf-avatar');
+      const titleEl = document.getElementById('tf-title');
+      const prevTagEl = document.getElementById('tf-prev-tag');
+      const countEl = document.getElementById('tf-count');
+      const skipBtn = document.getElementById('tf-skip-btn');
+      const listEl = document.getElementById('turn-feed-list');
+      if (!listEl || !titleEl) return;
+
+      const me = meArg || (s && (s.players.find(p => p.id === App.myPlayerId) || s.players[0])) || null;
+      const curr = s ? s.players[s.currentTurnIndex] : null;
+      const isMyTurn = typeof isMyTurnArg === 'boolean'
+        ? isMyTurnArg
+        : !!(s && s.phase === 'PLAYING' && curr && me && curr.id === me.id && !me.isEliminated && !Offline.aiBusy && !StageCue.isBusy());
+
+      let showMyTurnStyle = false;
+      let avatarIdx = this.actorAvatar;
+      let hasAvatar = false;
+      let titleText = '准备发牌…';
+      let prevTagText = '';
+
+      if (s && s.phase === 'GAME_OVER') {
+        const winners = s.players.filter(p => s.winnerIds.includes(p.id)).map(p => p.name).join(' & ');
+        titleText = `🏆 ${winners || '胜负已分'} 获胜`;
+        if (this.actorId && this.actorName) {
+          prevTagText = `终局：${this.actorName}`;
+        }
+      } else if (ReloadTray.active && s) {
+        titleText = `🎴 第 ${s.roundNumber} 轮 · 发子弹牌`;
+      } else if (isMyTurn && me) {
+        showMyTurnStyle = true;
+        hasAvatar = true;
+        avatarIdx = me.avatarIndex;
+        if (this.isPrevTurn && this.actorName) {
+          titleText = '⭐ 轮到你行动';
+          prevTagText = `上回合：${this.actorName}`;
+        } else if (this.actorId === me.id && this.steps.length > 0) {
+          titleText = `${me.name} · 本回合`;
+        } else {
+          titleText = '⭐ 轮到你行动';
+        }
+      } else if (this.actorId) {
+        hasAvatar = true;
+        avatarIdx = this.actorAvatar;
+        const suffix = (App.aiThinkingPlayerId === this.actorId) ? '思考中…' : '本回合';
+        titleText = `${this.actorName} · ${suffix}`;
+      } else if (curr) {
+        hasAvatar = true;
+        avatarIdx = curr.avatarIndex;
+        titleText = `${curr.name} · 回合`;
+      }
+
+      if (headerEl) headerEl.classList.toggle('is-my-turn', showMyTurnStyle);
+      if (avEl) {
+        if (hasAvatar) {
+          avEl.style.display = 'block';
+          avEl.innerHTML = renderDevilSvg(avatarIdx, { active: showMyTurnStyle });
+        } else {
+          avEl.style.display = 'none';
+          avEl.innerHTML = '';
+        }
+      }
+      titleEl.textContent = titleText;
+      if (prevTagEl) {
+        if (prevTagText) {
+          prevTagEl.style.display = 'inline-flex';
+          prevTagEl.textContent = prevTagText;
+        } else {
+          prevTagEl.style.display = 'none';
+          prevTagEl.textContent = '';
+        }
+      }
+
+      const realCount = this.steps.filter(st => !st.isThinking).length;
+      if (countEl) countEl.textContent = `${realCount} 步`;
+
+      if (skipBtn) {
+        const canSkip = !!(StageCue.current && StageCue.current.kind !== 'reload');
+        skipBtn.style.display = canSkip ? 'inline-flex' : 'none';
+      }
+
+      // Only rebuild DOM & auto-scroll when steps actually changed so user scroll is preserved
+      const lastId = this.steps.length > 0 ? this.steps[this.steps.length - 1].id : 0;
+      const needsListUpdate = (
+        this.steps.length !== this._lastRenderedStepCount ||
+        lastId !== this._lastRenderedLastId ||
+        listEl.children.length === 0
+      );
+
+      if (needsListUpdate) {
+        if (this.steps.length === 0) {
+          listEl.innerHTML = `<div class="tf-empty">本回合暂无动作，使用道具或开枪后会按步记录在这里 👇</div>`;
+        } else {
+          listEl.innerHTML = this.steps.map((st, idx) => {
+            const isLatest = idx === this.steps.length - 1;
+            const toneCls = st.tone ? ` tone-${st.tone}` : '';
+            const latestCls = isLatest ? ' latest' : '';
+            return `
+              <div class="tf-step${latestCls}${toneCls}">
+                <span class="tf-seq">${idx + 1}</span>
+                <span class="tf-ico">${st.icon}</span>
+                <span class="tf-text">${escapeHtml(st.text)}</span>
+              </div>`;
+          }).join('');
+        }
+        this._lastRenderedStepCount = this.steps.length;
+        this._lastRenderedLastId = lastId;
+        requestAnimationFrame(() => {
+          listEl.scrollTop = listEl.scrollHeight;
+        });
+      }
+    }
+  };
+
+  /* ============================================================================
+   * 5C. CALM IN-PLACE STAGE CUE QUEUE (NO FLASHING POPUPS, SHOW DON'T TELL)
    * ========================================================================== */
   const StageCue = {
     queue: [],
@@ -3186,18 +4033,8 @@ html, body {
       }
     },
 
-    setStatusText(text, tone = '') {
-      const pill = document.getElementById('action-status-pill');
-      const txtEl = document.getElementById('action-status-text');
-      if (!pill || !txtEl) return;
-      const nextCls = 'action-status-pill' + (tone ? ' tone-' + tone : '');
-      if (txtEl.textContent === text && pill.className === nextCls) return;
-      if (this.fadeTimer) { clearTimeout(this.fadeTimer); this.fadeTimer = null; }
-      pill.className = nextCls + ' fading';
-      this.fadeTimer = setTimeout(() => {
-        txtEl.textContent = text;
-        pill.classList.remove('fading');
-      }, 90);
+    setStatusText() {
+      // Replaced in v1.4 by scrollable TurnFeed; kept as safe no-op for compatibility
     },
 
     showItemCue(text, tone = '', durationMs = 1500) {
@@ -3226,6 +4063,7 @@ html, body {
       if (item.kind === 'reload') {
         this.activeAimTargetId = null;
         if (typeof item.onStart === 'function') item.onStart();
+        TurnFeed.addRoundBanner(item.roundNumber, item.boomCount, item.bubbleCount, item.dealtItemCount);
         ReloadTray.open({
           roundNumber: item.roundNumber,
           boomCount: item.boomCount,
@@ -3242,8 +4080,12 @@ html, body {
       if (typeof item.onStart === 'function') item.onStart();
 
       this.activeAimTargetId = item.aimTargetId || null;
-      if (item.text) {
-        this.setStatusText(item.text, item.tone || '');
+      if (item.feedStep) {
+        TurnFeed.addStep(item.feedStep);
+      } else if (item.text) {
+        TurnFeed.addStep({ actorId: item.actorId || null, icon: item.icon || '✨', text: item.text, tone: item.tone || '' });
+      } else {
+        TurnFeed.render();
       }
       if (item.itemCue) {
         this.showItemCue(item.itemCue, item.itemCueTone || '', Pacing.ms(1500));
@@ -4123,6 +4965,7 @@ html, body {
       this.lastFlipsObserved = 0;
       document.getElementById('return-settlement-bar').classList.remove('show');
       StageCue.clearAll(false);
+      TurnFeed.reset();
     },
 
     _shortName(state, playerId) {
@@ -4241,7 +5084,13 @@ html, body {
             tone: 'aim',
             aimTargetId: aimingNow,
             sound: 'aim',
-            durationMs: Pacing.ms(1350)
+            durationMs: Pacing.ms(1350),
+            feedStep: {
+              actorId: actor.id,
+              icon: '🎯',
+              text: `瞄准 → ${targetTxt}`,
+              tone: 'aim'
+            }
           });
         }
       } else if (!aimingNow) {
@@ -4319,6 +5168,7 @@ html, body {
           text: `🏆 ${winners || '胜负已分'} 获胜！`,
           tone: 'boom',
           durationMs: 2000,
+          feedStep: { actorId: null, icon: '🏆', text: `${winners || '胜负已分'} 获胜！`, tone: 'boom' },
           onDone: () => {
             this.gameOverShownForSeq = newState.actionSeq;
             UI.showGameOverModal(newState);
@@ -4347,6 +5197,7 @@ html, body {
 
       if (evt.type === 'SHOT_BOOM') {
         const dmg = evt.damage >= 2 ? 2 : 1;
+        const isSelf = evt.actorId && evt.actorId === evt.targetId;
         return {
           kind: 'shot',
           text: `💥 实弹！${target} -${dmg}❤️`,
@@ -4355,7 +5206,13 @@ html, body {
           aimTargetId: evt.targetId,
           seatFloat: { playerId: evt.targetId, text: `-${dmg}❤️`, kind: 'dmg' },
           sound: 'boom',
-          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600)
+          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600),
+          feedStep: {
+            actorId: evt.actorId,
+            icon: '💥',
+            text: isSelf ? `射向自己：实弹！-${dmg}❤️` : `射向 ${target}：实弹！-${dmg}❤️`,
+            tone: 'boom'
+          }
         };
       }
 
@@ -4368,7 +5225,13 @@ html, body {
           aimTargetId: evt.actorId,
           seatFloat: { playerId: evt.actorId, text: '安全', kind: 'safe' },
           sound: 'bubble',
-          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600)
+          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600),
+          feedStep: {
+            actorId: evt.actorId,
+            icon: '💨',
+            text: '射向自己：空包弹！安全并再动一次',
+            tone: 'bubble'
+          }
         };
       }
 
@@ -4381,7 +5244,13 @@ html, body {
           aimTargetId: evt.targetId,
           seatFloat: { playerId: evt.targetId, text: '安全', kind: 'safe' },
           sound: 'bubble',
-          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600)
+          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600),
+          feedStep: {
+            actorId: evt.actorId,
+            icon: '💨',
+            text: `射向 ${target}：空包弹，安全`,
+            tone: 'bubble'
+          }
         };
       }
 
@@ -4396,7 +5265,8 @@ html, body {
             tone: 'item',
             itemCue: '🔍 查看子弹',
             sound: 'item',
-            durationMs: isMe ? 350 : Pacing.ms(1450)
+            durationMs: isMe ? 350 : Pacing.ms(1450),
+            feedStep: { actorId: evt.actorId, icon: '🔍', text: '使用放大镜，秘密查看当前子弹', tone: 'item' }
           };
         }
         if (itType === 'PROPHECY_WALKIE') {
@@ -4406,7 +5276,8 @@ html, body {
             tone: 'item',
             itemCue: '📱 预知子弹',
             sound: 'item',
-            durationMs: isMe ? 350 : Pacing.ms(1450)
+            durationMs: isMe ? 350 : Pacing.ms(1450),
+            feedStep: { actorId: evt.actorId, icon: '📱', text: '接听一次性手机，预知随机一发', tone: 'item' }
           };
         }
         if (itType === 'SODA_EJECT') {
@@ -4418,19 +5289,26 @@ html, body {
             itemCue: isBoom ? '🍺 → 🔴实弹' : '🍺 → 🔵空弹',
             itemCueTone: isBoom ? 'boom' : 'bubble',
             sound: 'item',
-            durationMs: Pacing.ms(1600)
+            durationMs: Pacing.ms(1600),
+            feedStep: {
+              actorId: evt.actorId,
+              icon: '🍺',
+              text: isBoom ? '使用啤酒，退掉 🔴实弹' : '使用啤酒，退掉 🔵空包弹',
+              tone: isBoom ? 'boom' : 'bubble'
+            }
           };
         }
         if (itType === 'ENERGY_CAKE') {
           return {
             kind: 'item',
             text: `${actor} 使用 🚬香烟 +1❤️`,
-            tone: 'item',
+            tone: 'heal',
             itemCue: '🚬 +1❤️',
             itemCueTone: 'heal',
             seatFloat: { playerId: evt.actorId, text: '+1❤️', kind: 'heal' },
             sound: 'heal',
-            durationMs: Pacing.ms(1450)
+            durationMs: Pacing.ms(1450),
+            feedStep: { actorId: evt.actorId, icon: '🚬', text: '使用香烟，回复 +1❤️', tone: 'heal' }
           };
         }
         if (itType === 'DOUBLE_BOLT') {
@@ -4441,7 +5319,8 @@ html, body {
             itemCue: '🪚 ×2',
             itemCueTone: 'boom',
             sound: 'item',
-            durationMs: Pacing.ms(1500)
+            durationMs: Pacing.ms(1500),
+            feedStep: { actorId: evt.actorId, icon: '🪚', text: '使用手锯，本发实弹伤害 ×2', tone: 'boom' }
           };
         }
         if (itType === 'FREEZE_CLOCK') {
@@ -4452,7 +5331,8 @@ html, body {
             itemCue: '⛓️ 跳过',
             seatFloat: { playerId: evt.targetId, text: '⛓️ 跳过', kind: 'neutral' },
             sound: 'freeze',
-            durationMs: Pacing.ms(1500)
+            durationMs: Pacing.ms(1500),
+            feedStep: { actorId: evt.actorId, icon: '⛓️', text: `对 ${target} 使用干扰器（下回合跳过）`, tone: 'item' }
           };
         }
         if (itType === 'REVERSE_REMOTE') {
@@ -4463,7 +5343,8 @@ html, body {
             tone: 'item',
             itemCue: `🔄 ${dirSym}`,
             sound: 'item',
-            durationMs: Pacing.ms(1400)
+            durationMs: Pacing.ms(1400),
+            feedStep: { actorId: evt.actorId, icon: '🔄', text: `按下遥控器，行动方向反转 ${dirSym}`, tone: 'item' }
           };
         }
         if (itType === 'MAGIC_FLIPPER') {
@@ -4473,7 +5354,8 @@ html, body {
             tone: 'item',
             itemCue: '🔀 弹药逆转',
             sound: 'item',
-            durationMs: Pacing.ms(1450)
+            durationMs: Pacing.ms(1450),
+            feedStep: { actorId: evt.actorId, icon: '🔀', text: '使用逆转器，反转当前子弹属性', tone: 'item' }
           };
         }
         if (itType === 'MAGNET_GLOVE') {
@@ -4484,7 +5366,13 @@ html, body {
             tone: 'item',
             itemCue: stMeta ? `💉 → ${stMeta.emoji}` : '💉 偷取',
             sound: 'item',
-            durationMs: Pacing.ms(1150)
+            durationMs: Pacing.ms(1150),
+            feedStep: {
+              actorId: evt.actorId,
+              icon: '💉',
+              text: `用肾上腺素偷取 ${target} 的 ${stMeta ? stMeta.emoji + stMeta.name : '道具'}`,
+              tone: 'item'
+            }
           };
         }
         if (itType === 'MYSTERY_CANDY') {
@@ -4497,18 +5385,20 @@ html, body {
               itemCueTone: 'boom',
               seatFloat: { playerId: evt.actorId, text: '-1❤️', kind: 'dmg' },
               sound: 'boom',
-              durationMs: isFinalBlow ? 2000 : Pacing.ms(1500)
+              durationMs: isFinalBlow ? 2000 : Pacing.ms(1500),
+              feedStep: { actorId: evt.actorId, icon: '💊', text: '吃下过期药品，拉肚子 -1❤️', tone: 'boom' }
             };
           }
           return {
             kind: 'item',
             text: `💊 ${actor} 过期药 +2❤️`,
-            tone: 'item',
+            tone: 'heal',
             itemCue: '💊 +2❤️',
             itemCueTone: 'heal',
             seatFloat: { playerId: evt.actorId, text: '+2❤️', kind: 'heal' },
             sound: 'heal',
-            durationMs: Pacing.ms(1500)
+            durationMs: Pacing.ms(1500),
+            feedStep: { actorId: evt.actorId, icon: '💊', text: '吃下过期药品，运气爆棚 +2❤️', tone: 'heal' }
           };
         }
         const meta = itType && ITEMS[itType];
@@ -4518,7 +5408,8 @@ html, body {
           tone: 'item',
           itemCue: meta ? meta.emoji : '✨',
           sound: 'item',
-          durationMs: Pacing.ms(1400)
+          durationMs: Pacing.ms(1400),
+          feedStep: { actorId: evt.actorId, icon: meta ? meta.emoji : '✨', text: `使用 ${meta ? meta.name : '道具'}`, tone: 'item' }
         };
       }
 
@@ -4529,7 +5420,8 @@ html, body {
           tone: 'item',
           seatFloat: { playerId: evt.targetId, text: '跳过', kind: 'neutral' },
           sound: 'freeze',
-          durationMs: Pacing.ms(1350)
+          durationMs: Pacing.ms(1350),
+          feedStep: { actorId: null, icon: '⛓️', text: `${target} 被干扰器限制，跳过本回合`, tone: 'item' }
         };
       }
 
@@ -4537,10 +5429,11 @@ html, body {
         return {
           kind: 'info',
           text: `💖 ${target} 满血复活`,
-          tone: 'item',
+          tone: 'heal',
           seatFloat: { playerId: evt.targetId, text: '满血复活', kind: 'heal' },
           sound: 'heal',
-          durationMs: Pacing.ms(1350)
+          durationMs: Pacing.ms(1350),
+          feedStep: { actorId: null, icon: '💖', text: `${target} 扣 1 分满血复活`, tone: 'heal' }
         };
       }
 
@@ -4550,7 +5443,8 @@ html, body {
           text: `💫 ${target} 出局！`,
           tone: 'boom',
           sound: 'boom',
-          durationMs: 2000
+          durationMs: 2000,
+          feedStep: { actorId: null, icon: '💫', text: `${target} 生命归零出局！`, tone: 'boom' }
         };
       }
 
@@ -5270,6 +6164,7 @@ html, body {
     runAiStep(aiPlayer) {
       this.aiBusy = true;
       App.aiThinkingPlayerId = aiPlayer.id;
+      TurnFeed.showThinking(aiPlayer);
       GameView.render();
 
       // Step 1: Calm AI thinking pause (1.4s)
@@ -5588,27 +6483,14 @@ html, body {
       if (cannonWrap) cannonWrap.classList.toggle('double-active', !!s.isDoubleDamageActive);
       this.updateCannonAim(StageCue.activeAimTargetId || s.aimingTargetId || null);
 
-      // Default single-line status pill (only when no active action cue is playing)
-      if (!StageCue.current) {
-        if (s.phase === 'GAME_OVER') {
-          const winners = s.players.filter(p => s.winnerIds.includes(p.id)).map(p => p.name).join(' & ');
-          StageCue.setStatusText(`🏆 ${winners || '胜负已分'} 获胜`, '');
-        } else if (ReloadTray.active) {
-          StageCue.setStatusText(`第 ${s.roundNumber} 轮 · 发子弹牌`, 'item');
-        } else if (isMyTurn) {
-          StageCue.setStatusText('⭐ 轮到你行动', 'my-turn');
-        } else if (curr) {
-          const shortCurr = App._shortName(s, curr.id);
-          StageCue.setStatusText(
-            App.aiThinkingPlayerId === curr.id ? `${shortCurr} 思考中…` : `${shortCurr} 回合`,
-            ''
-          );
-        }
-      }
+      // Sync Turn Action Feed header (preserves previous turn steps until human acts)
+      TurnFeed.syncHeader(s, me, isMyTurn);
 
-      // Opponents Bar (Minimalist: Q-Avatar + Name + Hearts + Item Icons + 2-char Badge)
+      // Opponents Bar (Full-Width Adaptive 1/2/3 Cols + Avatar/Name Same Row + Multi-Row Items Grid)
       const opps = s.players.filter(p => p.id !== me.id);
       const oppBar = document.getElementById('opponents-bar');
+      const oppCountAttr = String(Math.max(1, Math.min(3, opps.length)));
+      oppBar.setAttribute('data-opp-count', oppCountAttr);
       const aimedId = StageCue.activeAimTargetId || s.aimingTargetId || null;
       oppBar.innerHTML = opps.map(p => {
         const isTurn = s.phase === 'PLAYING' && curr && curr.id === p.id;
@@ -5628,30 +6510,34 @@ html, body {
           (p.isFrozen && !p.isEliminated ? '<span class="seat-badge frozen">⛓️ 跳过</span>' : '') +
           (p.isEliminated ? '<span class="seat-badge out">出局</span>' : '');
 
-        const miniItems = p.items.map(itKey => {
-          const it = ITEMS[itKey];
-          return `<span class="mini-item-chip" title="${it ? it.name : itKey}">${it ? it.emoji : '✨'}</span>`;
-        }).join('');
+        const hasItems = p.items.length > 0;
+        const itemsGridCls = hasItems ? 'seat-items-grid' : 'seat-items-grid empty-items';
+        const itemsHtml = hasItems
+          ? p.items.map(itKey => {
+              const it = ITEMS[itKey];
+              const lbl = it ? (it.chipName || this._shortItemLabel(it)) : itKey;
+              return `<span class="mini-item-chip" title="${it ? it.name + '：' + it.shortDesc : itKey}"><span class="m-ico">${it ? it.emoji : '✨'}</span><span class="m-lbl">${escapeHtml(lbl)}</span></span>`;
+            }).join('')
+          : `<span class="seat-items-empty-hint">暂无道具</span>`;
 
         const clickAttr = (isMyTurn && !p.isEliminated) ? `onclick="GameView.confirmShoot('${p.id}')"` : '';
 
         return `
           <div class="${cls}" data-pid="${p.id}" ${clickAttr}>
             ${isAimed ? '<span class="seat-badge aim">🎯 瞄准</span>' : ''}
-            <div class="seat-top">
-              <div style="width:42px;height:42px;flex-shrink:0;">
-                ${renderDevilSvg(p.avatarIndex, { active: isTurn, frozen: p.isFrozen, eliminated: p.isEliminated })}
-              </div>
-              <div class="seat-info">
-                <div class="seat-name-row">
-                  <span class="seat-name">${escapeHtml(p.name)}</span>
-                  ${statusBadges}
-                  ${scoreBadge}
+            <div class="seat-head">
+              <div class="seat-identity">
+                <div class="seat-avatar">
+                  ${renderDevilSvg(p.avatarIndex, { active: isTurn, frozen: p.isFrozen, eliminated: p.isEliminated })}
                 </div>
+                <span class="seat-name">${escapeHtml(p.name)}</span>
+              </div>
+              <div class="seat-hearts-wrap">
                 <div class="hearts-row">${hearts}</div>
+                ${(statusBadges || scoreBadge) ? `<span class="seat-badges-inline">${statusBadges}${scoreBadge}</span>` : ''}
               </div>
             </div>
-            <div class="seat-items-mini">${miniItems}</div>
+            <div class="${itemsGridCls}">${itemsHtml}</div>
           </div>`;
       }).join('');
 
@@ -5689,8 +6575,8 @@ html, body {
         return `<span class="secret-chip" onclick="UI.toast('仅你可见：${posTxt}是${bTxt}')">🤫 ${posTxt}:${bTxt}</span>`;
       }).join('');
 
-      // 8-Slot Hand Grid (Icon + Short Name Only)
-      document.getElementById('me-hand-count').textContent = `${me.items.length} / ${MAX_HAND_SIZE}`;
+      // 8-Slot Hand Grid (Mobile: 4x2 Icon+Name | iPad Landscape: 2x4 Plush Card Icon+Name+MicroTag)
+      document.getElementById('me-hand-count').textContent = `${me.items.length}/${MAX_HAND_SIZE}`;
       const handEl = document.getElementById('hand-grid');
       let handHtml = '';
       for (let i = 0; i < MAX_HAND_SIZE; i++) {
@@ -5701,28 +6587,35 @@ html, body {
           handHtml += `
             <div class="item-slot filled${disCls}" onclick="GameView.onTapHandItem(${i})">
               <div class="ico">${it.emoji}</div>
-              <div class="lbl">${this._shortItemLabel(it)}</div>
+              <div class="item-meta">
+                <div class="lbl">${this._shortItemLabel(it)}</div>
+                <div class="tag">${escapeHtml(it.microTag || it.shortDesc)}</div>
+              </div>
             </div>`;
         } else {
-          handHtml += `<div class="item-slot empty-slot"><div class="ico" style="font-size:13px;opacity:0.38;">·</div></div>`;
+          handHtml += `<div class="item-slot empty-slot"><div class="ico" style="opacity:0.42;">·</div></div>`;
         }
       }
       handEl.innerHTML = handHtml;
 
-      // Shoot Buttons Bar (Ultra-Concise 2-Line Buttons)
+      // Shoot Buttons Bar (Adaptive Grid for 1/2/3/4 buttons)
       const shootBar = document.getElementById('shoot-bar');
       if (s.phase === 'GAME_OVER') {
+        shootBar.setAttribute('data-btn-count', '1');
         shootBar.innerHTML = `
           <button class="btn btn-primary shoot-btn" onclick="UI.reopenGameOverModal()">
             <span class="shoot-btn-main">🏆 查看结算</span>
           </button>`;
       } else if (me.isEliminated) {
+        shootBar.setAttribute('data-btn-count', '1');
         shootBar.innerHTML = `
           <div style="width:100%;text-align:center;font-weight:800;color:var(--muted-ink);padding:10px;background:var(--lavender-bg);border-radius:14px;font-size:13px;">
             👀 已出局 · 观战中
           </div>`;
       } else {
         const aliveOpps = opps.filter(o => !o.isEliminated);
+        const btnCount = Math.min(4, 1 + aliveOpps.length);
+        shootBar.setAttribute('data-btn-count', String(btnCount));
         const oppSub = s.isDoubleDamageActive ? '双倍 ×2' : '实弹扣血';
         let btns = `
           <button class="btn btn-blue shoot-btn" ${isMyTurn ? '' : 'disabled'} onclick="GameView.executeShoot('${me.id}')">
@@ -6524,6 +7417,7 @@ html, body {
   window.Sound = Sound;
   window.Pacing = Pacing;
   window.ReloadTray = ReloadTray;
+  window.TurnFeed = TurnFeed;
   window.StageCue = StageCue;
   window.Spotlight = Spotlight;
 
