@@ -979,15 +979,15 @@ html, body {
 }
 
 
-/* ==================== GAME SCREEN (CALM FULL-UTILIZATION v1.4) ==================== */
+/* ==================== GAME SCREEN (EYE-FRIENDLY LARGE v1.5) ==================== */
 .game-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 44px;
+  min-height: 46px;
   padding: 5px 14px;
   gap: 8px;
-  background: rgba(255, 253, 251, 0.92);
+  background: rgba(255, 253, 251, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1.5px solid var(--border-soft);
   flex-shrink: 0;
@@ -1009,9 +1009,9 @@ html, body {
 .icon-btn {
   background: var(--lavender-bg);
   border: 1.5px solid var(--border-soft);
-  border-radius: 11px;
-  padding: 5px 9px;
-  font-size: 13px;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 14.5px;
   font-weight: 800;
   color: var(--deep-ink);
   cursor: pointer;
@@ -1030,6 +1030,99 @@ html, body {
   border-color: var(--sunshine);
   color: #7A5810;
 }
+.game-header .pill {
+  font-size: 14px;
+  padding: 5px 12px;
+}
+
+/* ==================== 5-TIER SPEED POPOVER MENU (v1.5) ==================== */
+.speed-popover {
+  position: fixed;
+  z-index: 115;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 212px;
+  max-width: calc(100vw - 20px);
+  padding: 8px;
+  background: #FFFDFB;
+  border: 2px solid #D7CAE9;
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(50, 42, 68, 0.18);
+  animation: popIn 0.15s ease;
+}
+.speed-popover.show {
+  display: flex;
+}
+.speed-popover-head {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--muted-ink);
+  padding: 3px 10px 5px;
+  border-bottom: 1px solid #EFE9F7;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.speed-opt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--deep-ink);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+.speed-opt-btn:hover {
+  background: #F6F2FC;
+}
+.speed-opt-btn:active {
+  transform: scale(0.98);
+}
+.speed-opt-btn.active {
+  background: var(--purple-soft);
+  border-color: #C4AFE8;
+  color: var(--purple-dark);
+}
+.speed-opt-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.speed-opt-ico {
+  font-size: 20px;
+  line-height: 1;
+  width: 24px;
+  text-align: center;
+}
+.speed-opt-rate {
+  font-size: 16px;
+  font-weight: 900;
+  min-width: 44px;
+}
+.speed-opt-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--muted-ink);
+}
+.speed-opt-btn.active .speed-opt-label {
+  color: var(--purple-dark);
+}
+.speed-opt-check {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--purple-dark);
+  min-width: 16px;
+  text-align: right;
+}
 
 .conn-dot {
   width: 8px;
@@ -1047,7 +1140,7 @@ html, body {
   min-height: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 7px;
+  gap: 6px;
   padding: 6px 8px 8px;
   max-width: 1400px;
   width: 100%;
@@ -1124,18 +1217,18 @@ html, body {
 .seat-identity {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   flex: 1;
 }
 .seat-avatar {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
 }
 .seat-name {
   font-weight: 900;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--deep-ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1151,19 +1244,22 @@ html, body {
 .seat-hearts-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   flex-shrink: 0;
 }
 .hearts-row {
   display: inline-flex;
   align-items: center;
-  gap: 1.5px;
-  font-size: 13px;
-  line-height: 1.1;
+  gap: 2px;
+  font-size: 18px;
+  line-height: 1.05;
   flex-wrap: nowrap;
 }
+.hearts-row span {
+  line-height: 1;
+}
 .heart-lost {
-  opacity: 0.24;
+  opacity: 0.26;
   filter: grayscale(1);
 }
 
@@ -1178,24 +1274,24 @@ html, body {
 .seat-items-grid.empty-items {
   display: flex;
   align-items: center;
-  min-height: 22px;
+  min-height: 26px;
 }
 .seat-items-empty-hint {
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--muted-ink);
-  opacity: 0.72;
+  opacity: 0.78;
   background: #F5F1FA;
   border: 1px dashed #DED5EC;
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: 999px;
 }
 .mini-item-chip {
   background: var(--lavender-bg);
   border: 1px solid #DFD5EE;
-  border-radius: 9px;
-  padding: 3px 5px;
-  font-size: 12px;
+  border-radius: 10px;
+  padding: 4px 5px;
+  font-size: 13px;
   line-height: 1.15;
   display: inline-flex;
   align-items: center;
@@ -1206,13 +1302,13 @@ html, body {
   white-space: nowrap;
 }
 .mini-item-chip .m-ico {
-  font-size: 13.5px;
+  font-size: 20px;
   line-height: 1;
   flex-shrink: 0;
 }
 .mini-item-chip .m-lbl {
-  font-size: 10.5px;
-  font-weight: 800;
+  font-size: 12.5px;
+  font-weight: 900;
   color: var(--deep-ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1222,18 +1318,19 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
   white-space: nowrap;
 }
 .seat-badge.aim {
   position: absolute;
-  top: -9px;
+  top: -10px;
   right: 10px;
   background: var(--boom-red);
   color: #fff;
+  font-size: 11.5px;
   box-shadow: 0 3px 8px rgba(223, 90, 98, 0.28);
   z-index: 4;
 }
@@ -1252,15 +1349,15 @@ html, body {
   left: 50%;
   top: -8px;
   transform: translate(-50%, 0);
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
   white-space: nowrap;
   pointer-events: none;
   z-index: 15;
   box-shadow: 0 4px 12px rgba(45, 35, 70, 0.14);
-  animation: seatFloatUp 1.35s ease-out forwards;
+  animation: seatFloatUp 1.5s ease-out forwards;
 }
 .seat-float-tag.dmg {
   background: #FCEAED;
@@ -1294,10 +1391,10 @@ html, body {
   background: linear-gradient(180deg, #FDFBF8 0%, #F7F3FA 100%);
   border: 2px solid var(--border-soft);
   border-radius: 22px;
-  padding: 9px 11px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   position: relative;
   min-height: 0;
   box-shadow: var(--shadow-card);
@@ -1310,25 +1407,25 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  background: rgba(243, 239, 248, 0.88);
+  background: rgba(243, 239, 248, 0.90);
   border: 1px solid var(--border-soft);
-  border-radius: 13px;
-  padding: 5px 10px;
+  border-radius: 14px;
+  padding: 6px 10px;
   flex-shrink: 0;
 }
 .chamber-counts {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 .chamber-count-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -1350,17 +1447,17 @@ html, body {
 .bullet-shells {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 .shell-dot {
-  width: 16px;
-  height: 22px;
-  border-radius: 6px 6px 4px 4px;
+  width: 21px;
+  height: 27px;
+  border-radius: 7px 7px 5px 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 900;
   transition: all 0.25s ease;
   position: relative;
@@ -1368,7 +1465,7 @@ html, body {
 .shell-dot.unknown {
   background: linear-gradient(180deg, #9A84C6 0%, #7C63AE 72%, #E5C169 72%, #D4AC4E 100%);
   border: 1.5px solid #4A3B69;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
 }
 .shell-dot.known-boom {
   background: linear-gradient(180deg, #E8747B 0%, #D95760 72%, #E5C169 72%, #D4AC4E 100%);
@@ -1385,24 +1482,24 @@ html, body {
   transform: translateY(-1px);
 }
 .shell-dot.fired-boom {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: #F4B9BE;
   border: 1.5px solid #DF5A62;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 .shell-dot.fired-bubble {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: #B6DCF8;
   border: 1.5px solid #3C9AE0;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 .shell-divider {
-  width: 1.5px;
-  height: 13px;
+  width: 2px;
+  height: 16px;
   background: #D7CCE8;
   margin: 0 2px;
   border-radius: 2px;
@@ -1410,7 +1507,7 @@ html, body {
 
 .cannon-arena {
   flex: 0 0 auto;
-  height: 92px;
+  height: 84px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1425,14 +1522,14 @@ html, body {
   top: 0;
   left: 50%;
   transform: translate(-50%, -4px);
-  background: rgba(255, 253, 251, 0.96);
+  background: rgba(255, 253, 251, 0.97);
   border: 1.5px solid #D5C8EC;
   color: var(--deep-ink);
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 900;
-  box-shadow: 0 4px 14px rgba(74, 58, 110, 0.12);
+  box-shadow: 0 4px 14px rgba(74, 58, 110, 0.14);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1464,8 +1561,8 @@ html, body {
 
 .cannon-wrap {
   position: relative;
-  width: 142px;
-  height: 76px;
+  width: 132px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1500,7 +1597,7 @@ html, body {
   position: absolute;
   left: 50%;
   top: 50%;
-  font-size: 20px;
+  font-size: 22px;
   animation: particleFly 0.72s ease-out forwards;
 }
 @keyframes particleFly {
@@ -1515,18 +1612,18 @@ html, body {
   background: #FCEAED;
   color: #BD323D;
   border: 1.5px solid #EFA8AE;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 900;
   z-index: 7;
 }
 
-/* ==================== SCROLLABLE TURN ACTION FEED (v1.4) ==================== */
+/* ==================== SCROLLABLE TURN ACTION FEED (v1.5 LARGE EYE-FRIENDLY) ==================== */
 .turn-feed {
   flex: 1 1 0;
   min-height: 0;
-  background: rgba(255, 253, 251, 0.96);
+  background: rgba(255, 253, 251, 0.97);
   border: 1.5px solid #E3DAEE;
   border-radius: 16px;
   display: flex;
@@ -1538,11 +1635,11 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 7px 11px;
   background: #F4EFFB;
   border-bottom: 1.5px solid #E8E0F2;
   flex-shrink: 0;
-  min-height: 34px;
+  min-height: 38px;
 }
 .turn-feed-header.is-my-turn {
   background: linear-gradient(90deg, #FCF5DF 0%, #F7EFFB 100%);
@@ -1551,17 +1648,17 @@ html, body {
 .tf-actor {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   flex: 1;
 }
 .tf-avatar {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
 }
 .tf-title {
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 900;
   color: var(--deep-ink);
   white-space: nowrap;
@@ -1569,12 +1666,12 @@ html, body {
   text-overflow: ellipsis;
 }
 .tf-prev-tag {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--purple-dark);
   background: rgba(126, 98, 184, 0.13);
   border: 1px solid rgba(126, 98, 184, 0.22);
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1582,26 +1679,26 @@ html, body {
 .tf-meta {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
 }
 .tf-count {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   color: var(--purple-dark);
   background: #FFFDFB;
   border: 1px solid #DDD2EE;
-  padding: 1px 7px;
+  padding: 2px 9px;
   border-radius: 999px;
   white-space: nowrap;
 }
 .tf-skip-btn {
-  border: 1px solid #D3C3EB;
+  border: 1.5px solid #D3C3EB;
   background: #FFFDFB;
   color: var(--purple-dark);
   border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 11px;
+  padding: 3px 10px;
+  font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
   font-family: inherit;
@@ -1617,13 +1714,13 @@ html, body {
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 7px 9px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 .turn-feed-list::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 .turn-feed-list::-webkit-scrollbar-thumb {
   background: #D6CBE8;
@@ -1632,17 +1729,17 @@ html, body {
 .tf-step {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 9px;
-  border-radius: 11px;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
   background: #FAF8FD;
   border: 1.5px solid #EAE2F4;
   color: var(--deep-ink);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.4;
   flex-shrink: 0;
-  opacity: 0.86;
+  opacity: 0.88;
   transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 .tf-step.latest {
@@ -1683,12 +1780,12 @@ html, body {
   color: var(--purple-dark);
 }
 .tf-seq {
-  min-width: 19px;
-  height: 19px;
+  min-width: 24px;
+  height: 24px;
   border-radius: 999px;
-  background: rgba(126, 98, 184, 0.13);
+  background: rgba(126, 98, 184, 0.14);
   color: var(--purple-dark);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
@@ -1700,7 +1797,7 @@ html, body {
   color: #fff;
 }
 .tf-ico {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -1715,19 +1812,19 @@ html, body {
   align-items: center;
   justify-content: center;
   color: var(--muted-ink);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  opacity: 0.78;
+  opacity: 0.8;
   text-align: center;
-  padding: 10px;
+  padding: 12px;
 }
 
-/* ==================== RELOAD SHELL TRAY (TABLETOP CARD RITUAL) ==================== */
+/* ==================== RELOAD SHELL TRAY (TABLETOP CARD RITUAL v1.5 LARGE) ==================== */
 .reload-tray-overlay {
   position: absolute;
   inset: 0;
   z-index: 25;
-  background: rgba(251, 248, 243, 0.97);
+  background: rgba(251, 248, 243, 0.98);
   backdrop-filter: blur(6px);
   border-radius: 24px;
   display: none;
@@ -1737,6 +1834,7 @@ html, body {
   gap: 12px;
   padding: 14px 16px;
   text-align: center;
+  overflow-y: auto;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -1748,7 +1846,7 @@ html, body {
   opacity: 0;
 }
 .reload-tray-title {
-  font-size: 16px;
+  font-size: 18.5px;
   font-weight: 900;
   color: var(--deep-ink);
   letter-spacing: 0.5px;
@@ -1760,7 +1858,7 @@ html, body {
   flex-wrap: wrap;
   gap: 8px;
   max-width: 100%;
-  padding: 2px 0;
+  padding: 4px 0;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 .reload-cards-row.gathered {
@@ -1768,8 +1866,8 @@ html, body {
   opacity: 0.2;
 }
 .reload-shell-card {
-  width: 50px;
-  height: 72px;
+  width: 68px;
+  height: 92px;
   perspective: 600px;
   flex-shrink: 0;
 }
@@ -1788,37 +1886,37 @@ html, body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 13px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  box-shadow: 0 4px 10px rgba(45, 35, 70, 0.09);
+  gap: 6px;
+  box-shadow: 0 5px 12px rgba(45, 35, 70, 0.11);
 }
 .reload-shell-face.front-boom {
   background: linear-gradient(180deg, #FFF3F4 0%, #FCE1E4 100%);
-  border: 2px solid #E26B73;
+  border: 2.5px solid #E26B73;
   color: #B42D38;
 }
 .reload-shell-face.front-bubble {
   background: linear-gradient(180deg, #F1F8FE 0%, #DBEEFC 100%);
-  border: 2px solid #52A7E5;
+  border: 2.5px solid #52A7E5;
   color: #1A67A0;
 }
 .reload-shell-face.back {
   transform: rotateY(180deg);
   background: linear-gradient(135deg, #8B6FC4 0%, #6D51A8 100%);
-  border: 2px solid #523985;
+  border: 2.5px solid #523985;
   color: #F8E6A0;
-  font-size: 20px;
+  font-size: 26px;
 }
 .shell-card-icon {
-  font-size: 20px;
+  font-size: 28px;
   line-height: 1;
 }
 .shell-card-label {
-  font-size: 11px;
+  font-size: 14.5px;
   font-weight: 900;
   line-height: 1;
 }
@@ -1828,16 +1926,17 @@ html, body {
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 12.5px;
-  font-weight: 800;
+  font-size: 14.5px;
+  font-weight: 900;
   color: var(--muted-ink);
 }
 .reload-meta-dot {
   opacity: 0.45;
 }
 .reload-tray-btn {
-  padding: 10px 26px;
-  font-size: 14.5px;
+  padding: 11px 28px;
+  font-size: 16px;
+  font-weight: 900;
   border-radius: 999px;
 }
 
@@ -1846,11 +1945,11 @@ html, body {
   background: var(--card-white);
   border: 2px solid var(--border-soft);
   border-radius: 20px;
-  padding: 8px 10px 9px;
+  padding: 8px 9px 9px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
   min-height: 0;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1871,53 +1970,62 @@ html, body {
 .dock-me {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   position: relative;
   min-width: 0;
   flex: 1;
 }
 .me-avatar {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 }
 .me-inline-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   flex-wrap: nowrap;
   overflow: hidden;
 }
 .me-name {
   font-weight: 900;
-  font-size: 14px;
+  font-size: 17px;
   color: var(--deep-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+}
+.dock-me .hearts-row {
+  font-size: 21px;
+  gap: 2px;
+  flex-shrink: 0;
 }
 .dock-header-right {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
 }
 .secret-intel-wrap {
   display: flex;
   align-items: center;
-  gap: 4px;
-  flex-wrap: nowrap;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.secret-intel-wrap:empty {
+  display: none;
 }
 .hand-count-pill {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px 9px;
+  gap: 4px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--lavender-bg);
-  border: 1px solid var(--border-soft);
-  font-size: 11.5px;
+  border: 1.5px solid var(--border-soft);
+  font-size: 14px;
   font-weight: 900;
   color: var(--purple-dark);
   white-space: nowrap;
@@ -1926,17 +2034,17 @@ html, body {
   background: #3B3056;
   color: #FDEAA8;
   border-radius: 999px;
-  padding: 3px 8px;
-  font-size: 11px;
+  padding: 4px 11px;
+  font-size: 13px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   cursor: pointer;
   white-space: nowrap;
 }
 
-/* 8-Slot Hand Grid (Mobile: 4x2 compact | iPad Landscape: 2x4 plush horizontal cards) */
+/* 8-Slot Hand Grid (Mobile: 4x2 large | iPad Landscape: 2x4 extra-plush eye-friendly cards) */
 .hand-wrap {
   display: flex;
   flex-direction: column;
@@ -1950,9 +2058,9 @@ html, body {
 .item-slot {
   background: #F9F6FC;
   border: 1.5px solid var(--border-soft);
-  border-radius: 12px;
+  border-radius: 13px;
   padding: 5px 3px;
-  min-height: 46px;
+  min-height: 58px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1985,7 +2093,7 @@ html, body {
   cursor: not-allowed;
 }
 .item-slot .ico {
-  font-size: 19px;
+  font-size: 30px;
   line-height: 1.05;
 }
 .item-slot .item-meta {
@@ -1996,8 +2104,8 @@ html, body {
   max-width: 100%;
 }
 .item-slot .lbl {
-  font-size: 10.5px;
-  font-weight: 800;
+  font-size: 13.5px;
+  font-weight: 900;
   color: var(--deep-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -2006,7 +2114,7 @@ html, body {
 }
 .item-slot .tag {
   display: none;
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--muted-ink);
   white-space: nowrap;
@@ -2037,7 +2145,7 @@ html, body {
 .shoot-btn {
   width: 100%;
   min-width: 0;
-  padding: 8px 8px;
+  padding: 7px 8px;
   border-radius: 14px;
   display: flex;
   flex-direction: column;
@@ -2046,7 +2154,7 @@ html, body {
   gap: 2px;
 }
 .shoot-btn-main {
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 900;
   line-height: 1.2;
   white-space: nowrap;
@@ -2055,9 +2163,9 @@ html, body {
   max-width: 100%;
 }
 .shoot-btn-sub {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
-  opacity: 0.9;
+  opacity: 0.92;
   line-height: 1.1;
 }
 
@@ -2078,7 +2186,7 @@ html, body {
   animation: fadeIn 0.18s ease;
 }
 .modal-box {
-  width: min(560px, 94vw);
+  width: min(580px, 94vw);
   max-height: 88vh;
   background: #fff;
   border-radius: 28px;
@@ -2099,7 +2207,7 @@ html, body {
 }
 .modal-header h3 {
   margin: 0;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 900;
 }
 .modal-body {
@@ -2109,6 +2217,8 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
 }
 .modal-footer {
   padding: 14px 20px;
@@ -2165,7 +2275,7 @@ html, body {
   display: block;
 }
 
-/* Replay Box inside Game Over */
+/* Replay Box inside Game Over & Battle Log */
 .replay-box {
   background: #FAF8FF;
   border: 2px solid var(--border-soft);
@@ -2173,13 +2283,14 @@ html, body {
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 .replay-item {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  padding: 7px 10px;
-  border-radius: 11px;
+  line-height: 1.45;
+  padding: 9px 12px;
+  border-radius: 12px;
   background: #fff;
   border: 1px solid var(--border-soft);
   color: var(--deep-ink);
@@ -2205,14 +2316,14 @@ html, body {
   flex-direction: column;
   gap: 8px;
   pointer-events: none;
-  width: min(420px, 90vw);
+  width: min(440px, 90vw);
 }
 .toast {
   background: var(--deep-ink);
   color: #fff;
-  padding: 12px 18px;
+  padding: 13px 20px;
   border-radius: 16px;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 800;
   text-align: center;
   box-shadow: 0 10px 26px rgba(45,35,70,0.3);
@@ -2246,7 +2357,7 @@ html, body {
   align-items: flex-start;
 }
 .item-guide-card .g-ico {
-  font-size: 28px;
+  font-size: 32px;
   line-height: 1;
 }
 
@@ -2269,7 +2380,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
+  padding: 13px 15px;
   border-radius: 16px;
   border: 2px solid var(--border-soft);
   background: #FAF8FF;
@@ -2292,18 +2403,26 @@ html, body {
 /* ==================== RESPONSIVE GAME LAYOUT (iPad Landscape >=768px & Mobile Portrait <768px) ==================== */
 @media (min-width: 768px) and (orientation: landscape), (min-width: 900px) {
   .game-header {
-    height: 44px;
-    min-height: 44px;
-    padding: 4px 16px;
+    height: 48px;
+    min-height: 48px;
+    padding: 5px 16px;
+  }
+  .game-header .icon-btn {
+    font-size: 14.5px;
+    padding: 6px 12px;
+  }
+  .game-header .pill {
+    font-size: 14.5px;
+    padding: 5px 13px;
   }
   .game-main {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.02fr 0.98fr;
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
       "opponents opponents"
       "stage controls";
     gap: 10px 14px;
-    padding: 8px 16px 12px;
+    padding: 8px 14px 10px;
   }
   .opponents-bar {
     grid-area: opponents;
@@ -2321,21 +2440,22 @@ html, body {
   }
   .opponents-bar[data-opp-count="1"] .seat-head {
     flex: 0 0 auto;
-    gap: 12px;
+    gap: 14px;
   }
   .opponents-bar[data-opp-count="1"] .seat-avatar {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
   .opponents-bar[data-opp-count="1"] .seat-name {
-    font-size: 16px;
+    font-size: 18px;
   }
   .opponents-bar[data-opp-count="1"] .hearts-row {
-    font-size: 15px;
+    font-size: 24px;
+    gap: 3px;
   }
   .opponents-bar[data-opp-count="1"] .seat-items-grid {
     flex: 1;
-    max-width: 580px;
+    max-width: 600px;
     gap: 6px;
   }
   .opponents-bar[data-opp-count="1"] .seat-items-grid.empty-items {
@@ -2343,66 +2463,77 @@ html, body {
   }
   .opponents-bar[data-opp-count="1"] .mini-item-chip {
     padding: 5px 8px;
+    gap: 4px;
   }
   .opponents-bar[data-opp-count="1"] .mini-item-chip .m-ico {
-    font-size: 15px;
+    font-size: 22px;
   }
   .opponents-bar[data-opp-count="1"] .mini-item-chip .m-lbl {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   /* 3-Player (2 Opponents) */
   .opponents-bar[data-opp-count="2"] .seat-card {
     padding: 8px 12px;
-    gap: 6px;
+    gap: 7px;
   }
   .opponents-bar[data-opp-count="2"] .seat-avatar {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
   }
   .opponents-bar[data-opp-count="2"] .seat-name {
-    font-size: 15px;
+    font-size: 18px;
   }
   .opponents-bar[data-opp-count="2"] .hearts-row {
-    font-size: 14px;
+    font-size: 22px;
+    gap: 2px;
   }
   .opponents-bar[data-opp-count="2"] .mini-item-chip {
-    padding: 4px 6px;
+    padding: 5px 6px;
+    gap: 4px;
   }
   .opponents-bar[data-opp-count="2"] .mini-item-chip .m-ico {
-    font-size: 14px;
+    font-size: 22px;
   }
   .opponents-bar[data-opp-count="2"] .mini-item-chip .m-lbl {
-    font-size: 11.5px;
+    font-size: 14px;
   }
 
-  /* 4-Player (3 Opponents): Full-width 3 equal cards, single-row header + 4x2 labeled items */
+  /* 4-Player (3 Opponents): Full-width 3 equal cards, large clear header + 4x2 labeled items */
+  .opponents-bar[data-opp-count="3"] {
+    gap: 8px;
+  }
   .opponents-bar[data-opp-count="3"] .seat-card {
-    padding: 7px 10px;
-    gap: 5px;
+    padding: 7px 9px;
+    gap: 6px;
+  }
+  .opponents-bar[data-opp-count="3"] .seat-identity {
+    gap: 6px;
   }
   .opponents-bar[data-opp-count="3"] .seat-avatar {
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
   }
   .opponents-bar[data-opp-count="3"] .seat-name {
-    font-size: 13.5px;
+    font-size: 16px;
   }
   .opponents-bar[data-opp-count="3"] .hearts-row {
-    font-size: 12.5px;
+    font-size: 19px;
+    gap: 1px;
   }
   .opponents-bar[data-opp-count="3"] .seat-items-grid {
     gap: 4px;
   }
   .opponents-bar[data-opp-count="3"] .mini-item-chip {
-    padding: 3px 4px;
+    padding: 3px 2px;
     gap: 2px;
+    border-radius: 9px;
   }
   .opponents-bar[data-opp-count="3"] .mini-item-chip .m-ico {
-    font-size: 13px;
+    font-size: 19px;
   }
   .opponents-bar[data-opp-count="3"] .mini-item-chip .m-lbl {
-    font-size: 10.5px;
+    font-size: 12.5px;
   }
 
   /* Left Column: Tabletop Stage */
@@ -2412,30 +2543,88 @@ html, body {
     gap: 9px;
     border-radius: 24px;
   }
-  .cannon-arena {
-    height: 170px;
-    padding: 22px 0 4px;
+  .chamber-count-chip {
+    font-size: 16px;
+    padding: 4px 11px;
   }
-  .cannon-wrap {
-    width: 184px;
-    height: 100px;
-  }
-  .tf-step {
-    padding: 8px 11px;
+  .shell-dot {
+    width: 24px;
+    height: 30px;
     font-size: 13px;
   }
+  .shell-dot.fired-boom,
+  .shell-dot.fired-bubble {
+    width: 14px;
+    height: 14px;
+  }
+  .cannon-arena {
+    height: 146px;
+    padding: 24px 0 2px;
+  }
+  .item-cue-pill {
+    font-size: 15.5px;
+    padding: 5px 15px;
+  }
+  .cannon-wrap {
+    width: 180px;
+    height: 96px;
+  }
+  .turn-feed-header {
+    min-height: 44px;
+    padding: 8px 13px;
+  }
+  .tf-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  .tf-title {
+    font-size: 16px;
+  }
+  .tf-count {
+    font-size: 13.5px;
+    padding: 2px 10px;
+  }
+  .tf-skip-btn {
+    font-size: 13px;
+    padding: 4px 11px;
+  }
+  .tf-step {
+    padding: 9px 12px;
+    gap: 9px;
+    font-size: 15.5px;
+  }
+  .tf-ico {
+    font-size: 19px;
+  }
+  .tf-empty {
+    font-size: 15px;
+  }
+  .reload-tray-title {
+    font-size: 20px;
+  }
+  .reload-cards-row {
+    max-width: 360px;
+    gap: 10px;
+  }
   .reload-shell-card {
-    width: 56px;
-    height: 80px;
+    width: 76px;
+    height: 108px;
   }
   .shell-card-icon {
-    font-size: 24px;
+    font-size: 34px;
   }
   .shell-card-label {
-    font-size: 12px;
+    font-size: 16px;
+  }
+  .reload-tray-meta {
+    font-size: 15px;
+  }
+  .reload-tray-btn {
+    font-size: 17px;
+    padding: 12px 30px;
   }
 
-  /* Right Column: Local Player Dock with 2x4 Plush Horizontal Item Cards */
+  /* Right Column: Local Player Dock with 2x4 Extra-Large Eye-Friendly Item Cards */
   .player-dock {
     grid-area: controls;
     padding: 12px 14px;
@@ -2443,11 +2632,19 @@ html, body {
     border-radius: 24px;
   }
   .player-dock .me-avatar {
-    width: 36px;
-    height: 36px;
+    width: 46px;
+    height: 46px;
   }
   .player-dock .me-name {
+    font-size: 20px;
+  }
+  .player-dock .dock-me .hearts-row {
+    font-size: 26px;
+    gap: 3px;
+  }
+  .player-dock .hand-count-pill {
     font-size: 15px;
+    padding: 5px 12px;
   }
   .player-dock .hand-wrap {
     flex: 1 1 0;
@@ -2464,21 +2661,21 @@ html, body {
     min-height: 0;
     height: 100%;
     padding: 8px 12px;
-    border-radius: 15px;
+    border-radius: 17px;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
     text-align: left;
-    gap: 10px;
+    gap: 12px;
   }
   .player-dock .item-slot.empty-slot {
     justify-content: center;
   }
   .player-dock .item-slot .ico {
-    font-size: 26px;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    font-size: 40px;
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
     background: rgba(126, 98, 184, 0.09);
     display: inline-flex;
     align-items: center;
@@ -2489,61 +2686,81 @@ html, body {
     width: auto;
     height: auto;
     background: none;
-    font-size: 14px;
+    font-size: 18px;
   }
   .player-dock .item-slot .item-meta {
     align-items: flex-start;
     flex: 1;
-    gap: 2px;
+    gap: 3px;
   }
   .player-dock .item-slot .lbl {
-    font-size: 14px;
+    font-size: 18.5px;
     font-weight: 900;
   }
   .player-dock .item-slot .tag {
     display: block;
-    font-size: 11.5px;
+    font-size: 14px;
   }
   .player-dock .shoot-bar {
-    gap: 9px;
+    gap: 8px;
   }
   .player-dock .shoot-btn {
-    padding: 11px 12px;
+    padding: 9px 12px;
     border-radius: 16px;
   }
   .player-dock .shoot-btn-main {
-    font-size: 14.5px;
+    font-size: 18px;
   }
   .player-dock .shoot-btn-sub {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 
 /* Mobile Portrait & Narrow Viewports (<768px) */
 @media (max-width: 767px) {
   .game-header {
-    min-height: 40px;
+    min-height: 44px;
     padding: 4px 10px;
   }
   .game-header .icon-btn {
-    padding: 4px 8px;
-    font-size: 12.5px;
+    padding: 5px 9px;
+    font-size: 13.5px;
   }
+  .game-header .pill {
+    font-size: 13.5px;
+    padding: 4px 10px;
+  }
+
+  /* 2P Mobile */
   .opponents-bar[data-opp-count="1"] .seat-card {
     padding: 7px 10px;
-    gap: 5px;
+    gap: 6px;
   }
   .opponents-bar[data-opp-count="1"] .seat-avatar {
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
+  }
+  .opponents-bar[data-opp-count="1"] .seat-name {
+    font-size: 15px;
+  }
+  .opponents-bar[data-opp-count="1"] .hearts-row {
+    font-size: 18px;
   }
   .opponents-bar[data-opp-count="1"] .seat-items-grid {
     gap: 4px;
   }
   .opponents-bar[data-opp-count="1"] .mini-item-chip {
-    padding: 3px 4px;
+    padding: 4px 3px;
+    gap: 3px;
+  }
+  .opponents-bar[data-opp-count="1"] .mini-item-chip .m-ico {
+    font-size: 22px;
+  }
+  .opponents-bar[data-opp-count="1"] .mini-item-chip .m-lbl {
+    font-size: 12px;
   }
 
+  /* 3P Mobile */
   .opponents-bar[data-opp-count="2"] {
     gap: 6px;
   }
@@ -2558,123 +2775,114 @@ html, body {
     gap: 3px;
   }
   .opponents-bar[data-opp-count="2"] .seat-avatar {
-    width: 24px;
-    height: 24px;
+    width: 34px;
+    height: 34px;
   }
   .opponents-bar[data-opp-count="2"] .seat-name {
-    font-size: 12.5px;
+    font-size: 15px;
   }
   .opponents-bar[data-opp-count="2"] .hearts-row {
-    font-size: 11.5px;
+    font-size: 18px;
+    gap: 1px;
   }
   .opponents-bar[data-opp-count="2"] .seat-items-grid {
     gap: 3px;
   }
   .opponents-bar[data-opp-count="2"] .mini-item-chip {
-    padding: 2px 0;
-    height: 23px;
-    border-radius: 7px;
+    padding: 0;
+    height: 29px;
+    border-radius: 8px;
+  }
+  .opponents-bar[data-opp-count="2"] .mini-item-chip .m-ico {
+    font-size: 22px;
   }
   .opponents-bar[data-opp-count="2"] .mini-item-chip .m-lbl {
     display: none;
   }
 
+  /* 4P Mobile (3 opponents side-by-side: full names, big 15-16px hearts, 4x2 18-19px item icons, 0 overflow) */
   .opponents-bar[data-opp-count="3"] {
     gap: 5px;
   }
   .opponents-bar[data-opp-count="3"] .seat-card {
-    padding: 5px 6px;
+    padding: 5px 5px;
     gap: 4px;
     border-radius: 14px;
   }
   .opponents-bar[data-opp-count="3"] .seat-head {
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
+    gap: 3px;
   }
   .opponents-bar[data-opp-count="3"] .seat-identity {
     gap: 4px;
   }
   .opponents-bar[data-opp-count="3"] .seat-avatar {
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
   }
   .opponents-bar[data-opp-count="3"] .seat-name {
-    font-size: 11.5px;
+    font-size: 13px;
   }
   .opponents-bar[data-opp-count="3"] .seat-badge {
     padding: 1px 4px;
-    font-size: 9px;
+    font-size: 9.5px;
   }
   .opponents-bar[data-opp-count="3"] .seat-badge.aim {
     top: -8px;
-    right: 5px;
+    right: 4px;
     padding: 1px 5px;
-    font-size: 9px;
+    font-size: 9.5px;
   }
   .opponents-bar[data-opp-count="3"] .hearts-row {
-    font-size: 10px;
-    gap: 1px;
+    font-size: 15px;
+    gap: 0px;
+    letter-spacing: -1px;
   }
   .opponents-bar[data-opp-count="2"] .seat-hearts-wrap,
   .opponents-bar[data-opp-count="3"] .seat-hearts-wrap {
     width: 100%;
     justify-content: space-between;
-    gap: 3px;
+    gap: 2px;
+    overflow: hidden;
   }
   .opponents-bar[data-opp-count="3"] .seat-items-grid {
     gap: 3px;
   }
   .opponents-bar[data-opp-count="3"] .seat-items-grid.empty-items {
-    min-height: 20px;
+    min-height: 24px;
   }
   .opponents-bar[data-opp-count="3"] .seat-items-empty-hint {
-    font-size: 10px;
-    padding: 1px 6px;
+    font-size: 11px;
+    padding: 2px 7px;
   }
   .opponents-bar[data-opp-count="3"] .mini-item-chip {
     padding: 0;
-    height: 20px;
-    border-radius: 6px;
+    height: 27px;
+    border-radius: 7px;
   }
   .opponents-bar[data-opp-count="3"] .mini-item-chip .m-ico {
-    font-size: 12px;
+    font-size: 18px;
   }
   .opponents-bar[data-opp-count="3"] .mini-item-chip .m-lbl {
     display: none;
   }
 
-  .me-avatar {
-    width: 28px;
-    height: 28px;
-  }
-  .me-name {
-    font-size: 13px;
-  }
-  .dock-me .hearts-row {
-    font-size: 12px;
-  }
-  .reload-shell-card {
-    width: 40px;
-    height: 58px;
-  }
-  .shell-card-icon {
-    font-size: 17px;
-  }
-  .shell-card-label {
-    font-size: 10px;
-  }
   .reload-tray-overlay {
-    gap: 9px;
-    padding: 10px 12px;
+    gap: 10px;
+    padding: 10px 10px;
+  }
+  .reload-cards-row {
+    max-width: 312px;
   }
 }
 
-@media (max-height: 680px) and (max-width: 767px) {
-  .cannon-arena { height: 78px; padding: 10px 0 2px; }
-  .cannon-wrap { width: 124px; height: 66px; }
-  .item-slot { min-height: 42px; padding: 4px 2px; }
-  .item-slot .ico { font-size: 17px; }
+@media (max-height: 700px) and (max-width: 767px) {
+  .cannon-arena { height: 70px; padding: 10px 0 2px; }
+  .cannon-wrap { width: 116px; height: 60px; }
+  .item-slot { min-height: 50px; padding: 4px 2px; }
+  .item-slot .ico { font-size: 26px; }
+  .reload-shell-card { width: 60px; height: 82px; }
 }
 </style>
 </head>
@@ -2689,7 +2897,7 @@ html, body {
         <button class="icon-btn" onclick="UI.openInstallGuide()">📲 安装</button>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <button class="icon-btn" id="home-speed-btn" onclick="Pacing.toggleSpeed()" title="切换节奏">🐢 清晰</button>
+        <button class="icon-btn" id="home-speed-btn" onclick="Pacing.toggleMenu(this, event)" title="选择游戏速度" aria-haspopup="menu" aria-expanded="false">⏱️ 1x 标准</button>
         <button class="icon-btn" id="home-sound-btn" onclick="Sound.toggleMute()">🔊 音效</button>
       </div>
     </div>
@@ -3025,7 +3233,7 @@ html, body {
       </div>
       <div class="header-right">
         <button class="icon-btn" id="game-log-btn" onclick="UI.openFullLogModal()" title="战报记录">📜</button>
-        <button class="icon-btn active-toggle" id="game-speed-btn" onclick="Pacing.toggleSpeed()" title="切换节奏">🐢</button>
+        <button class="icon-btn" id="game-speed-btn" onclick="Pacing.toggleMenu(this, event)" title="选择游戏速度" aria-haspopup="menu" aria-expanded="false">⏱️ 1x</button>
         <button class="icon-btn" id="game-sound-btn" onclick="Sound.toggleMute()" title="音效开关">🔊</button>
         <button class="icon-btn" onclick="UI.openRulesModal()" title="规则图鉴">📖</button>
       </div>
@@ -3128,10 +3336,10 @@ html, body {
             </div>
           </div>
           <div class="dock-header-right">
-            <div id="secret-intel-wrap" class="secret-intel-wrap"></div>
             <span class="hand-count-pill">🎒 道具 <span id="me-hand-count">0/8</span></span>
           </div>
         </div>
+        <div id="secret-intel-wrap" class="secret-intel-wrap"></div>
 
         <div class="hand-wrap">
           <div id="hand-grid" class="hand-grid"></div>
@@ -3208,6 +3416,9 @@ html, body {
     </div>
   </div>
 
+  <!-- ==================== 5-TIER SPEED POPOVER (v1.5) ==================== -->
+  <div id="speed-popover" class="speed-popover" role="menu" aria-label="选择游戏速度" onclick="event.stopPropagation()"></div>
+
   <!-- ==================== TOASTS ==================== -->
   <div id="toast-container" class="toast-container"></div>
 </div>
@@ -3263,21 +3474,21 @@ html, body {
       isAdvanced: false, only3Plus: false, needsOpponent: false, needsSteal: false
     },
     FREEZE_CLOCK: {
-      id: 'FREEZE_CLOCK', name: '干扰器', chipName: '干扰器', emoji: '⛓️',
+      id: 'FREEZE_CLOCK', name: '干扰器', chipName: '干扰', emoji: '⛓️',
       microTag: '锁对手',
       shortDesc: '跳过对手下回合',
       detailDesc: '指定一名对手跳过其下一回合（不能重复限制）。',
       isAdvanced: false, only3Plus: false, needsOpponent: true, needsSteal: false
     },
     REVERSE_REMOTE: {
-      id: 'REVERSE_REMOTE', name: '遥控器', chipName: '遥控器', emoji: '🔄',
+      id: 'REVERSE_REMOTE', name: '遥控器', chipName: '遥控', emoji: '🔄',
       microTag: '转方向',
       shortDesc: '反转行动方向',
       detailDesc: '仅 3～4 人局出现：立刻反转行动顺序（顺时针 ↔ 逆时针）。',
       isAdvanced: false, only3Plus: true, needsOpponent: false, needsSteal: false
     },
     MAGIC_FLIPPER: {
-      id: 'MAGIC_FLIPPER', name: '逆转器', chipName: '逆转器', emoji: '🔀',
+      id: 'MAGIC_FLIPPER', name: '逆转器', chipName: '逆转', emoji: '🔀',
       microTag: '反转子弹',
       shortDesc: '反转当前子弹属性',
       detailDesc: '秘密反转当前枪膛内这发子弹属性（实弹 ↔ 空包弹）！',
@@ -3595,31 +3806,165 @@ html, body {
   };
 
   /* ============================================================================
-   * 4. PACING CONTROLLER (🐢 CLEAR SLOW vs 🐇 FASTER)
+   * 4. PACING CONTROLLER (5-TIER SPEED: 0.5x / 0.75x / 1x / 1.5x / 2x)
    * ========================================================================== */
   const Pacing = {
-    fast: localStorage.getItem('dr_speed') === 'fast',
+    TIERS: [
+      { rate: 0.5,  rateLabel: '0.5x',  icon: '🐌', label: '超慢' },
+      { rate: 0.75, rateLabel: '0.75x', icon: '🐢', label: '偏慢' },
+      { rate: 1,    rateLabel: '1x',    icon: '⏱️', label: '标准' },
+      { rate: 1.5,  rateLabel: '1.5x',  icon: '🐇', label: '较快' },
+      { rate: 2,    rateLabel: '2x',    icon: '⚡', label: '极速' }
+    ],
+    rate: (() => {
+      try {
+        const saved = localStorage.getItem('dr_speed_rate');
+        if (saved !== null) {
+          const parsed = Number(saved);
+          if ([0.5, 0.75, 1, 1.5, 2].includes(parsed)) return parsed;
+        }
+        const legacy = localStorage.getItem('dr_speed');
+        if (legacy === 'fast') return 1.5;
+      } catch (e) {}
+      return 1;
+    })(),
+    menuOpen: false,
+    _anchorEl: null,
+    _inited: false,
+
+    getTier(rateVal = this.rate) {
+      const r = Number(rateVal);
+      return this.TIERS.find(t => t.rate === r) || this.TIERS[2];
+    },
+
+    init() {
+      if (!this._inited) {
+        this._inited = true;
+        document.addEventListener('click', (e) => {
+          if (!this.menuOpen) return;
+          const pop = document.getElementById('speed-popover');
+          const b1 = document.getElementById('home-speed-btn');
+          const b2 = document.getElementById('game-speed-btn');
+          if (pop && pop.contains(e.target)) return;
+          if ((b1 && b1.contains(e.target)) || (b2 && b2.contains(e.target))) return;
+          this.closeMenu();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && this.menuOpen) this.closeMenu();
+        });
+        window.addEventListener('resize', () => {
+          if (this.menuOpen) this.closeMenu();
+        });
+      }
+      this.updateButtons();
+    },
+
+    setRate(nextRate, silent = false) {
+      const tier = this.getTier(nextRate);
+      this.rate = tier.rate;
+      try {
+        localStorage.setItem('dr_speed_rate', String(tier.rate));
+      } catch (e) {}
+      this.updateButtons();
+      this.closeMenu();
+      if (!silent) {
+        Sound.play('click');
+        UI.toast(`${tier.icon} 已切换至 ${tier.rateLabel} ${tier.label}`, '', true);
+      }
+    },
 
     toggleSpeed() {
-      this.fast = !this.fast;
-      localStorage.setItem('dr_speed', this.fast ? 'fast' : 'clear');
-      this.updateButtons();
+      const idx = this.TIERS.findIndex(t => t.rate === this.rate);
+      const next = this.TIERS[(idx + 1) % this.TIERS.length];
+      this.setRate(next.rate);
+    },
+
+    renderPopover() {
+      const pop = document.getElementById('speed-popover');
+      if (!pop) return;
+      const head = `<div class="speed-popover-head"><span>⏱️ 游戏速度</span><span>护眼可调慢</span></div>`;
+      const rows = this.TIERS.map(t => {
+        const active = t.rate === this.rate;
+        return `
+          <button type="button" class="speed-opt-btn${active ? ' active' : ''}" role="menuitemradio"
+            aria-checked="${active ? 'true' : 'false'}" data-rate="${t.rate}"
+            onclick="Pacing.setRate(${t.rate})">
+            <span class="speed-opt-main">
+              <span class="speed-opt-ico">${t.icon}</span>
+              <span class="speed-opt-rate">${t.rateLabel}</span>
+              <span class="speed-opt-label">${t.label}</span>
+            </span>
+            <span class="speed-opt-check">${active ? '✓' : ''}</span>
+          </button>`;
+      }).join('');
+      pop.innerHTML = head + rows;
+    },
+
+    toggleMenu(anchorEl, evt) {
+      if (evt && typeof evt.stopPropagation === 'function') evt.stopPropagation();
+      const pop = document.getElementById('speed-popover');
+      if (!pop) return;
+      if (this.menuOpen && this._anchorEl === anchorEl) {
+        this.closeMenu();
+        return;
+      }
       Sound.play('click');
-      UI.toast(this.fast ? '🐇 稍快节奏' : '🐢 清晰节奏');
+      this._anchorEl = anchorEl || null;
+      this.renderPopover();
+      pop.classList.add('show');
+      this.menuOpen = true;
+
+      // Position directly beneath the anchor button, safely clamped within viewport
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const popW = pop.offsetWidth || 216;
+      const popH = pop.offsetHeight || 280;
+      let left = vw - popW - 12;
+      let top = 54;
+      if (anchorEl && typeof anchorEl.getBoundingClientRect === 'function') {
+        const r = anchorEl.getBoundingClientRect();
+        left = r.right - popW;
+        top = r.bottom + 8;
+        if (left < 10) left = Math.max(10, r.left);
+        if (left + popW > vw - 10) left = vw - popW - 10;
+        if (top + popH > vh - 10) top = Math.max(10, r.top - popH - 8);
+      }
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+
+      const b1 = document.getElementById('home-speed-btn');
+      const b2 = document.getElementById('game-speed-btn');
+      if (b1) b1.setAttribute('aria-expanded', String(anchorEl === b1));
+      if (b2) b2.setAttribute('aria-expanded', String(anchorEl === b2));
+    },
+
+    closeMenu() {
+      const pop = document.getElementById('speed-popover');
+      if (pop) pop.classList.remove('show');
+      this.menuOpen = false;
+      this._anchorEl = null;
+      const b1 = document.getElementById('home-speed-btn');
+      const b2 = document.getElementById('game-speed-btn');
+      if (b1) b1.setAttribute('aria-expanded', 'false');
+      if (b2) b2.setAttribute('aria-expanded', 'false');
     },
 
     updateButtons() {
+      const tier = this.getTier();
       const b1 = document.getElementById('home-speed-btn');
       const b2 = document.getElementById('game-speed-btn');
-      if (b1) b1.textContent = this.fast ? '🐇 稍快' : '🐢 清晰';
+      if (b1) {
+        b1.textContent = `${tier.icon} ${tier.rateLabel} ${tier.label}`;
+        b1.classList.toggle('active-toggle', tier.rate < 1);
+      }
       if (b2) {
-        b2.textContent = this.fast ? '🐇' : '🐢';
-        b2.classList.toggle('active-toggle', !this.fast);
+        b2.textContent = `${tier.icon} ${tier.rateLabel}`;
+        b2.classList.toggle('active-toggle', tier.rate < 1);
       }
     },
 
     ms(baseMs) {
-      return Math.round(baseMs * (this.fast ? 0.65 : 1.0));
+      return Math.max(350, Math.round(baseMs / this.rate));
     }
   };
 
@@ -4037,16 +4382,17 @@ html, body {
       // Replaced in v1.4 by scrollable TurnFeed; kept as safe no-op for compatibility
     },
 
-    showItemCue(text, tone = '', durationMs = 1500) {
+    showItemCue(text, tone = '', durationMs = null) {
       const el = document.getElementById('item-cue-pill');
       if (!el || !text) return;
       if (this.itemCueTimer) { clearTimeout(this.itemCueTimer); this.itemCueTimer = null; }
+      const dur = durationMs != null ? durationMs : Math.max(1100, Math.min(3600, Pacing.ms(1850)));
       el.className = 'item-cue-pill' + (tone ? ' tone-' + tone : '') + ' show';
       el.textContent = text;
       this.itemCueTimer = setTimeout(() => {
         el.classList.remove('show');
         this.itemCueTimer = null;
-      }, durationMs);
+      }, dur);
     },
 
     _next() {
@@ -4088,7 +4434,7 @@ html, body {
         TurnFeed.render();
       }
       if (item.itemCue) {
-        this.showItemCue(item.itemCue, item.itemCueTone || '', Pacing.ms(1500));
+        this.showItemCue(item.itemCue, item.itemCueTone || '', Math.max(1100, Math.min(3600, Pacing.ms(1850))));
       }
       if (item.sound) {
         Sound.play(item.sound);
@@ -4103,7 +4449,7 @@ html, body {
         GameView.updateCannonAim(this.activeAimTargetId);
       }
 
-      const dur = item.durationMs || Pacing.ms(1500);
+      const dur = item.durationMs || Pacing.ms(1850);
       this.timerId = setTimeout(() => {
         this._finishCurrent();
       }, dur);
@@ -5084,7 +5430,7 @@ html, body {
             tone: 'aim',
             aimTargetId: aimingNow,
             sound: 'aim',
-            durationMs: Pacing.ms(1350),
+            durationMs: Pacing.ms(1550),
             feedStep: {
               actorId: actor.id,
               icon: '🎯',
@@ -5167,7 +5513,7 @@ html, body {
           kind: 'final',
           text: `🏆 ${winners || '胜负已分'} 获胜！`,
           tone: 'boom',
-          durationMs: 2000,
+          durationMs: Math.max(1400, Pacing.ms(2300)),
           feedStep: { actorId: null, icon: '🏆', text: `${winners || '胜负已分'} 获胜！`, tone: 'boom' },
           onDone: () => {
             this.gameOverShownForSeq = newState.actionSeq;
@@ -5180,6 +5526,7 @@ html, body {
     _buildCueForEvent(evt, state, isFinalBlow) {
       const actor = this._shortName(state, evt.actorId);
       const target = this._shortName(state, evt.targetId);
+      const finalBlowMs = Math.max(1400, Pacing.ms(2300));
 
       if (evt.type === 'RELOADED') {
         const rb = state.reloadBanner;
@@ -5206,7 +5553,7 @@ html, body {
           aimTargetId: evt.targetId,
           seatFloat: { playerId: evt.targetId, text: `-${dmg}❤️`, kind: 'dmg' },
           sound: 'boom',
-          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600),
+          durationMs: isFinalBlow ? finalBlowMs : Pacing.ms(1950),
           feedStep: {
             actorId: evt.actorId,
             icon: '💥',
@@ -5225,7 +5572,7 @@ html, body {
           aimTargetId: evt.actorId,
           seatFloat: { playerId: evt.actorId, text: '安全', kind: 'safe' },
           sound: 'bubble',
-          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600),
+          durationMs: isFinalBlow ? finalBlowMs : Pacing.ms(1950),
           feedStep: {
             actorId: evt.actorId,
             icon: '💨',
@@ -5244,7 +5591,7 @@ html, body {
           aimTargetId: evt.targetId,
           seatFloat: { playerId: evt.targetId, text: '安全', kind: 'safe' },
           sound: 'bubble',
-          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600),
+          durationMs: isFinalBlow ? finalBlowMs : Pacing.ms(1950),
           feedStep: {
             actorId: evt.actorId,
             icon: '💨',
@@ -5265,7 +5612,7 @@ html, body {
             tone: 'item',
             itemCue: '🔍 查看子弹',
             sound: 'item',
-            durationMs: isMe ? 350 : Pacing.ms(1450),
+            durationMs: isMe ? 350 : Pacing.ms(1800),
             feedStep: { actorId: evt.actorId, icon: '🔍', text: '使用放大镜，秘密查看当前子弹', tone: 'item' }
           };
         }
@@ -5276,7 +5623,7 @@ html, body {
             tone: 'item',
             itemCue: '📱 预知子弹',
             sound: 'item',
-            durationMs: isMe ? 350 : Pacing.ms(1450),
+            durationMs: isMe ? 350 : Pacing.ms(1800),
             feedStep: { actorId: evt.actorId, icon: '📱', text: '接听一次性手机，预知随机一发', tone: 'item' }
           };
         }
@@ -5289,7 +5636,7 @@ html, body {
             itemCue: isBoom ? '🍺 → 🔴实弹' : '🍺 → 🔵空弹',
             itemCueTone: isBoom ? 'boom' : 'bubble',
             sound: 'item',
-            durationMs: Pacing.ms(1600),
+            durationMs: Pacing.ms(1950),
             feedStep: {
               actorId: evt.actorId,
               icon: '🍺',
@@ -5307,7 +5654,7 @@ html, body {
             itemCueTone: 'heal',
             seatFloat: { playerId: evt.actorId, text: '+1❤️', kind: 'heal' },
             sound: 'heal',
-            durationMs: Pacing.ms(1450),
+            durationMs: Pacing.ms(1800),
             feedStep: { actorId: evt.actorId, icon: '🚬', text: '使用香烟，回复 +1❤️', tone: 'heal' }
           };
         }
@@ -5319,7 +5666,7 @@ html, body {
             itemCue: '🪚 ×2',
             itemCueTone: 'boom',
             sound: 'item',
-            durationMs: Pacing.ms(1500),
+            durationMs: Pacing.ms(1850),
             feedStep: { actorId: evt.actorId, icon: '🪚', text: '使用手锯，本发实弹伤害 ×2', tone: 'boom' }
           };
         }
@@ -5331,7 +5678,7 @@ html, body {
             itemCue: '⛓️ 跳过',
             seatFloat: { playerId: evt.targetId, text: '⛓️ 跳过', kind: 'neutral' },
             sound: 'freeze',
-            durationMs: Pacing.ms(1500),
+            durationMs: Pacing.ms(1850),
             feedStep: { actorId: evt.actorId, icon: '⛓️', text: `对 ${target} 使用干扰器（下回合跳过）`, tone: 'item' }
           };
         }
@@ -5343,7 +5690,7 @@ html, body {
             tone: 'item',
             itemCue: `🔄 ${dirSym}`,
             sound: 'item',
-            durationMs: Pacing.ms(1400),
+            durationMs: Pacing.ms(1750),
             feedStep: { actorId: evt.actorId, icon: '🔄', text: `按下遥控器，行动方向反转 ${dirSym}`, tone: 'item' }
           };
         }
@@ -5354,7 +5701,7 @@ html, body {
             tone: 'item',
             itemCue: '🔀 弹药逆转',
             sound: 'item',
-            durationMs: Pacing.ms(1450),
+            durationMs: Pacing.ms(1800),
             feedStep: { actorId: evt.actorId, icon: '🔀', text: '使用逆转器，反转当前子弹属性', tone: 'item' }
           };
         }
@@ -5366,7 +5713,7 @@ html, body {
             tone: 'item',
             itemCue: stMeta ? `💉 → ${stMeta.emoji}` : '💉 偷取',
             sound: 'item',
-            durationMs: Pacing.ms(1150),
+            durationMs: Pacing.ms(1750),
             feedStep: {
               actorId: evt.actorId,
               icon: '💉',
@@ -5385,7 +5732,7 @@ html, body {
               itemCueTone: 'boom',
               seatFloat: { playerId: evt.actorId, text: '-1❤️', kind: 'dmg' },
               sound: 'boom',
-              durationMs: isFinalBlow ? 2000 : Pacing.ms(1500),
+              durationMs: isFinalBlow ? finalBlowMs : Pacing.ms(1850),
               feedStep: { actorId: evt.actorId, icon: '💊', text: '吃下过期药品，拉肚子 -1❤️', tone: 'boom' }
             };
           }
@@ -5397,7 +5744,7 @@ html, body {
             itemCueTone: 'heal',
             seatFloat: { playerId: evt.actorId, text: '+2❤️', kind: 'heal' },
             sound: 'heal',
-            durationMs: Pacing.ms(1500),
+            durationMs: Pacing.ms(1850),
             feedStep: { actorId: evt.actorId, icon: '💊', text: '吃下过期药品，运气爆棚 +2❤️', tone: 'heal' }
           };
         }
@@ -5408,7 +5755,7 @@ html, body {
           tone: 'item',
           itemCue: meta ? meta.emoji : '✨',
           sound: 'item',
-          durationMs: Pacing.ms(1400),
+          durationMs: Pacing.ms(1750),
           feedStep: { actorId: evt.actorId, icon: meta ? meta.emoji : '✨', text: `使用 ${meta ? meta.name : '道具'}`, tone: 'item' }
         };
       }
@@ -5420,7 +5767,7 @@ html, body {
           tone: 'item',
           seatFloat: { playerId: evt.targetId, text: '跳过', kind: 'neutral' },
           sound: 'freeze',
-          durationMs: Pacing.ms(1350),
+          durationMs: Pacing.ms(1650),
           feedStep: { actorId: null, icon: '⛓️', text: `${target} 被干扰器限制，跳过本回合`, tone: 'item' }
         };
       }
@@ -5432,7 +5779,7 @@ html, body {
           tone: 'heal',
           seatFloat: { playerId: evt.targetId, text: '满血复活', kind: 'heal' },
           sound: 'heal',
-          durationMs: Pacing.ms(1350),
+          durationMs: Pacing.ms(1650),
           feedStep: { actorId: null, icon: '💖', text: `${target} 扣 1 分满血复活`, tone: 'heal' }
         };
       }
@@ -5443,7 +5790,7 @@ html, body {
           text: `💫 ${target} 出局！`,
           tone: 'boom',
           sound: 'boom',
-          durationMs: 2000,
+          durationMs: finalBlowMs,
           feedStep: { actorId: null, icon: '💫', text: `${target} 生命归零出局！`, tone: 'boom' }
         };
       }
@@ -6200,11 +6547,11 @@ html, body {
         } else {
           this._executeAiAimAndShoot(curr, decision.targetId);
         }
-      }, Pacing.ms(1400));
+      }, Pacing.ms(1650));
     },
 
     _executeAiAimAndShoot(aiPlayer, targetId) {
-      // Step 2: Calm in-place Aiming Preview (1.35s)
+      // Step 2: Calm in-place Aiming Preview (1.55s base)
       const aimState = this.engine.setAiming(targetId);
       App.applySyncedState(aimState);
 
@@ -6881,6 +7228,7 @@ html, body {
 
     showScreen(name) {
       QrScanner.close();
+      Pacing.closeMenu();
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const el = document.getElementById('screen-' + name);
       if (el) el.classList.add('active');
@@ -7307,16 +7655,16 @@ html, body {
           <div class="item-guide-card">
             <div class="g-ico">${it.emoji}</div>
             <div>
-              <div style="font-weight:900;font-size:14px;">${it.name} ${it.only3Plus ? '<span style="font-size:11px;color:var(--purple);">(3-4人)</span>' : ''}</div>
-              <div style="font-size:12px;color:var(--muted-ink);line-height:1.45;margin-top:2px;">${it.detailDesc}</div>
+              <div style="font-weight:900;font-size:16px;">${it.name} ${it.only3Plus ? '<span style="font-size:12.5px;color:var(--purple);">(3-4人)</span>' : ''}</div>
+              <div style="font-size:14px;color:var(--muted-ink);line-height:1.5;margin-top:3px;">${it.detailDesc}</div>
             </div>
           </div>`;
       }).join('');
 
       const body = `
         <div class="card" style="padding:14px;background:var(--lavender-bg);">
-          <div style="font-weight:900;font-size:15px;margin-bottom:6px;">🎯 核心玩法（官方规则）</div>
-          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--deep-ink);font-weight:600;">
+          <div style="font-weight:900;font-size:16.5px;margin-bottom:6px;">🎯 核心玩法（官方规则）</div>
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:var(--deep-ink);font-weight:600;">
             <li>每轮随机装入 <strong>2～8 发</strong>子弹（至少 1 实 1 空），公开🔴实弹与🔵空包弹数量后随机洗牌。</li>
             <li>轮到你时，可先使用任意数量道具（手牌上限 <strong>8 格</strong>，每轮装弹补发 2～4 件），然后选择<strong>射向自己</strong>或<strong>射向对手</strong>。</li>
             <li><strong>🔴 实弹</strong>：目标扣 1 点生命（手锯生效时扣 2 点），换下一位行动。</li>
@@ -7324,7 +7672,7 @@ html, body {
             <li><strong>经典淘汰制</strong>：生命归零出局，最后存活者获胜；<strong>欢乐积分制</strong>：打满3轮，击中对手+2分、自射空包+1分、归零扣1分立刻满血继续。</li>
           </ul>
         </div>
-        <div style="font-weight:900;font-size:15px;">🎒 官方 10 种道具全图鉴</div>
+        <div style="font-weight:900;font-size:16.5px;">🎒 官方 10 种道具全图鉴</div>
         <div class="item-guide-grid">${itemsHtml}</div>`;
 
       this.openCustomModal('📖 恶魔轮盘 · 官方规则说明书', body, [
@@ -7335,9 +7683,9 @@ html, body {
     openInstallGuide() {
       Sound.play('click');
       const body = `
-        <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6;">
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.65;">
           <div class="card" style="padding:14px;background:var(--lavender-bg);">
-            <div style="font-weight:900;font-size:15px;margin-bottom:6px;">🍎 把《恶魔轮盘》安装到 iPad / iPhone 主屏幕</div>
+            <div style="font-weight:900;font-size:16px;margin-bottom:6px;">🍎 把《恶魔轮盘》安装到 iPad / iPhone 主屏幕</div>
             <ol style="margin:0;padding-left:20px;font-weight:600;">
               <li>使用 iPad / iPhone 自带的 <strong>Safari 浏览器</strong>打开本页面。</li>
               <li>点击 Safari 顶部或底部的 <strong>「分享 ⬆️」</strong> 按钮。</li>
@@ -7346,8 +7694,8 @@ html, body {
             </ol>
           </div>
           <div class="card" style="padding:14px;background:var(--mint-soft);border-color:#96E6CE;">
-            <div style="font-weight:900;font-size:14px;color:#087F5B;">📡 面对面近场联机步骤（安卓 + iPad / iPhone）</div>
-            <div style="font-size:13px;font-weight:600;color:#155B4B;margin-top:4px;">
+            <div style="font-weight:900;font-size:15.5px;color:#087F5B;">📡 面对面近场联机步骤（安卓 + iPad / iPhone）</div>
+            <div style="font-size:14.5px;font-weight:600;color:#155B4B;margin-top:4px;">
               1. 安卓手机选好 2/3/4 人局，点「创建房间」并打开<strong>二维码</strong>或查看 <strong>4 位 PIN 码</strong>（连同一 Wi-Fi 或安卓热点，零流量）。<br>
               2. iPad / iPhone 用系统相机或 App 内置「扫一扫」扫描二维码（或输入 4 位 PIN 码）一秒进房！<br>
               3. 开局时如果人数不够，系统会自动用可爱 AI 补满空位！
@@ -7360,7 +7708,7 @@ html, body {
     },
 
     openSimpleModal(title, text, buttons) {
-      const html = `<div style="font-size:15px;line-height:1.65;font-weight:700;white-space:pre-line;">${escapeHtml(text)}</div>`;
+      const html = `<div style="font-size:16px;line-height:1.65;font-weight:700;white-space:pre-line;">${escapeHtml(text)}</div>`;
       this.openCustomModal(title, html, buttons);
     },
 
@@ -7391,8 +7739,9 @@ html, body {
       }
     },
 
-    toast(msg, kind = '') {
+    toast(msg, kind = '', replace = false) {
       const wrap = document.getElementById('toast-container');
+      if (replace && wrap) wrap.innerHTML = '';
       const el = document.createElement('div');
       el.className = 'toast ' + kind;
       el.textContent = msg;
@@ -7424,7 +7773,7 @@ html, body {
   function boot() {
     initPwaIconsAndManifest();
     Sound.updateButtons();
-    Pacing.updateButtons();
+    Pacing.init();
 
     const heroAv = document.getElementById('hero-avatar');
     if (heroAv) heroAv.innerHTML = renderDevilSvg(0, { active: true });
