@@ -15,30 +15,30 @@
 <link id="pwa-manifest" rel="manifest" href="./manifest.json">
 <style>
 :root {
-  --cream-bg: #FFF8F0;
-  --lavender-bg: #F3EEFF;
-  --card-white: #FFFFFF;
-  --deep-ink: #2D2346;
-  --muted-ink: #6B5E86;
-  --purple: #845EC2;
-  --purple-dark: #5F3DA6;
-  --purple-soft: #EDE4FF;
-  --boom-red: #FF5A5F;
-  --boom-red-soft: #FFE4E6;
-  --bubble-blue: #2FA8FF;
-  --bubble-blue-soft: #E0F4FF;
-  --sunshine: #FFD166;
-  --sunshine-soft: #FFF6D6;
-  --mint: #06D6A0;
-  --mint-soft: #DDFBF2;
-  --pink: #FF6F91;
-  --orange: #FF9671;
-  --ice: #74C0FC;
-  --ice-soft: #E7F5FF;
-  --border-soft: #E5DCF5;
-  --shadow-card: 0 8px 24px rgba(95, 61, 166, 0.10);
-  --shadow-lg: 0 18px 44px rgba(45, 35, 70, 0.22);
-  --radius-xl: 24px;
+  --cream-bg: #FAF6F0;
+  --lavender-bg: #F3EFF8;
+  --card-white: #FFFDFB;
+  --deep-ink: #322A44;
+  --muted-ink: #776D8A;
+  --purple: #7E62B8;
+  --purple-dark: #5E4396;
+  --purple-soft: #EFE9FA;
+  --boom-red: #DF5A62;
+  --boom-red-soft: #FCEAED;
+  --bubble-blue: #3C9AE0;
+  --bubble-blue-soft: #E8F4FD;
+  --sunshine: #E9BC59;
+  --sunshine-soft: #FCF5DF;
+  --mint: #23B68E;
+  --mint-soft: #E5F8F2;
+  --pink: #E47593;
+  --orange: #EB9372;
+  --ice: #6FB6E8;
+  --ice-soft: #EBF5FC;
+  --border-soft: #E6DFEE;
+  --shadow-card: 0 6px 20px rgba(74, 58, 110, 0.07);
+  --shadow-lg: 0 16px 38px rgba(45, 35, 70, 0.16);
+  --radius-xl: 22px;
   --radius-lg: 18px;
   --radius-md: 14px;
   --radius-sm: 10px;
@@ -66,7 +66,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 12% 10%, #F3EEFF 0%, #FFF8F0 52%, #FFEFF4 100%);
+  background: radial-gradient(circle at 14% 12%, #F4EFFA 0%, #FAF6F0 58%, #F8F1F4 100%);
   color: var(--deep-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Rounded Mplus 1c", "Noto Sans CJK SC", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -85,7 +85,7 @@ html, body {
   overflow: hidden;
 }
 
-/* Decorative cute floating blobs */
+/* Subtle warm decorative blobs (low contrast, eye-friendly) */
 .bg-deco {
   position: fixed;
   inset: 0;
@@ -97,17 +97,17 @@ html, body {
   content: "";
   position: absolute;
   border-radius: 50%;
-  filter: blur(50px);
-  opacity: 0.45;
+  filter: blur(60px);
+  opacity: 0.24;
 }
 .bg-deco::before {
   width: 340px; height: 340px;
-  background: #DFCCFF;
+  background: #DDD0F5;
   top: -80px; right: -80px;
 }
 .bg-deco::after {
   width: 320px; height: 320px;
-  background: #FFD6E2;
+  background: #F4D8E2;
   bottom: -90px; left: -80px;
 }
 
@@ -134,7 +134,7 @@ html, body {
 /* Shared Buttons & Cards */
 .card {
   background: var(--card-white);
-  border: 2px solid var(--border-soft);
+  border: 1.5px solid var(--border-soft);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
 }
@@ -150,57 +150,57 @@ html, body {
   font-size: 16px;
   padding: 13px 20px;
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease, background 0.2s ease;
   font-family: inherit;
   line-height: 1.2;
 }
 .btn:active:not(:disabled) {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 .btn:disabled {
-  opacity: 0.48;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 .btn-primary {
-  background: linear-gradient(135deg, #9570D8 0%, #845EC2 100%);
+  background: linear-gradient(135deg, #8B6FC4 0%, #7658B3 100%);
   color: #fff;
-  box-shadow: 0 6px 0 #5F3DA6, 0 10px 20px rgba(132, 94, 194, 0.28);
+  box-shadow: 0 5px 0 #583E8C, 0 8px 18px rgba(118, 88, 179, 0.22);
 }
 .btn-primary:active:not(:disabled) {
-  box-shadow: 0 2px 0 #5F3DA6;
-  transform: translateY(3px);
+  box-shadow: 0 2px 0 #583E8C;
+  transform: translateY(2px);
 }
 .btn-pink {
-  background: linear-gradient(135deg, #FF7FA0 0%, #FF5A5F 100%);
+  background: linear-gradient(135deg, #E6757E 0%, #D95760 100%);
   color: #fff;
-  box-shadow: 0 6px 0 #CC3A45, 0 10px 20px rgba(255, 90, 95, 0.25);
+  box-shadow: 0 5px 0 #AF3B45, 0 8px 18px rgba(217, 87, 96, 0.20);
 }
 .btn-pink:active:not(:disabled) {
-  box-shadow: 0 2px 0 #CC3A45;
-  transform: translateY(3px);
+  box-shadow: 0 2px 0 #AF3B45;
+  transform: translateY(2px);
 }
 .btn-blue {
-  background: linear-gradient(135deg, #4DC0FF 0%, #2FA8FF 100%);
+  background: linear-gradient(135deg, #56ACEB 0%, #3892D6 100%);
   color: #fff;
-  box-shadow: 0 6px 0 #1B7AC4, 0 10px 20px rgba(47, 168, 255, 0.25);
+  box-shadow: 0 5px 0 #236CA6, 0 8px 18px rgba(56, 146, 214, 0.20);
 }
 .btn-blue:active:not(:disabled) {
-  box-shadow: 0 2px 0 #1B7AC4;
-  transform: translateY(3px);
+  box-shadow: 0 2px 0 #236CA6;
+  transform: translateY(2px);
 }
 .btn-mint {
-  background: linear-gradient(135deg, #20E3B2 0%, #06C795 100%);
+  background: linear-gradient(135deg, #37C7A0 0%, #22AF88 100%);
   color: #fff;
-  box-shadow: 0 6px 0 #04946E, 0 10px 20px rgba(6, 214, 160, 0.25);
+  box-shadow: 0 5px 0 #158565, 0 8px 18px rgba(34, 175, 136, 0.20);
 }
 .btn-mint:active:not(:disabled) {
-  box-shadow: 0 2px 0 #04946E;
-  transform: translateY(3px);
+  box-shadow: 0 2px 0 #158565;
+  transform: translateY(2px);
 }
 .btn-soft {
   background: var(--lavender-bg);
   color: var(--deep-ink);
-  border: 2px solid var(--border-soft);
+  border: 1.5px solid var(--border-soft);
 }
 .btn-white {
   background: #fff;
@@ -979,23 +979,23 @@ html, body {
 }
 
 
-/* ==================== GAME SCREEN ==================== */
+/* ==================== GAME SCREEN (CALM MINIMALIST v1.3) ==================== */
 .game-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 8px 14px;
   gap: 8px;
-  background: rgba(255,255,255,0.86);
-  backdrop-filter: blur(12px);
-  border-bottom: 2px solid var(--border-soft);
+  background: rgba(255, 253, 251, 0.90);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--border-soft);
   flex-shrink: 0;
   z-index: 10;
 }
 .header-left, .header-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: nowrap;
 }
 .header-center {
@@ -1009,32 +1009,34 @@ html, body {
   background: var(--lavender-bg);
   border: 1.5px solid var(--border-soft);
   border-radius: 12px;
-  padding: 7px 11px;
+  padding: 6px 10px;
   font-size: 13px;
   font-weight: 800;
   color: var(--deep-ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
 }
 .icon-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 .icon-btn.active-toggle {
   background: var(--sunshine-soft);
   border-color: var(--sunshine);
-  color: #7A5400;
+  color: #7A5810;
 }
 
 .conn-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   display: inline-block;
 }
-.conn-dot.ok { background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+.conn-dot.ok { background: var(--mint); }
 .conn-dot.warn { background: var(--sunshine); }
 .conn-dot.err { background: var(--boom-red); }
 
@@ -1046,26 +1048,64 @@ html, body {
   grid-template-rows: auto 1fr auto;
   gap: 10px;
   padding: 10px 14px 12px;
-  max-width: 1280px;
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
 }
 
-/* iPad Landscape Optimization: Side-by-side center stage + right panel if tall enough or spacious */
 @media (min-width: 900px) and (orientation: landscape) {
   .game-main {
-    grid-template-columns: 1.15fr 0.95fr;
+    grid-template-columns: 1.12fr 0.92fr;
     grid-template-rows: auto 1fr;
     grid-template-areas:
       "opponents opponents"
       "stage controls";
-    gap: 12px 16px;
-    padding: 10px 18px 14px;
+    gap: 12px 18px;
+    padding: 12px 20px 18px;
   }
   .opponents-bar { grid-area: opponents; }
   .center-stage { grid-area: stage; }
-  .player-dock { grid-area: controls; display: flex; flex-direction: column; justify-content: space-between; }
+  .player-dock {
+    grid-area: controls;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 16px 18px 18px;
+    gap: 16px;
+  }
+  .player-dock .hand-grid {
+    gap: 10px;
+  }
+  .player-dock .item-slot {
+    min-height: 78px;
+    padding: 10px 6px;
+    border-radius: 16px;
+    gap: 4px;
+  }
+  .player-dock .item-slot .ico {
+    font-size: 26px;
+  }
+  .player-dock .item-slot .lbl {
+    font-size: 12px;
+  }
+  .player-dock .shoot-bar {
+    margin-top: auto;
+    gap: 10px;
+  }
+  .player-dock .shoot-btn {
+    padding: 13px 14px;
+  }
+  .reload-shell-card {
+    width: 58px;
+    height: 82px;
+  }
+  .shell-card-icon {
+    font-size: 24px;
+  }
+  .shell-card-label {
+    font-size: 12px;
+  }
 }
 
 /* Opponents Row */
@@ -1076,41 +1116,39 @@ html, body {
   align-items: stretch;
   flex-shrink: 0;
   overflow-x: auto;
-  padding: 2px 2px 4px;
+  padding: 10px 2px 4px;
 }
 
 .seat-card {
   flex: 1;
-  min-width: 150px;
-  max-width: 310px;
-  background: #fff;
-  border: 2.5px solid var(--border-soft);
+  min-width: 148px;
+  max-width: 300px;
+  background: var(--card-white);
+  border: 2px solid var(--border-soft);
   border-radius: 20px;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   position: relative;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
-  box-shadow: 0 5px 14px rgba(95,61,166,0.08);
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(74, 58, 110, 0.06);
 }
 .seat-card.active-turn {
   border-color: var(--purple);
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7F2FF 100%);
-  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.55), 0 10px 22px rgba(132,94,194,0.22);
-  transform: translateY(-2px);
+  background: linear-gradient(180deg, #FFFDFB 0%, #F5F1FC 100%);
+  box-shadow: 0 0 0 3px rgba(126, 98, 184, 0.18), 0 8px 18px rgba(74, 58, 110, 0.10);
 }
 .seat-card.aimed-target {
   border-color: var(--boom-red);
-  box-shadow: 0 0 0 4px rgba(255, 90, 95, 0.35), 0 10px 24px rgba(255, 90, 95, 0.28);
-  animation: targetPulse 0.7s ease-in-out infinite alternate;
+  box-shadow: 0 0 0 3px rgba(223, 90, 98, 0.28), 0 8px 18px rgba(223, 90, 98, 0.14);
 }
 .seat-card.eliminated {
-  opacity: 0.52;
-  background: #F4F2F8;
+  opacity: 0.48;
+  background: #F4F1F6;
 }
 .seat-card.frozen {
-  background: linear-gradient(180deg, #FFFFFF 0%, #E7F5FF 100%);
+  background: linear-gradient(180deg, #FFFDFB 0%, #EDF6FD 100%);
   border-color: var(--ice);
 }
 .seat-card.selectable-shoot {
@@ -1118,12 +1156,7 @@ html, body {
 }
 .seat-card.selectable-shoot:hover {
   border-color: var(--boom-red);
-  transform: translateY(-2px);
-}
-
-@keyframes targetPulse {
-  from { transform: scale(1); }
-  to { transform: scale(1.03); }
+  box-shadow: 0 0 0 3px rgba(223, 90, 98, 0.16);
 }
 
 .seat-top {
@@ -1154,70 +1187,111 @@ html, body {
   font-size: 14px;
   margin-top: 2px;
   flex-wrap: wrap;
+  line-height: 1.1;
 }
 .heart-lost {
-  opacity: 0.22;
+  opacity: 0.24;
   filter: grayscale(1);
 }
 .seat-items-mini {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  min-height: 24px;
+  min-height: 22px;
+  align-items: center;
 }
 .mini-item-chip {
   background: var(--lavender-bg);
   border: 1px solid var(--border-soft);
   border-radius: 8px;
-  padding: 2px 6px;
+  padding: 2px 5px;
   font-size: 12px;
-  font-weight: 700;
+  line-height: 1.1;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  justify-content: center;
 }
-.thinking-bubble {
-  position: absolute;
-  top: -12px;
-  right: 10px;
-  background: var(--sunshine);
-  color: #5C3D00;
-  font-size: 11px;
-  font-weight: 900;
-  padding: 3px 9px;
+.seat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
   border-radius: 999px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-  animation: bob 1s ease-in-out infinite;
-  z-index: 4;
+  font-size: 10.5px;
+  font-weight: 900;
+  white-space: nowrap;
 }
-.aim-badge {
+.seat-badge.aim {
   position: absolute;
-  top: -12px;
-  left: 10px;
+  top: -10px;
+  left: 12px;
   background: var(--boom-red);
   color: #fff;
-  font-size: 11px;
-  font-weight: 900;
-  padding: 3px 9px;
-  border-radius: 999px;
-  box-shadow: 0 4px 10px rgba(255,90,95,0.35);
+  box-shadow: 0 3px 8px rgba(223, 90, 98, 0.28);
   z-index: 4;
 }
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.seat-badge.frozen {
+  background: var(--ice-soft);
+  color: #1F689C;
+}
+.seat-badge.out {
+  background: #EAE5F0;
+  color: var(--muted-ink);
 }
 
-/* Center Stage: Chamber + Animated Cannon + Compact 3-Line Log */
+/* Gentle In-Place Floating Tag above Shot/Healed Player */
+.seat-float-tag {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  transform: translate(-50%, 0);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 15;
+  box-shadow: 0 4px 12px rgba(45, 35, 70, 0.14);
+  animation: seatFloatUp 1.35s ease-out forwards;
+}
+.seat-float-tag.dmg {
+  background: #FCEAED;
+  color: #BD323D;
+  border: 1.5px solid #EFA8AE;
+}
+.seat-float-tag.safe {
+  background: #E8F4FD;
+  color: #1B6CA8;
+  border: 1.5px solid #A8D4F4;
+}
+.seat-float-tag.heal {
+  background: #E5F8F2;
+  color: #127B5E;
+  border: 1.5px solid #9AE0CA;
+}
+.seat-float-tag.neutral {
+  background: #EFE9FA;
+  color: var(--purple-dark);
+  border: 1.5px solid #D4C5EE;
+}
+@keyframes seatFloatUp {
+  0% { opacity: 0; transform: translate(-50%, 8px); }
+  18% { opacity: 1; transform: translate(-50%, -2px); }
+  78% { opacity: 1; transform: translate(-50%, -14px); }
+  100% { opacity: 0; transform: translate(-50%, -24px); }
+}
+
+/* Center Stage: Warm Calm Tabletop (Chamber Track + Cannon + Single-Line Status Pill + Reload Tray) */
 .center-stage {
-  background: rgba(255, 255, 255, 0.88);
-  border: 2.5px solid var(--border-soft);
+  background: linear-gradient(180deg, #FDFBF8 0%, #F7F3FA 100%);
+  border: 2px solid var(--border-soft);
   border-radius: 26px;
   padding: 12px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   position: relative;
   min-height: 0;
   box-shadow: var(--shadow-card);
@@ -1230,77 +1304,178 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: var(--lavender-bg);
-  border-radius: 16px;
-  padding: 8px 12px;
+  background: rgba(243, 239, 248, 0.85);
+  border: 1px solid var(--border-soft);
+  border-radius: 15px;
+  padding: 7px 11px;
+  flex-shrink: 0;
 }
 .chamber-counts {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
+.chamber-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.chamber-count-chip.boom {
+  background: var(--boom-red-soft);
+  color: #BD323D;
+}
+.chamber-count-chip.bubble {
+  background: var(--bubble-blue-soft);
+  color: #1B6CA8;
+}
+.chamber-count-chip.meta {
+  background: #FFFDFB;
+  color: var(--purple-dark);
+  border: 1px solid var(--border-soft);
+}
+
+/* Visual Shell Track: Fired History Dots + Remaining Unknown/Known Shells */
 .bullet-shells {
   display: flex;
   align-items: center;
   gap: 5px;
   flex-wrap: wrap;
 }
-.shell-pill {
-  width: 22px;
-  height: 30px;
-  border-radius: 7px 7px 4px 4px;
-  background: linear-gradient(180deg, #B59CE6 0%, #845EC2 70%, #FFD166 70%, #F4B942 100%);
-  border: 2px solid var(--deep-ink);
-  display: flex;
+.shell-dot {
+  width: 18px;
+  height: 24px;
+  border-radius: 6px 6px 4px 4px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
-  color: #fff;
+  transition: all 0.25s ease;
   position: relative;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.12);
 }
-.shell-pill.known-boom {
-  background: linear-gradient(180deg, #FF7A7E 0%, #FF5A5F 70%, #FFD166 70%, #F4B942 100%);
+.shell-dot.unknown {
+  background: linear-gradient(180deg, #9A84C6 0%, #7C63AE 72%, #E5C169 72%, #D4AC4E 100%);
+  border: 1.5px solid #4A3B69;
+  color: rgba(255, 255, 255, 0.92);
 }
-.shell-pill.known-bubble {
-  background: linear-gradient(180deg, #62C2FF 0%, #2FA8FF 70%, #FFD166 70%, #F4B942 100%);
+.shell-dot.known-boom {
+  background: linear-gradient(180deg, #E8747B 0%, #D95760 72%, #E5C169 72%, #D4AC4E 100%);
+  border: 1.5px solid #8E2730;
+  color: #fff;
 }
-.shell-pill.first-shell {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 3px var(--sunshine);
+.shell-dot.known-bubble {
+  background: linear-gradient(180deg, #6BB9F0 0%, #3C9AE0 72%, #E5C169 72%, #D4AC4E 100%);
+  border: 1.5px solid #1E5D8E;
+  color: #fff;
+}
+.shell-dot.next-shell {
+  box-shadow: 0 0 0 2.5px var(--sunshine);
+  transform: translateY(-1px);
+}
+.shell-dot.fired-boom {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #F4B9BE;
+  border: 1.5px solid #DF5A62;
+  opacity: 0.72;
+}
+.shell-dot.fired-bubble {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #B6DCF8;
+  border: 1.5px solid #3C9AE0;
+  opacity: 0.72;
+}
+.shell-divider {
+  width: 1.5px;
+  height: 14px;
+  background: #D7CCE8;
+  margin: 0 2px;
+  border-radius: 2px;
 }
 
 .cannon-arena {
   flex: 1;
-  min-height: 110px;
+  min-height: 118px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  gap: 6px;
+  gap: 8px;
+  padding: 26px 0 4px;
 }
+
+/* Gentle Floating Item Cue Capsule above Cannon (Never covers avatars/HP) */
+.item-cue-pill {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  background: rgba(255, 253, 251, 0.96);
+  border: 1.5px solid #D5C8EC;
+  color: var(--deep-ink);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(74, 58, 110, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 8;
+}
+.item-cue-pill.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.item-cue-pill.tone-boom {
+  background: #FCEAED;
+  border-color: #EFA8AE;
+  color: #BD323D;
+}
+.item-cue-pill.tone-bubble {
+  background: #E8F4FD;
+  border-color: #A8D4F4;
+  color: #1B6CA8;
+}
+.item-cue-pill.tone-heal {
+  background: #E5F8F2;
+  border-color: #9AE0CA;
+  color: #127B5E;
+}
+
 .cannon-wrap {
   position: relative;
-  width: 190px;
-  height: 110px;
+  width: 186px;
+  height: 102px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s ease, filter 0.25s ease;
 }
 .cannon-wrap.double-active {
-  filter: drop-shadow(0 0 14px rgba(255, 90, 95, 0.65));
+  filter: drop-shadow(0 0 10px rgba(223, 90, 98, 0.42));
 }
 .cannon-wrap.recoil {
-  animation: cannonRecoil 0.38s ease-out;
+  animation: cannonRecoil 0.34s ease-out;
 }
 @keyframes cannonRecoil {
   0% { transform: scale(1); }
-  25% { transform: scale(1.12) translateX(-10px) rotate(-6deg); }
-  65% { transform: scale(0.97) translateX(4px); }
+  28% { transform: scale(1.07) translateX(-7px) rotate(-4deg); }
+  70% { transform: scale(0.98) translateX(2px); }
   100% { transform: scale(1); }
 }
 
@@ -1315,127 +1490,249 @@ html, body {
   position: absolute;
   left: 50%;
   top: 50%;
-  font-size: 24px;
-  animation: particleFly 0.85s ease-out forwards;
+  font-size: 20px;
+  animation: particleFly 0.72s ease-out forwards;
 }
 @keyframes particleFly {
-  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
-  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot)); opacity: 0; }
-}
-
-.turn-status-banner {
-  font-size: 14px;
-  font-weight: 900;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--purple-soft);
-  color: var(--purple-dark);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-.turn-status-banner.my-turn {
-  background: linear-gradient(135deg, #FFD166 0%, #FFE599 100%);
-  color: #5A3B00;
-  box-shadow: 0 4px 12px rgba(255, 209, 102, 0.45);
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.95; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot)); opacity: 0; }
 }
 
 .double-pill {
-  background: linear-gradient(135deg, #FF5A5F 0%, #FF9671 100%);
-  color: #fff;
-  padding: 5px 12px;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #FCEAED;
+  color: #BD323D;
+  border: 1.5px solid #EFA8AE;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 900;
-  animation: pulseGlow 1s infinite alternate;
-}
-@keyframes pulseGlow {
-  from { box-shadow: 0 0 6px rgba(255,90,95,0.4); }
-  to { box-shadow: 0 0 16px rgba(255,90,95,0.85); }
+  z-index: 7;
 }
 
-/* Always-visible Compact 3-Line Battle Log */
-.compact-log {
-  background: #FAF8FF;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 14px;
-  padding: 7px 11px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.compact-log:hover {
-  background: var(--lavender-bg);
-}
-.compact-log-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
+/* Fixed-Position Single-Line Action Status Pill (Zero Popups, Calm Crossfade) */
+.action-status-pill {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--purple-soft);
+  color: var(--purple-dark);
+  border: 1.5px solid #DDD1F3;
+  font-size: 14px;
   font-weight: 900;
-  color: var(--muted-ink);
-  margin-bottom: 4px;
-}
-.compact-log-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.compact-log-line {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--deep-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
+  align-self: center;
 }
-.compact-log-line:not(:first-child) {
+.action-status-pill .status-text {
+  display: inline-block;
+  transition: opacity 0.2s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.action-status-pill.fading .status-text {
+  opacity: 0;
+}
+.action-status-pill.tone-my-turn {
+  background: var(--sunshine-soft);
+  border-color: #EBD08A;
+  color: #6B4D08;
+}
+.action-status-pill.tone-boom {
+  background: var(--boom-red-soft);
+  border-color: #EFA8AE;
+  color: #BD323D;
+}
+.action-status-pill.tone-bubble {
+  background: var(--bubble-blue-soft);
+  border-color: #A8D4F4;
+  color: #1B6CA8;
+}
+.action-status-pill.tone-item {
+  background: #EFE9FA;
+  border-color: #D2C2EE;
+  color: var(--purple-dark);
+}
+.action-status-pill.tone-aim {
+  background: #FDF1E8;
+  border-color: #F0C4A5;
+  color: #9E4C1B;
+}
+
+/* ==================== RELOAD SHELL TRAY (TABLETOP CARD RITUAL) ==================== */
+.reload-tray-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: rgba(251, 248, 243, 0.97);
+  backdrop-filter: blur(6px);
+  border-radius: 24px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.reload-tray-overlay.show {
+  display: flex;
+  opacity: 1;
+}
+.reload-tray-overlay.closing {
+  opacity: 0;
+}
+.reload-tray-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--deep-ink);
+  letter-spacing: 0.5px;
+}
+.reload-cards-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+  padding: 2px 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.reload-cards-row.gathered {
+  transform: scale(0.84);
+  opacity: 0.2;
+}
+.reload-shell-card {
+  width: 50px;
+  height: 72px;
+  perspective: 600px;
+  flex-shrink: 0;
+}
+.reload-shell-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.reload-shell-card.flipped .reload-shell-inner {
+  transform: rotateY(180deg);
+}
+.reload-shell-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 4px 10px rgba(45, 35, 70, 0.09);
+}
+.reload-shell-face.front-boom {
+  background: linear-gradient(180deg, #FFF3F4 0%, #FCE1E4 100%);
+  border: 2px solid #E26B73;
+  color: #B42D38;
+}
+.reload-shell-face.front-bubble {
+  background: linear-gradient(180deg, #F1F8FE 0%, #DBEEFC 100%);
+  border: 2px solid #52A7E5;
+  color: #1A67A0;
+}
+.reload-shell-face.back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #8B6FC4 0%, #6D51A8 100%);
+  border: 2px solid #523985;
+  color: #F8E6A0;
+  font-size: 20px;
+}
+.shell-card-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.shell-card-label {
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+.reload-tray-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
   color: var(--muted-ink);
-  font-weight: 600;
+}
+.reload-meta-dot {
+  opacity: 0.45;
+}
+.reload-tray-btn {
+  padding: 10px 26px;
+  font-size: 14.5px;
+  border-radius: 999px;
 }
 
 /* Local Player Dock */
 .player-dock {
-  background: #fff;
-  border: 2.5px solid var(--border-soft);
-  border-radius: 24px;
-  padding: 12px 14px;
+  background: var(--card-white);
+  border: 2px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 10px 14px 12px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   flex-shrink: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .player-dock.my-turn-dock {
   border-color: var(--purple);
-  box-shadow: 0 0 0 3px rgba(132,94,194,0.18), var(--shadow-card);
+  box-shadow: 0 0 0 3px rgba(126, 98, 184, 0.14), var(--shadow-card);
 }
 .dock-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .dock-me {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
+  position: relative;
 }
 .secret-chip {
-  background: linear-gradient(135deg, #2D2346 0%, #4A3775 100%);
-  color: #FFE999;
-  border-radius: 12px;
-  padding: 5px 10px;
-  font-size: 12px;
+  background: #3B3056;
+  color: #FDEAA8;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   cursor: pointer;
 }
 
-/* 8-Slot Hand Grid */
+/* 8-Slot Hand Grid (Ultra-Clean Icon + Short Name Only) */
 .hand-header {
   display: flex;
   align-items: center;
@@ -1447,57 +1744,71 @@ html, body {
 .hand-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 7px;
 }
 @media (max-width: 480px) {
   .hand-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    gap: 5px;
+  }
+  .reload-shell-card {
+    width: 40px;
+    height: 58px;
+  }
+  .shell-card-icon {
+    font-size: 17px;
+  }
+  .shell-card-label {
+    font-size: 10px;
+  }
+  .reload-tray-overlay {
+    gap: 9px;
+    padding: 10px 12px;
   }
 }
 .item-slot {
-  background: #FAF8FF;
-  border: 2px solid var(--border-soft);
-  border-radius: 14px;
-  padding: 8px 6px;
-  min-height: 62px;
+  background: #F9F6FC;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 13px;
+  padding: 6px 4px;
+  min-height: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
   cursor: pointer;
-  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
   text-align: center;
 }
 .item-slot.filled {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5F0FF 100%);
-  border-color: #C9B5EE;
-  box-shadow: 0 3px 8px rgba(132,94,194,0.10);
+  background: linear-gradient(180deg, #FFFDFB 0%, #F5F1FC 100%);
+  border-color: #CFC1E8;
+  box-shadow: 0 2px 6px rgba(126, 98, 184, 0.08);
 }
 .item-slot.filled:hover:not(.disabled) {
   border-color: var(--purple);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .item-slot.filled:active:not(.disabled) {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 .item-slot.empty-slot {
   border-style: dashed;
-  opacity: 0.42;
+  opacity: 0.36;
   cursor: default;
 }
 .item-slot.disabled {
-  opacity: 0.6;
+  opacity: 0.56;
   cursor: not-allowed;
 }
 .item-slot .ico {
-  font-size: 22px;
+  font-size: 21px;
   line-height: 1.1;
 }
 .item-slot .lbl {
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--deep-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -1505,7 +1816,7 @@ html, body {
   max-width: 100%;
 }
 
-/* Shoot Action Bar */
+/* Shoot Action Bar (Concise 2-Line Buttons) */
 .shoot-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1513,121 +1824,25 @@ html, body {
 }
 .shoot-btn {
   flex: 1;
-  min-width: 115px;
-  padding: 12px 12px;
+  min-width: 110px;
+  padding: 9px 12px;
   border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.shoot-btn-main {
   font-size: 14px;
   font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  line-height: 1.2;
 }
-
-/* ==================== ACTION SPOTLIGHT OVERLAY ==================== */
-.spotlight-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(34, 24, 58, 0.36);
-  backdrop-filter: blur(4px);
-}
-.spotlight-backdrop.show {
-  display: flex;
-  animation: fadeIn 0.18s ease;
-}
-.spotlight-card {
-  width: min(470px, 92vw);
-  background: #fff;
-  border-radius: 28px;
-  border: 4px solid var(--purple);
-  padding: 24px 22px 18px;
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  animation: popIn 0.25s cubic-bezier(0.22, 1.35, 0.36, 1);
-}
-.spotlight-card.theme-boom {
-  border-color: var(--boom-red);
-  background: linear-gradient(180deg, #FFF5F5 0%, #FFFFFF 45%);
-}
-.spotlight-card.theme-bubble {
-  border-color: var(--bubble-blue);
-  background: linear-gradient(180deg, #EEF9FF 0%, #FFFFFF 45%);
-}
-.spotlight-card.theme-aim {
-  border-color: var(--orange);
-  background: linear-gradient(180deg, #FFF7EC 0%, #FFFFFF 45%);
-}
-.spotlight-card.theme-reload {
-  border-color: var(--sunshine);
-  background: linear-gradient(180deg, #FFFBEF 0%, #FFFFFF 45%);
-}
-.spotlight-card.theme-item {
-  border-color: var(--purple);
-  background: linear-gradient(180deg, #F6F0FF 0%, #FFFFFF 45%);
-}
-.spotlight-icon {
-  font-size: 54px;
+.shoot-btn-sub {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.88;
   line-height: 1.1;
-  margin-bottom: 8px;
-  display: inline-block;
-  animation: iconBounce 0.55s ease;
-}
-@keyframes iconBounce {
-  0% { transform: scale(0.5) rotate(-10deg); }
-  60% { transform: scale(1.16) rotate(5deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-.spotlight-tag {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 900;
-  margin-bottom: 8px;
-  background: var(--lavender-bg);
-  color: var(--purple-dark);
-}
-.spotlight-title {
-  font-size: 22px;
-  font-weight: 900;
-  margin: 0 0 8px;
-  line-height: 1.3;
-  color: var(--deep-ink);
-}
-.spotlight-detail {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--muted-ink);
-  margin: 0 0 14px;
-  line-height: 1.5;
-}
-.spotlight-progress {
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: #EFEAF8;
-  overflow: hidden;
-  margin-top: 8px;
-}
-.spotlight-progress-bar {
-  height: 100%;
-  width: 100%;
-  background: var(--purple);
-  transform-origin: left center;
-}
-.spotlight-hint {
-  font-size: 12px;
-  color: var(--muted-ink);
-  margin-top: 8px;
-  font-weight: 700;
 }
 
 /* ==================== MODALS & PRIVACY CURTAIN ==================== */
@@ -1870,16 +2085,16 @@ html, body {
 <body>
 <div class="bg-deco"></div>
 <div id="app">
-  <!-- ==================== SCREEN 1: HOME (UNIFIED MINIMALIST v1.2) ==================== -->
+  <!-- ==================== SCREEN 1: HOME (MINIMALIST v1.3) ==================== -->
   <section id="screen-home" class="screen">
     <div class="home-top-bar">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <button class="icon-btn" onclick="UI.openRulesModal()">📖 规则说明</button>
-        <button class="icon-btn" onclick="UI.openInstallGuide()">📲 安装到桌面</button>
+        <button class="icon-btn" onclick="UI.openRulesModal()">📖 规则</button>
+        <button class="icon-btn" onclick="UI.openInstallGuide()">📲 安装</button>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <button class="icon-btn" id="home-speed-btn" onclick="Pacing.toggleSpeed()" title="切换播报节奏">🐢 清晰节奏</button>
-        <button class="icon-btn" id="home-sound-btn" onclick="Sound.toggleMute()">🔊 音效开</button>
+        <button class="icon-btn" id="home-speed-btn" onclick="Pacing.toggleSpeed()" title="切换节奏">🐢 清晰</button>
+        <button class="icon-btn" id="home-sound-btn" onclick="Sound.toggleMute()">🔊 音效</button>
       </div>
     </div>
 
@@ -1891,67 +2106,65 @@ html, body {
             <div id="hero-avatar" class="hero-avatar-box"></div>
             <div>
               <h1 class="hero-title">恶魔轮盘</h1>
-              <p class="hero-sub">萌系Q版 · 跨平台离线桌游 · 官方10种道具</p>
+              <p class="hero-sub">Q版桌游 · 10种官方道具</p>
             </div>
           </div>
           <div class="hero-badges">
-            <span class="hero-badge">🔥 官方原版规则</span>
-            <span class="hero-badge">🤖 缺人自动AI补位</span>
+            <span class="hero-badge">🔥 原版规则</span>
+            <span class="hero-badge">🤖 AI自动补位</span>
           </div>
         </div>
 
-        <!-- Compact Profile Card: 我的萌魔名片 -->
+        <!-- Compact Profile Card -->
         <div class="card home-section-card">
           <div class="section-head-row">
-            <span class="section-title">😈 我的萌魔名片</span>
-            <span class="section-hint">选头像填昵称，自动保存</span>
+            <span class="section-title">😈 我的名片</span>
           </div>
           <div class="profile-inline-row">
             <div id="home-my-preview" class="profile-preview-avatar"></div>
             <input id="home-name-input" class="text-input profile-name-input" type="text" maxlength="12"
-              placeholder="输入你的萌魔昵称（如：泡泡糖、小魔王）"
+              placeholder="输入昵称"
               oninput="UI.onProfileNameInput(this.value)">
           </div>
           <div id="home-avatar-picker" class="avatar-picker-row"></div>
         </div>
 
-        <!-- Player Count Selector: 选择几人局 -->
+        <!-- Player Count Selector -->
         <div class="card home-section-card">
           <div class="section-head-row">
-            <span class="section-title">👥 选择几人局</span>
-            <span class="section-hint">开局人数不够自动用 AI 补满座位</span>
+            <span class="section-title">👥 选择人数</span>
           </div>
           <div id="home-count-group" class="count-pill-group">
             <button class="count-pill active" data-val="2" onclick="UI.setHomePlayerCount(2)">
               <span class="cp-num">2人局</span>
-              <span class="cp-sub">1v1 对决</span>
+              <span class="cp-sub">1v1</span>
             </button>
             <button class="count-pill" data-val="3" onclick="UI.setHomePlayerCount(3)">
               <span class="cp-num">3人局</span>
-              <span class="cp-sub">三方混战</span>
+              <span class="cp-sub">三方战</span>
             </button>
             <button class="count-pill" data-val="4" onclick="UI.setHomePlayerCount(4)">
               <span class="cp-num">4人局</span>
-              <span class="cp-sub">欢乐派对</span>
+              <span class="cp-sub">四人局</span>
             </button>
           </div>
         </div>
 
-        <!-- ONLY 2 Core Big Action Buttons -->
+        <!-- 2 Core Big Action Buttons -->
         <div class="home-cta-grid">
           <button id="btn-home-create" class="btn btn-primary home-cta-btn" onclick="UI.openRoomPrep()">
             <span class="cta-ico">👑</span>
             <span class="cta-text">
-              <span class="cta-main">创建房间 / 开始游戏</span>
-              <span class="cta-sub" id="home-create-sub">2人局 · 人数不够自动用 AI 补位</span>
+              <span class="cta-main">创建 / 开始</span>
+              <span class="cta-sub" id="home-create-sub">2人局 · AI补位</span>
             </span>
           </button>
 
           <button id="btn-home-join" class="btn btn-mint home-cta-btn" onclick="UI.openJoinScreen()">
             <span class="cta-ico">📷</span>
             <span class="cta-text">
-              <span class="cta-main">加入好友房间</span>
-              <span class="cta-sub">扫码 / 输入 4 位 PIN 码近场秒进</span>
+              <span class="cta-main">加入房间</span>
+              <span class="cta-sub">扫码 / PIN码</span>
             </span>
           </button>
         </div>
@@ -2101,8 +2314,8 @@ html, body {
   <!-- ==================== SCREEN 4: UNIFIED ROOM PREP ==================== -->
   <section id="screen-setup" class="screen">
     <div class="nav-bar">
-      <button class="btn btn-soft btn-sm" onclick="UI.showScreen('home')">← 返回首页</button>
-      <div class="nav-title" id="setup-title">👑 房间准备室（2人局）</div>
+      <button class="btn btn-soft btn-sm" onclick="UI.showScreen('home')">← 返回</button>
+      <div class="nav-title" id="setup-title">👑 准备室 · 2人局</div>
       <button class="btn btn-soft btn-sm" onclick="UI.openRulesModal()">📖 规则</button>
     </div>
     <div class="scroll-body" style="padding-top:4px;">
@@ -2110,11 +2323,11 @@ html, body {
         <!-- Seats Card -->
         <div class="card form-card">
           <div class="section-head-row">
-            <span class="section-title">🪑 房间座位（点头像可换造型）</span>
-            <div class="seg-group" id="setup-count-group" style="max-width:250px;">
-              <button class="seg-btn" data-val="2" style="padding:6px 10px;min-width:66px;" onclick="Setup.setPlayerCount(2)">2人局</button>
-              <button class="seg-btn" data-val="3" style="padding:6px 10px;min-width:66px;" onclick="Setup.setPlayerCount(3)">3人局</button>
-              <button class="seg-btn" data-val="4" style="padding:6px 10px;min-width:66px;" onclick="Setup.setPlayerCount(4)">4人局</button>
+            <span class="section-title">🪑 座位（点头像换造型）</span>
+            <div class="seg-group" id="setup-count-group" style="max-width:236px;">
+              <button class="seg-btn" data-val="2" style="padding:6px 10px;min-width:62px;" onclick="Setup.setPlayerCount(2)">2人</button>
+              <button class="seg-btn" data-val="3" style="padding:6px 10px;min-width:62px;" onclick="Setup.setPlayerCount(3)">3人</button>
+              <button class="seg-btn" data-val="4" style="padding:6px 10px;min-width:62px;" onclick="Setup.setPlayerCount(4)">4人</button>
             </div>
           </div>
 
@@ -2123,9 +2336,9 @@ html, body {
           <!-- Lightweight Pass-and-Play Toggle -->
           <div class="switch-row" onclick="Setup.togglePassAndPlay()">
             <div>
-              <div style="font-size:14px;font-weight:900;color:#6E4700;">📱 同屏轮流传机（多人共用这台设备玩）</div>
+              <div style="font-size:14px;font-weight:900;color:#6E4700;">📱 同屏轮流传机</div>
               <div style="font-size:12px;font-weight:700;color:#8A5A00;margin-top:2px;" id="setup-pass-desc">
-                当前关闭：开局空位全部自动用 AI 补满，随时一人畅玩！
+                关闭：空位自动用 AI 补满
               </div>
             </div>
             <div id="setup-pass-toggle" class="toggle-pill" role="switch" aria-checked="false"></div>
@@ -2135,26 +2348,26 @@ html, body {
         <!-- Concise Rules Card -->
         <div class="card form-card">
           <div class="section-head-row">
-            <span class="section-title">⚙️ 简洁对局规则</span>
+            <span class="section-title">⚙️ 对局设置</span>
           </div>
 
           <div>
-            <div class="field-label"><span>🏆 胜负模式</span></div>
+            <div class="field-label"><span>🏆 模式</span></div>
             <div class="seg-group" id="setup-mode-group">
               <button class="seg-btn" data-val="CLASSIC" onclick="Setup.setConfig('gameMode','CLASSIC')">
-                经典淘汰制（官方）
-                <small>血量归零出局，存活者胜</small>
+                经典淘汰
+                <small>存活者胜</small>
               </button>
               <button class="seg-btn" data-val="SCORE" onclick="Setup.setConfig('gameMode','SCORE')">
-                欢乐积分制
-                <small>打3轮弹匣，比谁得分最高</small>
+                欢乐积分
+                <small>3轮比高分</small>
               </button>
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
             <div>
-              <div class="field-label"><span>❤️ 初始血量</span></div>
+              <div class="field-label"><span>❤️ 血量</span></div>
               <div class="seg-group" id="setup-hp-group">
                 <button class="seg-btn" data-val="2" style="min-width:52px;" onclick="Setup.setConfig('initialHp',2)">2❤️</button>
                 <button class="seg-btn" data-val="3" style="min-width:52px;" onclick="Setup.setConfig('initialHp',3)">3❤️</button>
@@ -2168,62 +2381,57 @@ html, body {
               <div class="seg-group" id="setup-pool-group">
                 <button class="seg-btn" data-val="FULL_10" onclick="Setup.setConfig('itemPool','FULL_10')">
                   官方10种
-                  <small>完整刺激体验</small>
+                  <small>完整道具</small>
                 </button>
                 <button class="seg-btn" data-val="BASIC_6" onclick="Setup.setConfig('itemPool','BASIC_6')">
                   基础6种
-                  <small>新手轻松上手</small>
+                  <small>轻松上手</small>
                 </button>
               </div>
             </div>
           </div>
 
           <div id="setup-ai-section">
-            <div class="field-label"><span>🧠 AI 补位难度</span></div>
+            <div class="field-label"><span>🧠 AI 难度</span></div>
             <div class="seg-group" id="setup-ai-group">
               <button class="seg-btn" data-val="CUTE" onclick="Setup.setConfig('aiDifficulty','CUTE')">
-                🐣 呆萌小恶魔
-                <small>迷糊可爱，轻松好玩</small>
+                🐣 呆萌
+                <small>轻松好玩</small>
               </button>
               <button class="seg-btn" data-val="SMART" onclick="Setup.setConfig('aiDifficulty','SMART')">
-                😈 机智大魔王
-                <small>会记牌算概率，精通10种道具</small>
+                😈 机智
+                <small>记牌算概率</small>
               </button>
             </div>
           </div>
 
-          <!-- Near-field Multiplayer Tip -->
-          <div class="nearfield-tip-card">
-            <div style="font-weight:900;font-size:13.5px;color:var(--purple-dark);margin-bottom:4px;">📡 近场好友怎么多人多设备联机？</div>
-            <div>
-              因 iPad / iPhone 浏览器系统限制，网页端不能直接当局域网服务器：<br>
-              • <strong>多人多设备互联</strong>：由安卓手机建房并打开二维码或 4 位 PIN 码，iPad / iPhone 点「加入好友房间」扫码或输 PIN 码即可秒进！<br>
-              • <strong>本机直接开玩</strong>：直接点下方按钮开局，人数不够自动用 AI 补满座位（或开启上方「同屏轮流传机」多人共玩一台设备）。
-            </div>
+          <div class="nearfield-tip-card" style="font-size:12px;">
+            📡 多设备联机请由安卓建房，本设备回首页点「加入房间」扫码或输 PIN 码。
           </div>
 
-          <button id="btn-start-room-game" class="btn btn-primary" style="width:100%;font-size:18px;padding:15px;" onclick="Setup.startLocalGame()">
-            🚀 开始游戏（自动用 AI 补满座位）
+          <button id="btn-start-room-game" class="btn btn-primary" style="width:100%;font-size:17px;padding:14px;" onclick="Setup.startLocalGame()">
+            🚀 开始游戏
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SCREEN 5: GAME TABLE ==================== -->
+  <!-- ==================== SCREEN 5: GAME TABLE (CALM MINIMALIST v1.3) ==================== -->
   <section id="screen-game" class="screen">
     <header class="game-header">
       <div class="header-left">
-        <button class="icon-btn" onclick="UI.confirmExitGame()">🏠 退出</button>
+        <button class="icon-btn" onclick="UI.confirmExitGame()" title="返回主页">🏠</button>
         <span id="hdr-mode-pill" class="pill" style="background:var(--purple-soft);color:var(--purple-dark);">第 1 轮</span>
-        <span id="hdr-conn-pill" class="pill" style="display:none;background:var(--mint-soft);color:#087F5B;">
-          <span class="conn-dot ok"></span> 联机中
+        <span id="hdr-conn-pill" class="pill" style="display:none;background:var(--mint-soft);color:#0F7A5D;">
+          <span class="conn-dot ok"></span> 联机
         </span>
       </div>
       <div class="header-right">
-        <button class="icon-btn active-toggle" id="game-speed-btn" onclick="Pacing.toggleSpeed()">🐢 清晰</button>
-        <button class="icon-btn" id="game-sound-btn" onclick="Sound.toggleMute()">🔊</button>
-        <button class="icon-btn" onclick="UI.openRulesModal()">📖</button>
+        <button class="icon-btn" id="game-log-btn" onclick="UI.openFullLogModal()" title="战报记录">📜</button>
+        <button class="icon-btn active-toggle" id="game-speed-btn" onclick="Pacing.toggleSpeed()" title="切换节奏">🐢</button>
+        <button class="icon-btn" id="game-sound-btn" onclick="Sound.toggleMute()" title="音效开关">🔊</button>
+        <button class="icon-btn" onclick="UI.openRulesModal()" title="规则图鉴">📖</button>
       </div>
     </header>
 
@@ -2235,119 +2443,98 @@ html, body {
       <div class="center-stage">
         <div class="chamber-strip">
           <div class="chamber-counts">
-            <span class="pill" style="background:var(--boom-red-soft);color:#C92A2A;">
-              🔴 实弹 <span id="cnt-boom">0</span>
-            </span>
-            <span class="pill" style="background:var(--bubble-blue-soft);color:#0B6DB8;">
-              🔵 空包弹 <span id="cnt-bubble">0</span>
-            </span>
-            <span id="dir-pill" class="pill" style="display:none;background:#fff;color:var(--purple-dark);border:1px solid var(--border-soft);">
-              ↻ 顺时针
-            </span>
-            <span id="flip-pill" class="pill" style="display:none;background:var(--sunshine-soft);color:#7A5400;">
-              🔀 本轮已逆转
-            </span>
+            <span class="chamber-count-chip boom">🔴 <span id="cnt-boom">0</span></span>
+            <span class="chamber-count-chip bubble">🔵 <span id="cnt-bubble">0</span></span>
+            <span id="dir-pill" class="chamber-count-chip meta" style="display:none;">↻</span>
+            <span id="flip-pill" class="chamber-count-chip" style="display:none;background:var(--sunshine-soft);color:#7A5810;">🔀</span>
           </div>
           <div id="bullet-shells" class="bullet-shells"></div>
         </div>
 
         <div class="cannon-arena">
           <div id="fx-layer" class="fx-layer"></div>
-          <div id="double-pill" class="double-pill" style="display:none;">🪚 手锯生效中！本发实弹伤害 ×2（-2❤️）</div>
+          <div id="item-cue-pill" class="item-cue-pill"></div>
+          <div id="double-pill" class="double-pill" style="display:none;">🪚 ×2</div>
           <div id="cannon-wrap" class="cannon-wrap">
             <!-- Handcrafted Cute Cartoon Shotgun/Blaster SVG -->
-            <svg viewBox="0 0 220 120" width="190" height="104" aria-label="萌系恶魔轮盘枪">
+            <svg viewBox="0 0 220 120" width="184" height="100" aria-label="萌系恶魔轮盘枪">
               <defs>
                 <linearGradient id="gunBody" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#A682E8"/>
-                  <stop offset="100%" stop-color="#764EB8"/>
+                  <stop offset="0%" stop-color="#9A7CD8"/>
+                  <stop offset="100%" stop-color="#6F51AE"/>
                 </linearGradient>
                 <linearGradient id="gunWood" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FFB36B"/>
-                  <stop offset="100%" stop-color="#FF8A5B"/>
+                  <stop offset="0%" stop-color="#F2B179"/>
+                  <stop offset="100%" stop-color="#E28E62"/>
                 </linearGradient>
               </defs>
               <!-- Stock / Handle -->
-              <path d="M18 68 Q22 50 56 54 L68 78 L42 104 Q24 106 18 90 Z" fill="url(#gunWood)" stroke="#2D2346" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M18 68 Q22 50 56 54 L68 78 L42 104 Q24 106 18 90 Z" fill="url(#gunWood)" stroke="#322A44" stroke-width="5" stroke-linejoin="round"/>
               <!-- Main Receiver -->
-              <rect x="52" y="42" width="76" height="36" rx="14" fill="url(#gunBody)" stroke="#2D2346" stroke-width="5"/>
+              <rect x="52" y="42" width="76" height="36" rx="14" fill="url(#gunBody)" stroke="#322A44" stroke-width="5"/>
               <!-- Cute little devil horn on receiver -->
-              <polygon points="74,42 66,22 86,38" fill="#FFD166" stroke="#2D2346" stroke-width="4" stroke-linejoin="round"/>
-              <polygon points="104,42 112,22 92,38" fill="#FFD166" stroke="#2D2346" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="74,42 66,22 86,38" fill="#EFC565" stroke="#322A44" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="104,42 112,22 92,38" fill="#EFC565" stroke="#322A44" stroke-width="4" stroke-linejoin="round"/>
               <!-- Barrel -->
-              <rect x="122" y="45" width="76" height="22" rx="9" fill="#5D4886" stroke="#2D2346" stroke-width="5"/>
+              <rect x="122" y="45" width="76" height="22" rx="9" fill="#5D4B82" stroke="#322A44" stroke-width="5"/>
               <!-- Muzzle tip -->
-              <rect x="190" y="41" width="14" height="30" rx="6" fill="#FF6F91" stroke="#2D2346" stroke-width="4.5"/>
+              <rect x="190" y="41" width="14" height="30" rx="6" fill="#E47593" stroke="#322A44" stroke-width="4.5"/>
               <!-- Pump Forend -->
-              <rect x="132" y="65" width="46" height="14" rx="7" fill="url(#gunWood)" stroke="#2D2346" stroke-width="4"/>
+              <rect x="132" y="65" width="46" height="14" rx="7" fill="url(#gunWood)" stroke="#322A44" stroke-width="4"/>
               <!-- Trigger Guard & Trigger -->
-              <path d="M72 78 Q84 96 98 78" fill="none" stroke="#2D2346" stroke-width="4.5" stroke-linecap="round"/>
-              <line x1="84" y1="78" x2="82" y2="87" stroke="#FFD166" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M72 78 Q84 96 98 78" fill="none" stroke="#322A44" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="84" y1="78" x2="82" y2="87" stroke="#EFC565" stroke-width="4.5" stroke-linecap="round"/>
               <!-- Cute star emblem on receiver -->
-              <circle cx="90" cy="60" r="10" fill="#FFD166" stroke="#2D2346" stroke-width="3"/>
-              <circle cx="90" cy="60" r="4" fill="#FF5A5F"/>
+              <circle cx="90" cy="60" r="10" fill="#EFC565" stroke="#322A44" stroke-width="3"/>
+              <circle cx="90" cy="60" r="4" fill="#DF5A62"/>
               <!-- Barrel shine -->
-              <line x1="132" y1="51" x2="180" y2="51" stroke="rgba(255,255,255,0.45)" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="132" y1="51" x2="180" y2="51" stroke="rgba(255,255,255,0.42)" stroke-width="3.5" stroke-linecap="round"/>
             </svg>
           </div>
-          <div id="turn-status-banner" class="turn-status-banner">准备开局…</div>
+          <div id="action-status-pill" class="action-status-pill">
+            <span id="action-status-text" class="status-text">准备发牌…</span>
+          </div>
         </div>
 
-        <!-- Compact Always-Visible 3-Line Battle Log -->
-        <div class="compact-log" onclick="UI.openFullLogModal()" title="点击查看完整战报">
-          <div class="compact-log-head">
-            <span>📜 最近战报（点击展开完整记录）</span>
-            <span id="log-count-badge">0 条</span>
-          </div>
-          <div id="compact-log-lines" class="compact-log-lines">
-            <div class="compact-log-line">等待发牌装弹…</div>
-          </div>
+        <!-- Reload Shell Tray (Tabletop Red/Blue Shell Card Ritual) -->
+        <div id="reload-tray" class="reload-tray-overlay" aria-live="polite">
+          <div id="reload-tray-title" class="reload-tray-title">第 1 轮 · 发子弹牌</div>
+          <div id="reload-cards-row" class="reload-cards-row"></div>
+          <div id="reload-tray-meta" class="reload-tray-meta"></div>
+          <button id="reload-tray-btn" class="btn btn-primary reload-tray-btn" onclick="ReloadTray.confirmShuffle()">
+            洗牌装入弹匣
+          </button>
         </div>
       </div>
 
       <!-- Bottom / Right Local Player Dock -->
       <div id="player-dock" class="player-dock">
         <div class="dock-header">
-          <div class="dock-me">
-            <div id="me-avatar" style="width:46px;height:46px;flex-shrink:0;"></div>
+          <div id="dock-me-anchor" class="dock-me">
+            <div id="me-avatar" style="width:44px;height:44px;flex-shrink:0;"></div>
             <div>
-              <div style="display:flex;align-items:center;gap:6px;font-weight:900;font-size:16px;">
+              <div style="display:flex;align-items:center;gap:6px;font-weight:900;font-size:15px;">
                 <span id="me-name">我</span>
                 <span id="me-badges"></span>
               </div>
               <div id="me-hearts" class="hearts-row"></div>
             </div>
           </div>
-          <div id="secret-intel-wrap" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <div id="secret-intel-wrap" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
         </div>
 
         <div>
           <div class="hand-header">
-            <span>🎒 我的道具栏（点击使用）</span>
+            <span>🎒 道具</span>
             <span id="me-hand-count">0 / 8</span>
           </div>
-          <div id="hand-grid" class="hand-grid" style="margin-top:6px;"></div>
+          <div id="hand-grid" class="hand-grid" style="margin-top:5px;"></div>
         </div>
 
         <div id="shoot-bar" class="shoot-bar"></div>
       </div>
     </main>
   </section>
-
-  <!-- ==================== ACTION SPOTLIGHT OVERLAY ==================== -->
-  <div id="spotlight-backdrop" class="spotlight-backdrop" onclick="Spotlight.onBackdropClick()">
-    <div id="spotlight-card" class="spotlight-card" onclick="event.stopPropagation(); Spotlight.skipCurrent();">
-      <div id="spotlight-tag" class="spotlight-tag">行动播报</div>
-      <div id="spotlight-icon" class="spotlight-icon">🎯</div>
-      <h2 id="spotlight-title" class="spotlight-title">标题</h2>
-      <p id="spotlight-detail" class="spotlight-detail">详情</p>
-      <div id="spotlight-extra-actions" style="display:none;margin-bottom:10px;"></div>
-      <div class="spotlight-progress">
-        <div id="spotlight-progress-bar" class="spotlight-progress-bar"></div>
-      </div>
-      <div id="spotlight-hint" class="spotlight-hint">轻触卡片可提前跳过</div>
-    </div>
-  </div>
 
   <!-- ==================== PRIVACY CURTAIN (PASS & PLAY) ==================== -->
   <div id="privacy-curtain" class="privacy-curtain">
@@ -2715,7 +2902,7 @@ html, body {
     updateButtons() {
       const b1 = document.getElementById('home-sound-btn');
       const b2 = document.getElementById('game-sound-btn');
-      if (b1) b1.textContent = this.muted ? '🔇 音效关' : '🔊 音效开';
+      if (b1) b1.textContent = this.muted ? '🔇 静音' : '🔊 音效';
       if (b2) b2.textContent = this.muted ? '🔇' : '🔊';
     },
 
@@ -2802,121 +2989,289 @@ html, body {
       localStorage.setItem('dr_speed', this.fast ? 'fast' : 'clear');
       this.updateButtons();
       Sound.play('click');
-      UI.toast(this.fast ? '🐇 已切换为稍快节奏' : '🐢 已切换为清晰慢速节奏');
+      UI.toast(this.fast ? '🐇 稍快节奏' : '🐢 清晰节奏');
     },
 
     updateButtons() {
       const b1 = document.getElementById('home-speed-btn');
       const b2 = document.getElementById('game-speed-btn');
-      if (b1) b1.textContent = this.fast ? '🐇 稍快节奏' : '🐢 清晰节奏';
+      if (b1) b1.textContent = this.fast ? '🐇 稍快' : '🐢 清晰';
       if (b2) {
-        b2.textContent = this.fast ? '🐇 稍快' : '🐢 清晰';
+        b2.textContent = this.fast ? '🐇' : '🐢';
         b2.classList.toggle('active-toggle', !this.fast);
       }
     },
 
     ms(baseMs) {
-      return Math.round(baseMs * (this.fast ? 0.6 : 1.0));
+      return Math.round(baseMs * (this.fast ? 0.65 : 1.0));
     }
   };
 
   /* ============================================================================
-   * 5. ACTION SPOTLIGHT OVERLAY QUEUE (CLEAR SLOW PRESENTATION)
+   * 5A. RELOAD SHELL TRAY (TABLETOP RED/BLUE SHELL CARD DEALING RITUAL)
    * ========================================================================== */
-  const Spotlight = {
+  const ReloadTray = {
+    active: false,
+    shuffling: false,
+    timers: [],
+    onDoneCb: null,
+
+    _clearTimers() {
+      this.timers.forEach(t => clearTimeout(t));
+      this.timers = [];
+    },
+
+    open({ roundNumber, boomCount, bubbleCount, dealtItemCount, onDone }) {
+      this._clearTimers();
+      this.active = true;
+      this.shuffling = false;
+      this.onDoneCb = typeof onDone === 'function' ? onDone : null;
+
+      const tray = document.getElementById('reload-tray');
+      const titleEl = document.getElementById('reload-tray-title');
+      const rowEl = document.getElementById('reload-cards-row');
+      const metaEl = document.getElementById('reload-tray-meta');
+      const btnEl = document.getElementById('reload-tray-btn');
+
+      if (!tray || !rowEl) {
+        this.active = false;
+        if (this.onDoneCb) this.onDoneCb();
+        return;
+      }
+
+      const rn = roundNumber || 1;
+      const bCnt = Math.max(0, Number(boomCount) || 0);
+      const uCnt = Math.max(0, Number(bubbleCount) || 0);
+      const dCnt = Math.max(0, Number(dealtItemCount) || 0);
+
+      if (titleEl) titleEl.textContent = `第 ${rn} 轮 · 发子弹牌`;
+
+      let cardsHtml = '';
+      for (let i = 0; i < bCnt; i++) {
+        cardsHtml += `
+          <div class="reload-shell-card" data-shell="BOOM">
+            <div class="reload-shell-inner">
+              <div class="reload-shell-face front-boom">
+                <span class="shell-card-icon">🔴</span>
+                <span class="shell-card-label">实弹</span>
+              </div>
+              <div class="reload-shell-face back">✦</div>
+            </div>
+          </div>`;
+      }
+      for (let i = 0; i < uCnt; i++) {
+        cardsHtml += `
+          <div class="reload-shell-card" data-shell="BUBBLE">
+            <div class="reload-shell-inner">
+              <div class="reload-shell-face front-bubble">
+                <span class="shell-card-icon">🔵</span>
+                <span class="shell-card-label">空弹</span>
+              </div>
+              <div class="reload-shell-face back">✦</div>
+            </div>
+          </div>`;
+      }
+      rowEl.classList.remove('gathered');
+      rowEl.innerHTML = cardsHtml;
+
+      if (metaEl) {
+        const parts = [
+          `<span style="color:#BD323D;">🔴 ${bCnt} 实弹</span>`,
+          `<span style="color:#1B6CA8;">🔵 ${uCnt} 空包弹</span>`
+        ];
+        if (dCnt > 0) parts.push(`<span style="color:var(--purple-dark);">🎁 各发 ${dCnt} 道具</span>`);
+        metaEl.innerHTML = parts.join('<span class="reload-meta-dot">·</span>');
+      }
+
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = '洗牌装入弹匣';
+      }
+
+      tray.classList.remove('closing');
+      tray.classList.add('show');
+      Sound.play('reload');
+      if (typeof GameView !== 'undefined') GameView.render();
+    },
+
+    confirmShuffle() {
+      if (!this.active || this.shuffling) return;
+      this.shuffling = true;
+      Sound.play('click');
+      Sound.play('reload');
+
+      const btnEl = document.getElementById('reload-tray-btn');
+      const rowEl = document.getElementById('reload-cards-row');
+      const tray = document.getElementById('reload-tray');
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '装入中…';
+      }
+
+      const cards = rowEl ? Array.from(rowEl.querySelectorAll('.reload-shell-card')) : [];
+      cards.forEach((c, idx) => {
+        const t = setTimeout(() => c.classList.add('flipped'), idx * 32);
+        this.timers.push(t);
+      });
+
+      const gatherDelay = Math.min(260, cards.length * 32) + 220;
+      this.timers.push(setTimeout(() => {
+        if (rowEl) rowEl.classList.add('gathered');
+        if (tray) tray.classList.add('closing');
+      }, gatherDelay));
+
+      this.timers.push(setTimeout(() => {
+        if (tray) tray.classList.remove('show', 'closing');
+        if (rowEl) rowEl.classList.remove('gathered');
+        this.active = false;
+        this.shuffling = false;
+        const cb = this.onDoneCb;
+        this.onDoneCb = null;
+        if (typeof GameView !== 'undefined') GameView.render();
+        if (cb) cb();
+      }, gatherDelay + 240));
+    },
+
+    forceClose() {
+      this._clearTimers();
+      this.active = false;
+      this.shuffling = false;
+      this.onDoneCb = null;
+      const tray = document.getElementById('reload-tray');
+      if (tray) tray.classList.remove('show', 'closing');
+    }
+  };
+
+  /* ============================================================================
+   * 5B. CALM IN-PLACE STAGE CUE QUEUE (NO FLASHING POPUPS, SHOW DON'T TELL)
+   * ========================================================================== */
+  const StageCue = {
     queue: [],
     current: null,
     timerId: null,
-    rafId: null,
-    startTime: 0,
-    duration: 2400,
+    itemCueTimer: null,
+    fadeTimer: null,
+    activeAimTargetId: null,
 
-    enqueue(card) {
-      this.queue.push(card);
+    isBusy() {
+      return !!(this.current || this.queue.length > 0 || ReloadTray.active);
+    },
+
+    enqueue(cue) {
+      if (!cue) return;
+      this.queue.push(cue);
       if (!this.current) {
         this._next();
       }
     },
 
-    showImmediate(card) {
+    showImmediate(cue) {
       this.clearAll(false);
-      this.enqueue(card);
+      this.enqueue(cue);
     },
 
     clearAll(runCallbacks = false) {
       if (this.timerId) { clearTimeout(this.timerId); this.timerId = null; }
-      if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+      if (this.itemCueTimer) { clearTimeout(this.itemCueTimer); this.itemCueTimer = null; }
+      if (this.fadeTimer) { clearTimeout(this.fadeTimer); this.fadeTimer = null; }
       const pending = this.current ? [this.current, ...this.queue] : [...this.queue];
       this.current = null;
       this.queue = [];
-      document.getElementById('spotlight-backdrop').classList.remove('show');
+      this.activeAimTargetId = null;
+      ReloadTray.forceClose();
+      const itemEl = document.getElementById('item-cue-pill');
+      if (itemEl) itemEl.classList.remove('show');
       if (runCallbacks) {
         pending.forEach(c => { if (typeof c.onDone === 'function') c.onDone(); });
       }
     },
 
+    setStatusText(text, tone = '') {
+      const pill = document.getElementById('action-status-pill');
+      const txtEl = document.getElementById('action-status-text');
+      if (!pill || !txtEl) return;
+      const nextCls = 'action-status-pill' + (tone ? ' tone-' + tone : '');
+      if (txtEl.textContent === text && pill.className === nextCls) return;
+      if (this.fadeTimer) { clearTimeout(this.fadeTimer); this.fadeTimer = null; }
+      pill.className = nextCls + ' fading';
+      this.fadeTimer = setTimeout(() => {
+        txtEl.textContent = text;
+        pill.classList.remove('fading');
+      }, 90);
+    },
+
+    showItemCue(text, tone = '', durationMs = 1500) {
+      const el = document.getElementById('item-cue-pill');
+      if (!el || !text) return;
+      if (this.itemCueTimer) { clearTimeout(this.itemCueTimer); this.itemCueTimer = null; }
+      el.className = 'item-cue-pill' + (tone ? ' tone-' + tone : '') + ' show';
+      el.textContent = text;
+      this.itemCueTimer = setTimeout(() => {
+        el.classList.remove('show');
+        this.itemCueTimer = null;
+      }, durationMs);
+    },
+
     _next() {
       if (this.queue.length === 0) {
         this.current = null;
-        document.getElementById('spotlight-backdrop').classList.remove('show');
+        this.activeAimTargetId = null;
+        if (typeof GameView !== 'undefined') GameView.render();
         return;
       }
       const item = this.queue.shift();
       this.current = item;
-      const backdrop = document.getElementById('spotlight-backdrop');
-      const cardEl = document.getElementById('spotlight-card');
-      const tagEl = document.getElementById('spotlight-tag');
-      const icoEl = document.getElementById('spotlight-icon');
-      const titleEl = document.getElementById('spotlight-title');
-      const detailEl = document.getElementById('spotlight-detail');
-      const extraEl = document.getElementById('spotlight-extra-actions');
-      const barEl = document.getElementById('spotlight-progress-bar');
-      const hintEl = document.getElementById('spotlight-hint');
 
-      cardEl.className = 'spotlight-card ' + (item.theme ? 'theme-' + item.theme : 'theme-item');
-      tagEl.textContent = item.tag || '行动播报';
-      icoEl.textContent = item.icon || '🎯';
-      titleEl.textContent = item.title || '';
-      detailEl.textContent = item.detail || '';
-
-      if (item.finalBlow) {
-        extraEl.style.display = 'block';
-        extraEl.innerHTML = `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); Spotlight.skipCurrent();">⚡ 立即查看结算</button>`;
-        hintEl.textContent = '终结一击！即将展示本局结算…';
-      } else {
-        extraEl.style.display = 'none';
-        extraEl.innerHTML = '';
-        hintEl.textContent = item.skippable === false ? '请稍候…' : '轻触卡片可提前跳过';
+      // Special interactive step: Tabletop Reload Shell Tray
+      if (item.kind === 'reload') {
+        this.activeAimTargetId = null;
+        if (typeof item.onStart === 'function') item.onStart();
+        ReloadTray.open({
+          roundNumber: item.roundNumber,
+          boomCount: item.boomCount,
+          bubbleCount: item.bubbleCount,
+          dealtItemCount: item.dealtItemCount,
+          onDone: () => {
+            if (this.current !== item) return;
+            this._finishCurrent();
+          }
+        });
+        return;
       }
 
-      this.duration = item.durationMs || Pacing.ms(2400);
-      this.startTime = performance.now();
-      barEl.style.transform = 'scaleX(1)';
-      backdrop.classList.add('show');
+      if (typeof item.onStart === 'function') item.onStart();
 
-      if (item.sound) Sound.play(item.sound);
+      this.activeAimTargetId = item.aimTargetId || null;
+      if (item.text) {
+        this.setStatusText(item.text, item.tone || '');
+      }
+      if (item.itemCue) {
+        this.showItemCue(item.itemCue, item.itemCueTone || '', Pacing.ms(1500));
+      }
+      if (item.sound) {
+        Sound.play(item.sound);
+      }
+      if (item.cannonFx && typeof GameView !== 'undefined') {
+        GameView.triggerCannonFx(item.cannonFx, item.aimTargetId);
+      }
+      if (item.seatFloat && typeof GameView !== 'undefined') {
+        GameView.spawnSeatFloat(item.seatFloat.playerId, item.seatFloat.text, item.seatFloat.kind);
+      }
+      if (typeof GameView !== 'undefined') {
+        GameView.updateCannonAim(this.activeAimTargetId);
+      }
 
-      const tick = (now) => {
-        if (this.current !== item) return;
-        const elapsed = now - this.startTime;
-        const remain = Math.max(0, 1 - elapsed / this.duration);
-        barEl.style.transform = `scaleX(${remain})`;
-        if (remain > 0) {
-          this.rafId = requestAnimationFrame(tick);
-        }
-      };
-      this.rafId = requestAnimationFrame(tick);
-
+      const dur = item.durationMs || Pacing.ms(1500);
       this.timerId = setTimeout(() => {
         this._finishCurrent();
-      }, this.duration);
+      }, dur);
     },
 
     _finishCurrent() {
       if (this.timerId) { clearTimeout(this.timerId); this.timerId = null; }
-      if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
       const doneItem = this.current;
       this.current = null;
+      this.activeAimTargetId = null;
       if (doneItem && typeof doneItem.onDone === 'function') {
         doneItem.onDone();
       }
@@ -2924,16 +3279,11 @@ html, body {
     },
 
     skipCurrent() {
-      if (!this.current) return;
-      if (this.current.skippable === false) return;
-      Sound.play('click');
+      if (!this.current || this.current.kind === 'reload') return;
       this._finishCurrent();
-    },
-
-    onBackdropClick() {
-      this.skipCurrent();
     }
   };
+  const Spotlight = StageCue;
 
   /* ============================================================================
    * 6. OFFLINE GAME ENGINE (100% OFFICIAL RULES + 8 HAND SLOTS + 2-4 ITEMS)
@@ -3746,6 +4096,7 @@ html, body {
     gameState: null,
     myPlayerId: null, // In ONLINE or SOLO_AI: fixed human id; In PASS_AND_PLAY: current active human id
     localSecrets: [], // [{ pos0, bulletType, title, message, roundNumber }]
+    roundFiredHistory: [], // ['BOOM' | 'BUBBLE'] for current round visual chamber track
     seenEventSeqs: new Set(),
     seenReloadSeq: 0,
     seenSecretSeqs: new Set(),
@@ -3759,6 +4110,7 @@ html, body {
 
     resetSessionTracking() {
       this.localSecrets = [];
+      this.roundFiredHistory = [];
       this.seenEventSeqs.clear();
       this.seenReloadSeq = 0;
       this.seenSecretSeqs.clear();
@@ -3770,7 +4122,13 @@ html, body {
       this.lastRemObserved = 0;
       this.lastFlipsObserved = 0;
       document.getElementById('return-settlement-bar').classList.remove('show');
-      Spotlight.clearAll(false);
+      StageCue.clearAll(false);
+    },
+
+    _shortName(state, playerId) {
+      const p = state && state.players ? state.players.find(pl => pl.id === playerId) : null;
+      const name = (p && p.name) ? p.name : '玩家';
+      return name.length > 6 ? name.slice(0, 6) : name;
     },
 
     updateLocalSecretsFromState(state) {
@@ -3803,7 +4161,6 @@ html, body {
       if (this.seenSecretSeqs.has(secret.secretSeq)) return;
       this.seenSecretSeqs.add(secret.secretSeq);
       const pos0 = Math.max(0, (secret.bulletPositionOneBased || 1) - 1);
-      // Replace same position if exists
       this.localSecrets = this.localSecrets.filter(s => s.pos0 !== pos0);
       this.localSecrets.push({
         pos0,
@@ -3817,36 +4174,13 @@ html, body {
     },
 
     applySyncedState(newState, opts = {}) {
-      const prevState = this.gameState;
+      const prevRound = this.gameState ? this.gameState.roundNumber : 0;
       this.gameState = newState;
       this.updateLocalSecretsFromState(newState);
 
       if (this.mode === 'PASS_AND_PLAY') {
         const curr = newState.players[newState.currentTurnIndex];
         if (curr) this.myPlayerId = curr.id;
-      }
-
-      // Handle aiming preview (especially from online Android host)
-      const aimingNow = newState.aimingTargetId || null;
-      if (aimingNow && aimingNow !== this.lastAimingTargetId && newState.phase === 'PLAYING') {
-        this.lastAimingTargetId = aimingNow;
-        const actor = newState.players[newState.currentTurnIndex];
-        const target = newState.players.find(p => p.id === aimingNow);
-        if (actor && target && (!opts.skipAimSpotlight)) {
-          const targetTxt = actor.id === target.id ? '自己' : target.name;
-          Spotlight.showImmediate({
-            tag: '瞄准预告',
-            icon: '🎯',
-            theme: 'aim',
-            title: `${actor.name} 将枪口瞄准了【${targetTxt}】…`,
-            detail: actor.id === target.id ? '是要赌空包弹连击吗？！' : '屏住呼吸，扣动扳机瞬间！',
-            durationMs: Pacing.ms(1400),
-            sound: 'aim',
-            skippable: true
-          });
-        }
-      } else if (!aimingNow) {
-        this.lastAimingTargetId = null;
       }
 
       // Gather unseen events from turnEvents / lastActionEvent / lastEvent
@@ -3864,25 +4198,70 @@ html, body {
       const freshEvents = rawEvents.filter(e => !this.seenEventSeqs.has(e.seq));
       freshEvents.forEach(e => this.seenEventSeqs.add(e.seq));
 
+      // Maintain visual fired shell history for current round
+      const hasReloadEvent = freshEvents.some(e => e.type === 'RELOADED');
+      const hasNewReloadBanner = !!(newState.reloadBanner && newState.reloadBanner.reloadSeq > this.seenReloadSeq);
+      if (newState.roundNumber !== prevRound) {
+        this.roundFiredHistory = [];
+      }
+      freshEvents.forEach(evt => {
+        if (evt.type === 'RELOADED') {
+          this.roundFiredHistory = [];
+        } else if (evt.type === 'SHOT_BOOM') {
+          if (!hasReloadEvent && !hasNewReloadBanner) this.roundFiredHistory.push('BOOM');
+        } else if (evt.type === 'SHOT_BUBBLE_SELF' || evt.type === 'SHOT_BUBBLE_OTHER') {
+          if (!hasReloadEvent && !hasNewReloadBanner) this.roundFiredHistory.push('BUBBLE');
+        } else if (evt.type === 'ITEM_USED' && evt.itemType === 'SODA_EJECT' && evt.bulletType) {
+          if (!hasReloadEvent && !hasNewReloadBanner) this.roundFiredHistory.push(evt.bulletType);
+        }
+      });
+      // Reconcile if online sync jumped ahead mid-round
+      const expectedRevealed = (newState.publicRevealedBoom || 0) + (newState.publicRevealedBubble || 0);
+      if (expectedRevealed === 0) {
+        this.roundFiredHistory = [];
+      } else if (this.roundFiredHistory.length < expectedRevealed) {
+        let haveBoom = this.roundFiredHistory.filter(x => x === 'BOOM').length;
+        let haveBub = this.roundFiredHistory.filter(x => x === 'BUBBLE').length;
+        while (haveBoom < (newState.publicRevealedBoom || 0)) { this.roundFiredHistory.push('BOOM'); haveBoom++; }
+        while (haveBub < (newState.publicRevealedBubble || 0)) { this.roundFiredHistory.push('BUBBLE'); haveBub++; }
+      }
+
+      // Handle calm in-place aiming preview
+      const aimingNow = newState.aimingTargetId || null;
+      if (aimingNow && aimingNow !== this.lastAimingTargetId && newState.phase === 'PLAYING') {
+        this.lastAimingTargetId = aimingNow;
+        const actor = newState.players[newState.currentTurnIndex];
+        const target = newState.players.find(p => p.id === aimingNow);
+        if (actor && target && !opts.skipAimSpotlight) {
+          const actorTxt = this._shortName(newState, actor.id);
+          const targetTxt = actor.id === target.id ? '自己' : this._shortName(newState, target.id);
+          StageCue.showImmediate({
+            kind: 'aim',
+            text: `${actorTxt} 瞄准 → ${targetTxt}`,
+            tone: 'aim',
+            aimTargetId: aimingNow,
+            sound: 'aim',
+            durationMs: Pacing.ms(1350)
+          });
+        }
+      } else if (!aimingNow) {
+        this.lastAimingTargetId = null;
+      }
+
       const isGameOverNow = newState.phase === 'GAME_OVER';
       const needsGameOverModal = isGameOverNow && this.gameOverShownForSeq !== newState.actionSeq && !this.viewingBoardAfterOver;
 
-      // Determine spotlight cards to present
-      const cards = [];
+      // Build calm in-place stage cues
+      const cues = [];
       let fatalEventIdx = -1;
-      let elimNoteForFinal = '';
       if (isGameOverNow) {
-        // Prefer the actual decisive action (SHOT_BOOM / SHOT_BUBBLE_* / ITEM_USED) as the dramatic final blow
         for (let i = freshEvents.length - 1; i >= 0; i--) {
           if (['SHOT_BOOM', 'SHOT_BUBBLE_SELF', 'SHOT_BUBBLE_OTHER', 'ITEM_USED'].includes(freshEvents[i].type)) {
             fatalEventIdx = i;
             break;
           }
         }
-        const elimEvt = freshEvents.find(e => e.type === 'PLAYER_ELIMINATED');
-        if (fatalEventIdx >= 0 && elimEvt) {
-          elimNoteForFinal = elimEvt.headline;
-        } else if (fatalEventIdx < 0) {
+        if (fatalEventIdx < 0) {
           for (let i = freshEvents.length - 1; i >= 0; i--) {
             if (freshEvents[i].type === 'PLAYER_ELIMINATED') {
               fatalEventIdx = i;
@@ -3893,76 +4272,53 @@ html, body {
       }
 
       freshEvents.forEach((evt, idx) => {
-        if (evt.type === 'GAME_STARTED') return;
-        if (evt.type === 'GAME_OVER') return; // Handled via Settlement modal after final blow!
-        if (isGameOverNow && evt.type === 'PLAYER_ELIMINATED' && fatalEventIdx >= 0 && idx !== fatalEventIdx) {
-          return; // Merged into the decisive final-blow card detail
-        }
-
-        // Trigger cannon FX for shots
-        if (evt.type === 'SHOT_BOOM') {
-          GameView.triggerCannonFx('BOOM');
-        } else if (evt.type === 'SHOT_BUBBLE_SELF' || evt.type === 'SHOT_BUBBLE_OTHER') {
-          GameView.triggerCannonFx('BUBBLE');
-        }
+        if (evt.type === 'GAME_STARTED' || evt.type === 'GAME_OVER') return;
+        if (isGameOverNow && evt.type === 'PLAYER_ELIMINATED' && fatalEventIdx >= 0 && idx !== fatalEventIdx) return;
 
         const isFinalBlow = isGameOverNow && (idx === fatalEventIdx);
-        const card = this._buildSpotlightForEvent(evt, newState, isFinalBlow);
-        if (card) {
-          if (isFinalBlow && elimNoteForFinal) {
-            card.detail = card.detail ? `${card.detail} · ${elimNoteForFinal}` : elimNoteForFinal;
-          }
+        const cue = this._buildCueForEvent(evt, newState, isFinalBlow);
+        if (cue) {
           if (isFinalBlow && needsGameOverModal) {
-            card.onDone = () => {
+            cue.onDone = () => {
               this.gameOverShownForSeq = newState.actionSeq;
               UI.showGameOverModal(newState);
             };
           }
-          cards.push(card);
+          cues.push(cue);
         }
       });
 
-      // Check reloadBanner if not already covered by a RELOADED event
+      // Ensure Reload Shell Tray triggers whenever a new reloadSeq arrives (offline & online)
       if (newState.reloadBanner && newState.reloadBanner.reloadSeq > this.seenReloadSeq) {
         this.seenReloadSeq = newState.reloadBanner.reloadSeq;
-        const alreadyHasReload = freshEvents.some(e => e.type === 'RELOADED');
-        if (!alreadyHasReload && !isGameOverNow) {
+        const alreadyHasReloadCue = cues.some(c => c.kind === 'reload');
+        if (!alreadyHasReloadCue && !isGameOverNow) {
           const rb = newState.reloadBanner;
-          cards.push({
-            tag: `第 ${rb.roundNumber} 轮装弹`,
-            icon: '🔄',
-            theme: 'reload',
-            title: `第 ${rb.roundNumber} 轮新弹匣装填完成！`,
-            detail: `共 ${rb.boomCount} 发🔴实弹 · ${rb.bubbleCount} 发🔵空包弹 · 补发 ${rb.dealtItemCount} 件道具`,
-            durationMs: Pacing.ms(2300),
-            sound: 'reload'
+          cues.push({
+            kind: 'reload',
+            roundNumber: rb.roundNumber || newState.roundNumber,
+            boomCount: rb.boomCount,
+            bubbleCount: rb.bubbleCount,
+            dealtItemCount: rb.dealtItemCount || 0
           });
         }
       }
 
       GameView.render();
 
-      if (cards.length > 0 && !opts.silentSpotlights) {
-        // Clear any leftover aiming card (or stale pre-gameover card when game ends)
-        if (isGameOverNow || (Spotlight.current && Spotlight.current.theme === 'aim')) {
-          Spotlight.clearAll(false);
+      if (cues.length > 0 && !opts.silentSpotlights) {
+        if (isGameOverNow || (StageCue.current && StageCue.current.kind === 'aim')) {
+          StageCue.clearAll(false);
         }
-        cards.forEach(c => Spotlight.enqueue(c));
+        cues.forEach(c => StageCue.enqueue(c));
       } else if (needsGameOverModal) {
-        // Fallback if GAME_OVER arrived without a fresh fatal event (e.g. re-sync)
-        Spotlight.clearAll(false);
-        const fallbackHeadline = (newState.lastActionEvent && newState.lastActionEvent.headline)
-          || (newState.eventLog && newState.eventLog[1])
-          || '决胜瞬间！';
-        Spotlight.enqueue({
-          tag: '💥 终结一击！',
-          icon: '💥',
-          theme: 'boom',
-          title: fallbackHeadline,
-          detail: '本局对决已分出胜负，即将展示结算！',
-          durationMs: Pacing.ms(2800),
-          finalBlow: true,
-          sound: 'boom',
+        StageCue.clearAll(false);
+        const winners = newState.players.filter(p => newState.winnerIds.includes(p.id)).map(p => p.name).join(' & ');
+        StageCue.enqueue({
+          kind: 'final',
+          text: `🏆 ${winners || '胜负已分'} 获胜！`,
+          tone: 'boom',
+          durationMs: 2000,
           onDone: () => {
             this.gameOverShownForSeq = newState.actionSeq;
             UI.showGameOverModal(newState);
@@ -3971,106 +4327,233 @@ html, body {
       }
     },
 
-    _buildSpotlightForEvent(evt, state, isFinalBlow) {
+    _buildCueForEvent(evt, state, isFinalBlow) {
+      const actor = this._shortName(state, evt.actorId);
+      const target = this._shortName(state, evt.targetId);
+
       if (evt.type === 'RELOADED') {
         const rb = state.reloadBanner;
+        if (rb && rb.reloadSeq > this.seenReloadSeq) {
+          this.seenReloadSeq = rb.reloadSeq;
+        }
         return {
-          tag: `第 ${rb ? rb.roundNumber : state.roundNumber} 轮装弹`,
-          icon: '🔄',
-          theme: 'reload',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: Pacing.ms(2300),
-          sound: 'reload'
+          kind: 'reload',
+          roundNumber: rb ? rb.roundNumber : state.roundNumber,
+          boomCount: rb ? rb.boomCount : state.initialRoundBoom,
+          bubbleCount: rb ? rb.bubbleCount : state.initialRoundBubble,
+          dealtItemCount: rb ? rb.dealtItemCount : 0
         };
       }
-      if (evt.type === 'ITEM_USED') {
-        const itMeta = evt.itemType ? ITEMS[evt.itemType] : null;
-        let snd = 'item';
-        if (evt.itemType === 'ENERGY_CAKE') snd = 'heal';
-        else if (evt.itemType === 'FREEZE_CLOCK') snd = 'freeze';
-        else if (evt.damage > 0) snd = 'boom';
-        return {
-          tag: isFinalBlow ? '终结一击 · 道具效果' : `道具发动 · ${itMeta ? itMeta.name : '道具'}`,
-          icon: itMeta ? itMeta.emoji : '✨',
-          theme: evt.damage > 0 ? 'boom' : 'item',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: isFinalBlow ? Pacing.ms(2800) : Pacing.ms(2400),
-          finalBlow: isFinalBlow,
-          sound: snd
-        };
-      }
+
       if (evt.type === 'SHOT_BOOM') {
+        const dmg = evt.damage >= 2 ? 2 : 1;
         return {
-          tag: isFinalBlow ? '💥 终结一击！' : (evt.damage >= 2 ? '💥 锯管双倍实弹！' : '🔴 实弹命中！'),
-          icon: '💥',
-          theme: 'boom',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: isFinalBlow ? Pacing.ms(2800) : Pacing.ms(2600),
-          finalBlow: isFinalBlow,
-          sound: 'boom'
+          kind: 'shot',
+          text: `💥 实弹！${target} -${dmg}❤️`,
+          tone: 'boom',
+          cannonFx: 'BOOM',
+          aimTargetId: evt.targetId,
+          seatFloat: { playerId: evt.targetId, text: `-${dmg}❤️`, kind: 'dmg' },
+          sound: 'boom',
+          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600)
         };
       }
+
       if (evt.type === 'SHOT_BUBBLE_SELF') {
         return {
-          tag: isFinalBlow ? '终局一击' : '🔵 空包弹 · 连击！',
-          icon: '🫧',
-          theme: 'bubble',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: isFinalBlow ? Pacing.ms(2800) : Pacing.ms(2500),
-          finalBlow: isFinalBlow,
-          sound: 'bubble'
+          kind: 'shot',
+          text: `💨 空包弹！${actor} 再动一次`,
+          tone: 'bubble',
+          cannonFx: 'BUBBLE',
+          aimTargetId: evt.actorId,
+          seatFloat: { playerId: evt.actorId, text: '安全', kind: 'safe' },
+          sound: 'bubble',
+          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600)
         };
       }
+
       if (evt.type === 'SHOT_BUBBLE_OTHER') {
         return {
-          tag: isFinalBlow ? '终局一击' : '🔵 空包弹 · 平安无事',
-          icon: '🫧',
-          theme: 'bubble',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: isFinalBlow ? Pacing.ms(2800) : Pacing.ms(2400),
-          finalBlow: isFinalBlow,
-          sound: 'bubble'
+          kind: 'shot',
+          text: `💨 空包弹！${target} 安全`,
+          tone: 'bubble',
+          cannonFx: 'BUBBLE',
+          aimTargetId: evt.targetId,
+          seatFloat: { playerId: evt.targetId, text: '安全', kind: 'safe' },
+          sound: 'bubble',
+          durationMs: isFinalBlow ? 2000 : Pacing.ms(1600)
         };
       }
+
+      if (evt.type === 'ITEM_USED') {
+        const isMe = evt.actorId === this.myPlayerId;
+        const itType = evt.itemType;
+
+        if (itType === 'MAGNIFIER') {
+          return {
+            kind: 'item',
+            text: `${actor} 使用 🔍放大镜`,
+            tone: 'item',
+            itemCue: '🔍 查看子弹',
+            sound: 'item',
+            durationMs: isMe ? 350 : Pacing.ms(1450)
+          };
+        }
+        if (itType === 'PROPHECY_WALKIE') {
+          return {
+            kind: 'item',
+            text: `${actor} 使用 📱手机`,
+            tone: 'item',
+            itemCue: '📱 预知子弹',
+            sound: 'item',
+            durationMs: isMe ? 350 : Pacing.ms(1450)
+          };
+        }
+        if (itType === 'SODA_EJECT') {
+          const isBoom = evt.bulletType === 'BOOM';
+          return {
+            kind: 'item',
+            text: isBoom ? '🍺 退掉 🔴实弹' : '🍺 退掉 🔵空包弹',
+            tone: isBoom ? 'boom' : 'bubble',
+            itemCue: isBoom ? '🍺 → 🔴实弹' : '🍺 → 🔵空弹',
+            itemCueTone: isBoom ? 'boom' : 'bubble',
+            sound: 'item',
+            durationMs: Pacing.ms(1600)
+          };
+        }
+        if (itType === 'ENERGY_CAKE') {
+          return {
+            kind: 'item',
+            text: `${actor} 使用 🚬香烟 +1❤️`,
+            tone: 'item',
+            itemCue: '🚬 +1❤️',
+            itemCueTone: 'heal',
+            seatFloat: { playerId: evt.actorId, text: '+1❤️', kind: 'heal' },
+            sound: 'heal',
+            durationMs: Pacing.ms(1450)
+          };
+        }
+        if (itType === 'DOUBLE_BOLT') {
+          return {
+            kind: 'item',
+            text: `${actor} 使用 🪚手锯（下发 ×2）`,
+            tone: 'boom',
+            itemCue: '🪚 ×2',
+            itemCueTone: 'boom',
+            sound: 'item',
+            durationMs: Pacing.ms(1500)
+          };
+        }
+        if (itType === 'FREEZE_CLOCK') {
+          return {
+            kind: 'item',
+            text: `⛓️ ${target} 下回合跳过`,
+            tone: 'item',
+            itemCue: '⛓️ 跳过',
+            seatFloat: { playerId: evt.targetId, text: '⛓️ 跳过', kind: 'neutral' },
+            sound: 'freeze',
+            durationMs: Pacing.ms(1500)
+          };
+        }
+        if (itType === 'REVERSE_REMOTE') {
+          const dirSym = state.direction === 1 ? '↻' : '↺';
+          return {
+            kind: 'item',
+            text: `🔄 方向反转 ${dirSym}`,
+            tone: 'item',
+            itemCue: `🔄 ${dirSym}`,
+            sound: 'item',
+            durationMs: Pacing.ms(1400)
+          };
+        }
+        if (itType === 'MAGIC_FLIPPER') {
+          return {
+            kind: 'item',
+            text: `${actor} 使用 🔀逆转器`,
+            tone: 'item',
+            itemCue: '🔀 弹药逆转',
+            sound: 'item',
+            durationMs: Pacing.ms(1450)
+          };
+        }
+        if (itType === 'MAGNET_GLOVE') {
+          const stMeta = evt.stolenItem && ITEMS[evt.stolenItem];
+          return {
+            kind: 'item',
+            text: `${actor} 偷取 ${stMeta ? stMeta.emoji + stMeta.name : '道具'}`,
+            tone: 'item',
+            itemCue: stMeta ? `💉 → ${stMeta.emoji}` : '💉 偷取',
+            sound: 'item',
+            durationMs: Pacing.ms(1150)
+          };
+        }
+        if (itType === 'MYSTERY_CANDY') {
+          if (evt.damage > 0) {
+            return {
+              kind: 'item',
+              text: `💊 ${actor} 过期药 -1❤️`,
+              tone: 'boom',
+              itemCue: '💊 -1❤️',
+              itemCueTone: 'boom',
+              seatFloat: { playerId: evt.actorId, text: '-1❤️', kind: 'dmg' },
+              sound: 'boom',
+              durationMs: isFinalBlow ? 2000 : Pacing.ms(1500)
+            };
+          }
+          return {
+            kind: 'item',
+            text: `💊 ${actor} 过期药 +2❤️`,
+            tone: 'item',
+            itemCue: '💊 +2❤️',
+            itemCueTone: 'heal',
+            seatFloat: { playerId: evt.actorId, text: '+2❤️', kind: 'heal' },
+            sound: 'heal',
+            durationMs: Pacing.ms(1500)
+          };
+        }
+        const meta = itType && ITEMS[itType];
+        return {
+          kind: 'item',
+          text: `${actor} 使用 ${meta ? meta.emoji + meta.name : '道具'}`,
+          tone: 'item',
+          itemCue: meta ? meta.emoji : '✨',
+          sound: 'item',
+          durationMs: Pacing.ms(1400)
+        };
+      }
+
       if (evt.type === 'TURN_SKIPPED_FROZEN') {
         return {
-          tag: '⛓️ 干扰器生效',
-          icon: '⛓️',
-          theme: 'item',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: Pacing.ms(1900),
-          sound: 'freeze'
+          kind: 'info',
+          text: `⛓️ ${target} 跳过本回合`,
+          tone: 'item',
+          seatFloat: { playerId: evt.targetId, text: '跳过', kind: 'neutral' },
+          sound: 'freeze',
+          durationMs: Pacing.ms(1350)
         };
       }
+
       if (evt.type === 'SCORE_RESPAWN') {
         return {
-          tag: '💖 满血复活',
-          icon: '💖',
-          theme: 'item',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: Pacing.ms(2000),
-          sound: 'heal'
+          kind: 'info',
+          text: `💖 ${target} 满血复活`,
+          tone: 'item',
+          seatFloat: { playerId: evt.targetId, text: '满血复活', kind: 'heal' },
+          sound: 'heal',
+          durationMs: Pacing.ms(1350)
         };
       }
+
       if (evt.type === 'PLAYER_ELIMINATED' && isFinalBlow) {
         return {
-          tag: '💥 终结出局！',
-          icon: '💫',
-          theme: 'boom',
-          title: evt.headline,
-          detail: evt.detail,
-          durationMs: Pacing.ms(2800),
-          finalBlow: true,
-          sound: 'boom'
+          kind: 'final',
+          text: `💫 ${target} 出局！`,
+          tone: 'boom',
+          sound: 'boom',
+          durationMs: 2000
         };
       }
+
       return null;
     }
   };
@@ -4693,17 +5176,17 @@ html, body {
 
     _afterSpotlightIdle(cb) {
       const poll = () => {
-        if (Spotlight.current || Spotlight.queue.length > 0) {
-          this.delay(poll, 160);
+        if (StageCue.isBusy()) {
+          this.delay(poll, 140);
         } else {
           cb();
         }
       };
-      this.delay(poll, 120);
+      this.delay(poll, 100);
     },
 
     humanUseItem(itemIndex, targetPlayerId = null, stealItemIndex = null, secondaryTargetPlayerId = null) {
-      if (this.aiBusy) return;
+      if (this.aiBusy || StageCue.isBusy()) return;
       const prevTurnIdx = App.gameState.currentTurnIndex;
       const res = this.engine.useItem(App.myPlayerId, itemIndex, targetPlayerId, stealItemIndex, secondaryTargetPlayerId);
       if (!res.success) {
@@ -4723,7 +5206,7 @@ html, body {
     },
 
     humanShoot(targetId) {
-      if (this.aiBusy) return;
+      if (this.aiBusy || StageCue.isBusy()) return;
       const prevTurnIdx = App.gameState.currentTurnIndex;
       const res = this.engine.shoot(App.myPlayerId, targetId);
       if (!res.success) {
@@ -4753,8 +5236,8 @@ html, body {
     showPrivacyCurtain(player) {
       this.waitingPrivacy = true;
       document.getElementById('privacy-avatar').innerHTML = renderDevilSvg(player.avatarIndex, { active: true });
-      document.getElementById('privacy-title').textContent = `请把设备交给【${player.name}】`;
-      document.getElementById('privacy-confirm-btn').textContent = `👆 我是【${player.name}】，开始回合！`;
+      document.getElementById('privacy-title').textContent = `请交给【${player.name}】`;
+      document.getElementById('privacy-confirm-btn').textContent = `👆 我是 ${player.name}，开始回合`;
       document.getElementById('privacy-curtain').classList.add('show');
     },
 
@@ -4769,6 +5252,10 @@ html, body {
       if (App.mode === 'ONLINE') return;
       const state = App.gameState;
       if (!state || state.phase !== 'PLAYING') return;
+      if (StageCue.isBusy()) {
+        this._afterSpotlightIdle(() => this.checkNextTurn());
+        return;
+      }
       const curr = state.players[state.currentTurnIndex];
       if (!curr || !curr.isAi) {
         this.aiBusy = false;
@@ -4785,7 +5272,7 @@ html, body {
       App.aiThinkingPlayerId = aiPlayer.id;
       GameView.render();
 
-      // Step 1: AI thinking bubble (1.1s)
+      // Step 1: Calm AI thinking pause (1.4s)
       this.delay(() => {
         const state = this.engine.snapshot();
         if (state.phase !== 'PLAYING') { this.aiBusy = false; return; }
@@ -4804,7 +5291,6 @@ html, body {
             decision.secondaryTargetId || null
           );
           if (!res.success) {
-            // Fallback shoot random opponent
             const opp = state.players.find(p => !p.isEliminated && p.id !== curr.id) || curr;
             this._executeAiAimAndShoot(curr, opp.id);
             return;
@@ -4819,11 +5305,11 @@ html, body {
         } else {
           this._executeAiAimAndShoot(curr, decision.targetId);
         }
-      }, Pacing.ms(1100));
+      }, Pacing.ms(1400));
     },
 
     _executeAiAimAndShoot(aiPlayer, targetId) {
-      // Step 2: Aiming Preview (1.4s)
+      // Step 2: Calm in-place Aiming Preview (1.35s)
       const aimState = this.engine.setAiming(targetId);
       App.applySyncedState(aimState);
 
@@ -4941,8 +5427,8 @@ html, body {
       const titleEl = document.getElementById('setup-title');
       if (titleEl) {
         titleEl.textContent = isPass
-          ? `📱 同屏轮流传机（${this.playerCount}人局）`
-          : `👑 房间准备室（${this.playerCount}人局）`;
+          ? `📱 轮流传机 · ${this.playerCount}人局`
+          : `👑 准备室 · ${this.playerCount}人局`;
       }
 
       const aiSec = document.getElementById('setup-ai-section');
@@ -4956,15 +5442,15 @@ html, body {
       const passDesc = document.getElementById('setup-pass-desc');
       if (passDesc) {
         passDesc.textContent = isPass
-          ? `已开启：${this.playerCount} 位真人共用本机轮流传机，带「防偷看隐私遮罩」！`
-          : `当前关闭：开局人数不够将自动用 ${aiCount} 位 AI 补满 ${this.playerCount} 人局！`;
+          ? `开启：${this.playerCount} 人同屏轮流，带防偷看遮罩`
+          : `关闭：空位自动用 ${aiCount} 位 AI 补满`;
       }
 
       const startBtn = document.getElementById('btn-start-room-game');
       if (startBtn) {
         startBtn.textContent = isPass
-          ? `🚀 开始 ${this.playerCount} 人同屏轮流传机！`
-          : `🚀 开始 ${this.playerCount} 人局游戏（自动补 ${aiCount} 位 AI）`;
+          ? `🚀 开始 ${this.playerCount} 人轮流传机`
+          : `🚀 开始 ${this.playerCount} 人局`;
       }
 
       const mark = (groupId, val) => {
@@ -4991,14 +5477,14 @@ html, body {
         const isAutoAi = !isHostSeat && !isPass;
         const rowCls = isHostSeat ? 'player-setup-row host-seat' : (isAutoAi ? 'player-setup-row ai-auto-seat' : 'player-setup-row');
         const subTag = isHostSeat
-          ? '<span class="pill" style="background:var(--purple-soft);color:var(--purple-dark);font-size:11px;">👑 房主（我）</span>'
+          ? '<span class="pill" style="background:var(--purple-soft);color:var(--purple-dark);font-size:11px;">👑 我</span>'
           : (isAutoAi
-            ? '<span class="pill" style="background:var(--bubble-blue-soft);color:#0B6DB8;font-size:11px;">🤖 开局自动用 AI 补位</span>'
-            : '<span class="pill" style="background:var(--sunshine-soft);color:#7A5400;font-size:11px;">👤 同屏玩家</span>');
+            ? '<span class="pill" style="background:var(--bubble-blue-soft);color:#1B6CA8;font-size:11px;">🤖 AI</span>'
+            : '<span class="pill" style="background:var(--sunshine-soft);color:#7A5810;font-size:11px;">👤 玩家</span>');
 
         html += `
           <div class="${rowCls}">
-            <div style="width:44px;height:44px;cursor:pointer;flex-shrink:0;" onclick="Setup.cycleAvatar(${i})" title="点击切换头像">
+            <div style="width:44px;height:44px;cursor:pointer;flex-shrink:0;" onclick="Setup.cycleAvatar(${i})" title="换头像">
               ${renderDevilSvg(p.avatarIndex, { active: isHostSeat })}
             </div>
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
@@ -5011,7 +5497,7 @@ html, body {
     },
 
     startLocalGame() {
-      Sound.play('reload');
+      Sound.play('click');
       const hostName = this.roster[0].name.trim() || AVATARS[this.roster[0].avatarIndex]?.title || '小火魔';
       localStorage.setItem('dr_player_name', hostName);
       localStorage.setItem('dr_avatar_idx', String(this.roster[0].avatarIndex));
@@ -5032,87 +5518,101 @@ html, body {
    * 12. GAME VIEW RENDERER & ITEM INTERACTIONS
    * ========================================================================== */
   const GameView = {
+    _shortItemLabel(it) {
+      if (!it) return '';
+      if (it.id === 'PROPHECY_WALKIE') return '手机';
+      if (it.id === 'MYSTERY_CANDY') return '过期药';
+      return it.name;
+    },
+
     render() {
       const s = App.gameState;
       if (!s) return;
 
       const me = s.players.find(p => p.id === App.myPlayerId) || s.players[0];
       const curr = s.players[s.currentTurnIndex];
-      const isMyTurn = s.phase === 'PLAYING' && curr && me && curr.id === me.id && !me.isEliminated && !Offline.aiBusy;
+      const isMyTurn = s.phase === 'PLAYING' && curr && me && curr.id === me.id && !me.isEliminated && !Offline.aiBusy && !StageCue.isBusy();
 
-      // Header Round & Mode pill
+      // Header Round pill (ultra-concise)
       const modeText = s.config.gameMode === 'SCORE'
-        ? `第 ${s.roundNumber}/${s.config.totalScoreRounds} 轮 · 积分赛`
-        : `第 ${s.roundNumber} 轮 · 淘汰赛`;
+        ? `第 ${s.roundNumber}/${s.config.totalScoreRounds} 轮`
+        : `第 ${s.roundNumber} 轮`;
       document.getElementById('hdr-mode-pill').textContent = modeText;
 
-      // Chamber Strip
+      // Chamber Strip counts
       const estBoom = Math.max(0, Math.min(s.remainingBullets, s.initialRoundBoom - s.publicRevealedBoom));
       const estBub = Math.max(0, Math.min(s.remainingBullets, s.initialRoundBubble - s.publicRevealedBubble));
-      const approxPrefix = s.flipCountThisRound > 0 ? '约 ' : '';
-      document.getElementById('cnt-boom').textContent = `${approxPrefix}${estBoom} / ${s.initialRoundBoom}`;
-      document.getElementById('cnt-bubble').textContent = `${approxPrefix}${estBub} / ${s.initialRoundBubble}`;
+      const approxPrefix = s.flipCountThisRound > 0 ? '~' : '';
+      document.getElementById('cnt-boom').textContent = `${approxPrefix}${estBoom}`;
+      document.getElementById('cnt-bubble').textContent = `${approxPrefix}${estBub}`;
 
       const dirPill = document.getElementById('dir-pill');
       if (s.players.length >= 3) {
         dirPill.style.display = 'inline-flex';
-        dirPill.textContent = s.direction === 1 ? '↻ 顺时针' : '↺ 逆时针';
+        dirPill.textContent = s.direction === 1 ? '↻' : '↺';
       } else {
         dirPill.style.display = 'none';
       }
       document.getElementById('flip-pill').style.display = s.flipCountThisRound > 0 ? 'inline-flex' : 'none';
 
-      // Shells visual
+      // Visual Shell Track: Fired history dots + Remaining slots
       const shellsEl = document.getElementById('bullet-shells');
       let shellsHtml = '';
+      const history = App.roundFiredHistory || [];
+      if (history.length > 0) {
+        history.forEach(b => {
+          shellsHtml += `<span class="shell-dot ${b === 'BOOM' ? 'fired-boom' : 'fired-bubble'}" title="${b === 'BOOM' ? '已出实弹' : '已出空弹'}"></span>`;
+        });
+        if (s.remainingBullets > 0) {
+          shellsHtml += '<span class="shell-divider"></span>';
+        }
+      }
       for (let i = 0; i < s.remainingBullets; i++) {
         const known = App.localSecrets.find(sec => sec.pos0 === i);
-        let cls = 'shell-pill' + (i === 0 ? ' first-shell' : '');
-        let txt = '?';
+        let cls = 'shell-dot' + (i === 0 ? ' next-shell' : '');
+        let txt = '';
         if (known) {
           cls += known.bulletType === 'BOOM' ? ' known-boom' : ' known-bubble';
           txt = known.bulletType === 'BOOM' ? '实' : '空';
+        } else {
+          cls += ' unknown';
+          txt = '·';
         }
-        shellsHtml += `<div class="${cls}" title="剩余第 ${i + 1} 发">${txt}</div>`;
+        shellsHtml += `<span class="${cls}" title="剩余第 ${i + 1} 发">${txt}</span>`;
       }
-      shellsEl.innerHTML = shellsHtml || '<span style="font-size:12px;color:var(--muted-ink);font-weight:800;">空弹匣</span>';
+      shellsEl.innerHTML = shellsHtml;
 
-      // Double damage badge + cannon glow
+      // Double damage badge + cannon glow + calm aim rotation
       document.getElementById('double-pill').style.display = s.isDoubleDamageActive ? 'inline-flex' : 'none';
       const cannonWrap = document.getElementById('cannon-wrap');
-      cannonWrap.classList.toggle('double-active', !!s.isDoubleDamageActive);
+      if (cannonWrap) cannonWrap.classList.toggle('double-active', !!s.isDoubleDamageActive);
+      this.updateCannonAim(StageCue.activeAimTargetId || s.aimingTargetId || null);
 
-      // Rotate cannon slightly toward aimed target
-      if (s.aimingTargetId && me) {
-        if (s.aimingTargetId === me.id) cannonWrap.style.transform = 'rotate(75deg)';
-        else cannonWrap.style.transform = 'rotate(-30deg)';
-      } else {
-        cannonWrap.style.transform = 'rotate(0deg)';
+      // Default single-line status pill (only when no active action cue is playing)
+      if (!StageCue.current) {
+        if (s.phase === 'GAME_OVER') {
+          const winners = s.players.filter(p => s.winnerIds.includes(p.id)).map(p => p.name).join(' & ');
+          StageCue.setStatusText(`🏆 ${winners || '胜负已分'} 获胜`, '');
+        } else if (ReloadTray.active) {
+          StageCue.setStatusText(`第 ${s.roundNumber} 轮 · 发子弹牌`, 'item');
+        } else if (isMyTurn) {
+          StageCue.setStatusText('⭐ 轮到你行动', 'my-turn');
+        } else if (curr) {
+          const shortCurr = App._shortName(s, curr.id);
+          StageCue.setStatusText(
+            App.aiThinkingPlayerId === curr.id ? `${shortCurr} 思考中…` : `${shortCurr} 回合`,
+            ''
+          );
+        }
       }
 
-      // Turn Status Banner
-      const bannerEl = document.getElementById('turn-status-banner');
-      if (s.phase === 'GAME_OVER') {
-        bannerEl.className = 'turn-status-banner';
-        const winners = s.players.filter(p => s.winnerIds.includes(p.id)).map(p => p.name).join(' & ');
-        bannerEl.textContent = `🏆 对局结束 · 冠军：${winners || '已产生'}`;
-      } else if (isMyTurn) {
-        bannerEl.className = 'turn-status-banner my-turn';
-        bannerEl.textContent = `⭐ 轮到【${me.name}】行动！可使用道具或直接开火`;
-      } else if (curr) {
-        bannerEl.className = 'turn-status-banner';
-        bannerEl.textContent = App.aiThinkingPlayerId === curr.id
-          ? `💭 ${curr.name} 正在思考出牌…`
-          : `⏳ 等待【${curr.name}】行动…`;
-      }
-
-      // Opponents Bar
+      // Opponents Bar (Minimalist: Q-Avatar + Name + Hearts + Item Icons + 2-char Badge)
       const opps = s.players.filter(p => p.id !== me.id);
       const oppBar = document.getElementById('opponents-bar');
+      const aimedId = StageCue.activeAimTargetId || s.aimingTargetId || null;
       oppBar.innerHTML = opps.map(p => {
         const isTurn = s.phase === 'PLAYING' && curr && curr.id === p.id;
-        const isAimed = s.aimingTargetId === p.id;
-        const isThinking = App.aiThinkingPlayerId === p.id;
+        const isAimed = aimedId === p.id;
         let cls = 'seat-card';
         if (isTurn) cls += ' active-turn';
         if (isAimed) cls += ' aimed-target';
@@ -5122,29 +5622,24 @@ html, body {
 
         const hearts = this.renderHeartsHtml(p.hp, p.maxHp);
         const scoreBadge = s.config.gameMode === 'SCORE'
-          ? `<span class="pill" style="background:var(--sunshine-soft);color:#7A5400;padding:2px 7px;font-size:11px;">⭐${p.score}分</span>`
+          ? `<span class="seat-badge" style="background:var(--sunshine-soft);color:#7A5810;">⭐${p.score}</span>`
           : '';
         const statusBadges =
-          (p.isHost ? '<span style="font-size:11px;">👑</span>' : '') +
-          (p.isAi ? '<span style="font-size:11px;">🤖</span>' : '') +
-          (p.isFrozen && !p.isEliminated ? '<span class="pill" style="background:var(--ice-soft);color:#1864AB;padding:2px 6px;font-size:10px;">⛓️跳过</span>' : '') +
-          (p.isEliminated ? '<span class="pill" style="background:#EAE6F2;color:#6B5E86;padding:2px 6px;font-size:10px;">已出局</span>' : '');
+          (p.isFrozen && !p.isEliminated ? '<span class="seat-badge frozen">⛓️ 跳过</span>' : '') +
+          (p.isEliminated ? '<span class="seat-badge out">出局</span>' : '');
 
-        const miniItems = p.items.length > 0
-          ? p.items.map(itKey => {
-              const it = ITEMS[itKey];
-              return `<span class="mini-item-chip" title="${it ? it.name : itKey}">${it ? it.emoji : '✨'}</span>`;
-            }).join('')
-          : '<span style="font-size:11px;color:var(--muted-ink);font-weight:600;">暂无道具</span>';
+        const miniItems = p.items.map(itKey => {
+          const it = ITEMS[itKey];
+          return `<span class="mini-item-chip" title="${it ? it.name : itKey}">${it ? it.emoji : '✨'}</span>`;
+        }).join('');
 
         const clickAttr = (isMyTurn && !p.isEliminated) ? `onclick="GameView.confirmShoot('${p.id}')"` : '';
 
         return `
-          <div class="${cls}" ${clickAttr}>
-            ${isThinking ? '<div class="thinking-bubble">💭 思考中…</div>' : ''}
-            ${isAimed ? '<div class="aim-badge">🎯 被瞄准！</div>' : ''}
+          <div class="${cls}" data-pid="${p.id}" ${clickAttr}>
+            ${isAimed ? '<span class="seat-badge aim">🎯 瞄准</span>' : ''}
             <div class="seat-top">
-              <div style="width:44px;height:44px;flex-shrink:0;">
+              <div style="width:42px;height:42px;flex-shrink:0;">
                 ${renderDevilSvg(p.avatarIndex, { active: isTurn, frozen: p.isFrozen, eliminated: p.isEliminated })}
               </div>
               <div class="seat-info">
@@ -5160,17 +5655,12 @@ html, body {
           </div>`;
       }).join('');
 
-      // Compact 3-Line Log
-      const logs = s.eventLog || [];
-      document.getElementById('log-count-badge').textContent = `${logs.length} 条`;
-      const top3 = logs.slice(0, 3);
-      document.getElementById('compact-log-lines').innerHTML = top3.length > 0
-        ? top3.map((line, i) => `<div class="compact-log-line">${i === 0 ? '▸ ' : '· '}${escapeHtml(line)}</div>`).join('')
-        : '<div class="compact-log-line">等待行动…</div>';
-
       // Local Player Dock
       const dock = document.getElementById('player-dock');
       dock.classList.toggle('my-turn-dock', isMyTurn);
+
+      const meAnchor = document.getElementById('dock-me-anchor');
+      if (meAnchor) meAnchor.setAttribute('data-pid', me.id);
 
       document.getElementById('me-avatar').innerHTML = renderDevilSvg(me.avatarIndex, {
         active: isMyTurn,
@@ -5180,13 +5670,13 @@ html, body {
       document.getElementById('me-name').textContent = me.name;
       let meBadges = '';
       if (s.config.gameMode === 'SCORE') {
-        meBadges += `<span class="pill" style="background:var(--sunshine-soft);color:#7A5400;">⭐ ${me.score} 分</span>`;
+        meBadges += `<span class="seat-badge" style="background:var(--sunshine-soft);color:#7A5810;">⭐${me.score}</span>`;
       }
       if (me.isFrozen && !me.isEliminated) {
-        meBadges += ` <span class="pill" style="background:var(--ice-soft);color:#1864AB;">⛓️ 下回合跳过</span>`;
+        meBadges += ` <span class="seat-badge frozen">⛓️ 跳过</span>`;
       }
       if (me.isEliminated) {
-        meBadges += ` <span class="pill" style="background:#EAE6F2;color:#6B5E86;">已出局（观战中）</span>`;
+        meBadges += ` <span class="seat-badge out">出局</span>`;
       }
       document.getElementById('me-badges').innerHTML = meBadges;
       document.getElementById('me-hearts').innerHTML = this.renderHeartsHtml(me.hp, me.maxHp);
@@ -5194,12 +5684,12 @@ html, body {
       // Private Secret Chips
       const secretWrap = document.getElementById('secret-intel-wrap');
       secretWrap.innerHTML = App.localSecrets.map(sec => {
-        const bTxt = sec.bulletType === 'BOOM' ? '🔴实弹' : '🔵空包弹';
-        const posTxt = sec.pos0 === 0 ? '当前这发' : `第${sec.pos0 + 1}发`;
+        const bTxt = sec.bulletType === 'BOOM' ? '🔴实弹' : '🔵空弹';
+        const posTxt = sec.pos0 === 0 ? '当前' : `第${sec.pos0 + 1}发`;
         return `<span class="secret-chip" onclick="UI.toast('仅你可见：${posTxt}是${bTxt}')">🤫 ${posTxt}:${bTxt}</span>`;
       }).join('');
 
-      // 8-Slot Hand Grid
+      // 8-Slot Hand Grid (Icon + Short Name Only)
       document.getElementById('me-hand-count').textContent = `${me.items.length} / ${MAX_HAND_SIZE}`;
       const handEl = document.getElementById('hand-grid');
       let handHtml = '';
@@ -5211,38 +5701,67 @@ html, body {
           handHtml += `
             <div class="item-slot filled${disCls}" onclick="GameView.onTapHandItem(${i})">
               <div class="ico">${it.emoji}</div>
-              <div class="lbl">${it.name}</div>
+              <div class="lbl">${this._shortItemLabel(it)}</div>
             </div>`;
         } else {
-          handHtml += `<div class="item-slot empty-slot"><div class="ico" style="font-size:14px;opacity:0.4;">·</div></div>`;
+          handHtml += `<div class="item-slot empty-slot"><div class="ico" style="font-size:13px;opacity:0.38;">·</div></div>`;
         }
       }
       handEl.innerHTML = handHtml;
 
-      // Shoot Buttons Bar
+      // Shoot Buttons Bar (Ultra-Concise 2-Line Buttons)
       const shootBar = document.getElementById('shoot-bar');
       if (s.phase === 'GAME_OVER') {
         shootBar.innerHTML = `
-          <button class="btn btn-primary shoot-btn" onclick="UI.reopenGameOverModal()">🏆 查看本局结算与终局回放</button>`;
+          <button class="btn btn-primary shoot-btn" onclick="UI.reopenGameOverModal()">
+            <span class="shoot-btn-main">🏆 查看结算</span>
+          </button>`;
       } else if (me.isEliminated) {
         shootBar.innerHTML = `
-          <div style="width:100%;text-align:center;font-weight:800;color:var(--muted-ink);padding:10px;background:var(--lavender-bg);border-radius:14px;">
-            👀 你已出局，正在观战中…
+          <div style="width:100%;text-align:center;font-weight:800;color:var(--muted-ink);padding:10px;background:var(--lavender-bg);border-radius:14px;font-size:13px;">
+            👀 已出局 · 观战中
           </div>`;
       } else {
         const aliveOpps = opps.filter(o => !o.isEliminated);
+        const oppSub = s.isDoubleDamageActive ? '双倍 ×2' : '实弹扣血';
         let btns = `
           <button class="btn btn-blue shoot-btn" ${isMyTurn ? '' : 'disabled'} onclick="GameView.executeShoot('${me.id}')">
-            🫧 射向自己（空包连击）
+            <span class="shoot-btn-main">🔵 射自己</span>
+            <span class="shoot-btn-sub">空弹连动</span>
           </button>`;
         aliveOpps.forEach(o => {
+          const oppMain = aliveOpps.length === 1 ? '🎯 射对手' : `🎯 ${escapeHtml(App._shortName(s, o.id))}`;
           btns += `
             <button class="btn btn-pink shoot-btn" ${isMyTurn ? '' : 'disabled'} onclick="GameView.executeShoot('${o.id}')">
-              🎯 射向 ${escapeHtml(o.name)}
+              <span class="shoot-btn-main">${oppMain}</span>
+              <span class="shoot-btn-sub">${oppSub}</span>
             </button>`;
         });
         shootBar.innerHTML = btns;
       }
+    },
+
+    updateCannonAim(targetId) {
+      const cannonWrap = document.getElementById('cannon-wrap');
+      const s = App.gameState;
+      if (!cannonWrap || !s) return;
+      const me = s.players.find(p => p.id === App.myPlayerId) || s.players[0];
+      if (targetId && me) {
+        cannonWrap.style.transform = targetId === me.id ? 'rotate(68deg)' : 'rotate(-28deg)';
+      } else {
+        cannonWrap.style.transform = 'rotate(0deg)';
+      }
+    },
+
+    spawnSeatFloat(playerId, text, kind = 'neutral') {
+      if (!playerId || !text) return;
+      const anchor = document.querySelector(`[data-pid="${playerId}"]`);
+      if (!anchor) return;
+      const tag = document.createElement('div');
+      tag.className = `seat-float-tag ${kind}`;
+      tag.textContent = text;
+      anchor.appendChild(tag);
+      setTimeout(() => tag.remove(), 1400);
     },
 
     renderHeartsHtml(hp, maxHp) {
@@ -5250,30 +5769,30 @@ html, body {
       for (let i = 0; i < maxHp; i++) {
         h += i < hp ? '<span>❤️</span>' : '<span class="heart-lost">🤍</span>';
       }
-      h += `<span style="font-size:11px;font-weight:800;color:var(--muted-ink);margin-left:4px;">${hp}/${maxHp}</span>`;
       return h;
     },
 
-    triggerCannonFx(bulletType) {
+    triggerCannonFx(bulletType, targetId) {
       const wrap = document.getElementById('cannon-wrap');
       const fx = document.getElementById('fx-layer');
       if (!wrap || !fx) return;
+      if (targetId) this.updateCannonAim(targetId);
       wrap.classList.remove('recoil');
       void wrap.offsetWidth;
       wrap.classList.add('recoil');
 
-      const icons = bulletType === 'BOOM' ? ['💥', '🔥', '⭐', '💢', '✨'] : ['🫧', '💧', '✨', '🩵', '🫧'];
-      for (let i = 0; i < 9; i++) {
+      const icons = bulletType === 'BOOM' ? ['💥', '🔥', '✨'] : ['💨', '🫧', '✨'];
+      for (let i = 0; i < 5; i++) {
         const p = document.createElement('div');
         p.className = 'fx-particle';
         p.textContent = icons[i % icons.length];
-        const angle = (Math.PI * 2 * i) / 9 + (Math.random() * 0.4);
-        const dist = 60 + Math.random() * 65;
+        const angle = (Math.PI * 2 * i) / 5 + 0.3;
+        const dist = 46 + Math.random() * 34;
         p.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
         p.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist)}px`);
-        p.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 160)}deg`);
+        p.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 90)}deg`);
         fx.appendChild(p);
-        setTimeout(() => p.remove(), 900);
+        setTimeout(() => p.remove(), 760);
       }
     },
 
@@ -5286,7 +5805,7 @@ html, body {
 
     executeShoot(targetId) {
       const s = App.gameState;
-      if (!s || s.phase !== 'PLAYING') return;
+      if (!s || s.phase !== 'PLAYING' || StageCue.isBusy()) return;
       const curr = s.players[s.currentTurnIndex];
       if (!curr || curr.id !== App.myPlayerId) return;
       Sound.play('click');
@@ -5299,7 +5818,7 @@ html, body {
 
     onTapHandItem(itemIndex) {
       const s = App.gameState;
-      if (!s || s.phase !== 'PLAYING') return;
+      if (!s || s.phase !== 'PLAYING' || ReloadTray.active) return;
       const me = s.players.find(p => p.id === App.myPlayerId);
       const curr = s.players[s.currentTurnIndex];
       if (!me || !curr) return;
@@ -5308,31 +5827,30 @@ html, body {
       if (!it) return;
 
       Sound.play('click');
-      const isMyTurn = curr.id === me.id && !me.isEliminated && !Offline.aiBusy;
+      const isMyTurn = curr.id === me.id && !me.isEliminated && !Offline.aiBusy && !StageCue.isBusy();
       if (!isMyTurn) {
-        UI.openSimpleModal(`${it.emoji} ${it.name}`, `${it.detailDesc}\n\n（当前不是你的回合，仅可查看说明）`, [
+        UI.openSimpleModal(`${it.emoji} ${it.name}`, it.detailDesc, [
           { label: '知道了', cls: 'btn-primary', onClick: () => UI.closeModal() }
         ]);
         return;
       }
 
-      // Client-side friendly pre-validation
       if (key === 'ENERGY_CAKE' && me.hp >= me.maxHp) {
-        UI.toast('你的生命值已经满啦，留着香烟等会儿再用吧！', 'error');
+        UI.toast('生命已满，无需使用香烟', 'error');
         return;
       }
       if (key === 'DOUBLE_BOLT' && s.isDoubleDamageActive) {
-        UI.toast('手锯已经生效，不能叠加超过 2 倍伤害！', 'error');
+        UI.toast('手锯已生效，不可叠加', 'error');
         return;
       }
 
       if (key === 'FREEZE_CLOCK') {
         const targets = s.players.filter(p => p.id !== me.id && !p.isEliminated && !p.isFrozen);
         if (targets.length === 0) {
-          UI.toast('场上没有可被干扰的对手啦！', 'error');
+          UI.toast('没有可干扰的对手', 'error');
           return;
         }
-        this.openTargetPicker('⛓️ 选择干扰器目标', '被选中的对手将跳过下一回合：', targets, (tid) => {
+        this.openTargetPicker('⛓️ 选择干扰目标', '目标将跳过下一回合：', targets, (tid) => {
           UI.closeModal();
           this._dispatchUseItem(itemIndex, tid, null, null);
         });
@@ -5344,18 +5862,17 @@ html, body {
           p.id !== me.id && !p.isEliminated && p.items.some(k => k !== 'MAGNET_GLOVE')
         );
         if (victims.length === 0) {
-          UI.toast('对手们目前没有可偷取的道具（不能偷肾上腺素）！', 'error');
+          UI.toast('对手暂无可偷取的道具', 'error');
           return;
         }
         this.openStealPicker(itemIndex, victims);
         return;
       }
 
-      // Standard confirmation sheet for direct-use item
-      UI.openSimpleModal(`${it.emoji} 使用【${it.name}】？`, it.detailDesc, [
+      UI.openSimpleModal(`${it.emoji} ${it.name}`, it.detailDesc, [
         { label: '取消', cls: 'btn-soft', onClick: () => UI.closeModal() },
         {
-          label: `✨ 确认使用 ${it.emoji}`,
+          label: `使用 ${it.emoji}`,
           cls: 'btn-primary',
           onClick: () => {
             UI.closeModal();
@@ -5537,7 +6054,7 @@ html, body {
         btn.classList.toggle('active', Number(btn.dataset.val) === n);
       });
       const sub = document.getElementById('home-create-sub');
-      if (sub) sub.textContent = `${n}人局 · 人数不够自动用 AI 补位`;
+      if (sub) sub.textContent = `${n}人局 · AI补位`;
     },
 
     openRoomPrep() {
@@ -5786,18 +6303,18 @@ html, body {
       const winners = state.players.filter(p => state.winnerIds.includes(p.id));
       const winnerNames = winners.map(w => w.name).join(' & ') || '冠军';
 
-      // Build chronological last 6 events replay (eventLog is newest-first)
-      const recent6 = (state.eventLog || [])
+      // Chronological last 5 events replay
+      const recent5 = (state.eventLog || [])
         .filter(line => !line.startsWith('🏆 恭喜'))
-        .slice(0, 6)
+        .slice(0, 5)
         .reverse();
 
-      const replayHtml = recent6.map((line, idx) => {
-        const isFatal = idx === recent6.length - 1;
+      const replayHtml = recent5.map((line, idx) => {
+        const isFatal = idx === recent5.length - 1;
         return `
           <div class="replay-item ${isFatal ? 'fatal' : ''}">
             <span>${isFatal ? '💥' : (idx + 1) + '.'}</span>
-            <span>${escapeHtml(line)}${isFatal ? ' 【终结一击】' : ''}</span>
+            <span>${escapeHtml(line)}</span>
           </div>`;
       }).join('') || '<div class="replay-item">本局已结束</div>';
 
@@ -5810,7 +6327,7 @@ html, body {
               <div style="width:36px;height:36px;flex-shrink:0;">${renderDevilSvg(p.avatarIndex, { eliminated: p.isEliminated })}</div>
               <div style="flex:1;font-weight:900;font-size:14px;">${isWin ? '👑 ' : ''}${escapeHtml(p.name)}</div>
               <div style="font-size:13px;font-weight:800;color:var(--muted-ink);">
-                ${state.config.gameMode === 'SCORE' ? `⭐ ${p.score} 分` : (p.isEliminated ? '已出局' : `存活 ${p.hp}/${p.maxHp}❤️`)}
+                ${state.config.gameMode === 'SCORE' ? `⭐ ${p.score} 分` : (p.isEliminated ? '出局' : `${p.hp}/${p.maxHp}❤️`)}
               </div>
             </div>`;
         }).join('');
@@ -5818,27 +6335,26 @@ html, body {
       const body = `
         <div style="text-align:center;">
           <div style="display:flex;justify-content:center;gap:12px;margin-bottom:6px;">
-            ${winners.map(w => `<div style="width:74px;height:74px;">${renderDevilSvg(w.avatarIndex, { active: true })}</div>`).join('')}
+            ${winners.map(w => `<div style="width:68px;height:68px;">${renderDevilSvg(w.avatarIndex, { active: true })}</div>`).join('')}
           </div>
-          <div style="font-size:23px;font-weight:900;color:var(--purple-dark);">🏆 恭喜 ${escapeHtml(winnerNames)} 获胜！</div>
-          <div style="font-size:13px;color:var(--muted-ink);font-weight:700;margin-top:4px;">
-            ${state.config.gameMode === 'SCORE' ? `共完成 ${state.roundNumber} 轮积分对决` : `共经历 ${state.roundNumber} 轮惊险装弹`}
+          <div style="font-size:21px;font-weight:900;color:var(--purple-dark);">🏆 ${escapeHtml(winnerNames)} 获胜！</div>
+          <div style="font-size:12.5px;color:var(--muted-ink);font-weight:700;margin-top:3px;">
+            共 ${state.roundNumber} 轮
           </div>
         </div>
 
         <div class="replay-box">
-          <div style="font-size:13px;font-weight:900;color:var(--purple-dark);">📜 终局回放（最后发生了什么）</div>
+          <div style="font-size:12.5px;font-weight:900;color:var(--purple-dark);">📜 终局回放（最近 5 步）</div>
           ${replayHtml}
         </div>
 
         <div style="display:flex;flex-direction:column;gap:6px;">
-          <div style="font-size:13px;font-weight:900;color:var(--muted-ink);">📊 最终战绩</div>
           ${standingsHtml}
         </div>`;
 
       const footerBtns = [
         {
-          label: '👀 查看终局牌桌',
+          label: '👀 查看牌桌',
           cls: 'btn-soft',
           onClick: () => {
             App.viewingBoardAfterOver = true;
@@ -5855,7 +6371,7 @@ html, body {
         });
       }
       footerBtns.push({
-        label: '🏠 返回主页',
+        label: '🏠 主页',
         cls: 'btn-primary',
         onClick: () => {
           this.closeModal();
@@ -5866,7 +6382,7 @@ html, body {
         }
       });
 
-      this.openCustomModal('🎉 对局结算', body, footerBtns, false);
+      this.openCustomModal('🎉 对局结束', body, footerBtns, false);
     },
 
     reopenGameOverModal() {
@@ -6007,6 +6523,8 @@ html, body {
   window.Offline = Offline;
   window.Sound = Sound;
   window.Pacing = Pacing;
+  window.ReloadTray = ReloadTray;
+  window.StageCue = StageCue;
   window.Spotlight = Spotlight;
 
   function boot() {
